@@ -1,0 +1,27 @@
+# Web ignores
+.vercel/
+__pycache__/
+*.pyc
+node_modules/
+
+# Godot 4+ ignores
+.godot/
+export_templates/
+builds/
+.mono/
+data_*/
+mono_crash.*.json
+*.translation
+*.exe
+*.pck
+*.apk
+*.aab
+*.ipa
+*.zip
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
