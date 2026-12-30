@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOHPITIAM: The Business Analyst Tycoon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/prep.css" />
+  <link rel="stylesheet" href="./css/ops.css" />
+  <link rel="stylesheet" href="./css/modals.css" />
+  <link rel="stylesheet" href="./css/minigames.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- TOP HUD BAR (visible during gameplay) -->
+    <header id="hud-bar" class="hud-bar hidden">
+      <div class="hud-left">
+        <div class="hud-brand">
+          <span class="pixel-badge">HOK SENG</span>
+          <div class="hud-day-wrap">
+            <span id="hud-day" class="hud-day">HARI 1 / 7</span>
+            <span id="hud-phase" class="hud-phase">05:30 SUBUH</span>
+          </div>
+        </div>
+        <div id="hud-weather" class="hud-pill weather-pill" title="Cuaca Hari Ini">
+          <span class="pill-icon" data-px-icon="sun"></span>
+          <span class="pill-text">Cerah Berawan</span>
+        </div>
+      </div>
+
+      <div class="hud-metrics">
+        <div class="metric-card metric-kas" title="Kas Riil (Target Hari 7: Rp5.000.000)">
+          <span class="metric-label">KAS RIIL</span>
+          <span id="hud-kas" class="metric-val">Rp3.100.000</span>
+          <div class="kas-progress"><div id="hud-kas-bar" class="kas-progress-fill"></div></div>
+        </div>
+        <div class="metric-card metric-percaya" title="Modal Sosial (Percaya Pelanggan, Staf & Warga)">
+          <span class="metric-label">PERCAYA</span>
+          <span id="hud-percaya" class="metric-val">4</span>
+        </div>
+        <div class="metric-card metric-data" title="Kecakapan Analisis & Bukti Pembukuan">
+          <span class="metric-label">DATA</span>
+          <span id="hud-data" class="metric-val">2</span>
+        </div>
+        <div id="hud-score-card" class="metric-card metric-score hidden" title="Akumulasi Skor Mode Endless / Sandbox">
+          <span class="metric-label"><span data-px-icon="trophy" data-px-size="12"></span> SKOR</span>
+          <span id="hud-score" class="metric-val">0</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-journal" class="btn btn-secondary" style="font-size:12px;padding:8px 11px;border-color:var(--border-gold);" title="Buka Jurnal Kenangan & Ikatan Karakter">
+          <span data-px-icon="journal"></span> JURNAL
+        </button>
+        <button id="btn-dashboard" class="btn btn-ba" title="Buka Dashboard Analisis Bisnis (TAB)">
+          <span data-px-icon="chart"></span> DASHBOARD BISNIS <kbd>TAB</kbd>
+        </button>
+        <button id="btn-audio" class="btn btn-icon" title="Toggle Suara / Musik"><span data-px-icon="sound_on"></span></button>
+        <button id="btn-menu" class="btn btn-icon" title="Menu Utama"><span data-px-icon="home"></span></button>
+      </div>
+    </header>
+
+    <!-- MAIN STAGE -->
+    <main id="main-stage" class="main-stage">
+      <!-- TITLE SCREEN -->
+      <section id="screen-title" class="screen screen-title active"></section>
+
+      <!-- BRIEFING / DIALOGUE SCREEN -->
+      <section id="screen-story" class="screen screen-story"></section>
+
+      <!-- PHASE 2: PREP / RESTOCK / BA TASK / UPGRADE -->
+      <section id="screen-prep" class="screen screen-prep"></section>
+
+      <!-- PHASE 3: OPERATIONAL ISOMETRIC KEDAI -->
+      <section id="screen-ops" class="screen screen-ops">
+        <div class="ops-layout">
+          <div class="ops-canvas-wrap">
+            <canvas id="kopitiam-canvas" width="960" height="580"></canvas>
+            <div class="ops-overlay-top">
+              <div class="ops-clock-box" data-tour="ops-clock">
+                <span id="ops-clock" class="ops-clock">06:30</span>
+                <span id="ops-status-badge" class="ops-status-badge">BUKA</span>
+              </div>
+              <button id="btn-ops-boost" class="ops-boost-btn ready" data-tour="ops-boost-btn" title="Klik pelanggan antre, klik tombol ini, atau tekan SPASI untuk Fokus Seduh">
+                <div class="ops-boost-top">
+                  <span id="ops-boost-label">Fokus Seduh: SIAP</span>
+                  <span class="ops-boost-key">SPASI</span>
+                </div>
+                <div class="ops-boost-track">
+                  <div id="ops-boost-fill" class="ops-boost-fill" style="width:100%;"></div>
+                </div>
+              </button>
+              <div class="ops-speed-controls" data-tour="ops-speed-controls">
+                <button class="speed-btn active" data-speed="1">1x</button>
+                <button class="speed-btn" data-speed="2">2x</button>
+                <button class="speed-btn" data-speed="3">3x</button>
+                <button id="btn-ops-pause" class="speed-btn" data-paused="0" title="Jeda / Lanjut"><span data-px-icon="pause" data-px-size="14"></span></button>
+                <button id="btn-ops-skip" class="speed-btn speed-skip" title="Percepat sampai tutup toko"><span data-px-icon="fast_forward" data-px-size="14"></span> Tutup</button>
+                <button id="btn-ops-tour-replay" class="speed-btn" title="Putar ulang panduan Operasional">? Panduan</button>
+              </div>
+            </div>
+            <div id="ops-tip-bar" class="ops-tip-bar">
+              <span data-px-icon="bulb" data-px-size="15"></span>
+              <span>Klik pelanggan antre atau tekan <strong>SPASI</strong> untuk aktifkan <strong>Fokus Seduh</strong>, klik koin meja untuk tips, &amp; elus Mochi! Tekan <strong>TAB</strong> untuk Dashboard Bisnis.</span>
+            </div>
+          </div>
+
+          <aside class="ops-sidebar">
+            <div class="ops-panel">
+              <h3><span data-px-icon="chart" data-px-size="16"></span> Ringkasan Live</h3>
+              <div class="live-grid">
+                <div class="live-stat"><span>Omzet Hari Ini</span><strong id="live-omzet">Rp0</strong></div>
+                <div class="live-stat"><span>Terlayani</span><strong id="live-served">0</strong></div>
+                <div class="live-stat"><span>Gagal / Stok Habis</span><strong id="live-lost" class="text-danger">0</strong></div>
+                <div class="live-stat"><span>Kepuasan</span><strong id="live-sat">100%</strong></div>
+                <div class="live-stat"><span>Meja Terisi</span><strong id="live-tables">0 / 4</strong></div>
+                <div class="live-stat"><span>Biaya Siluman</span><strong id="live-illegal" class="text-danger">Rp0</strong></div>
+              </div>
+            </div>
+
+            <div class="ops-panel">
+              <h3><span data-px-icon="box" data-px-size="16"></span> Stok Rantai Pasok</h3>
+              <div id="live-stock-list" class="live-stock-list"></div>
+            </div>
+
+            <div class="ops-panel ops-log-panel">
+              <h3><span data-px-icon="scroll" data-px-size="16"></span> Log Operasional</h3>
+              <div id="live-log" class="live-log"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PHASE 4: NIGHTLY FINANCIAL REPORT -->
+      <section id="screen-report" class="screen screen-report"></section>
+
+      <!-- ENDING SCREEN -->
+      <section id="screen-ending" class="screen screen-ending"></section>
+    </main>
+
+    <!-- MODAL: MINIGAME OVERLAY -->
+    <div id="modal-minigame" class="modal-backdrop hidden">
+      <div class="modal-box modal-minigame-box">
+        <div id="minigame-root"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: BUSINESS ANALYST DASHBOARD (TAB) -->
+    <div id="modal-dashboard" class="modal-backdrop hidden">
+      <div class="modal-box modal-dashboard-box">
+        <div class="modal-header">
+          <div>
+            <span class="pixel-badge">PUSAT ANALISIS BISNIS</span>
+            <h2><span data-px-icon="chart" data-px-size="20"></span> Dashboard Analitik Kedai Hok Seng</h2>
+          </div>
+          <button id="btn-close-dashboard" class="btn btn-secondary">Tutup <kbd>TAB</kbd></button>
+        </div>
+        <div id="dashboard-root" class="dashboard-content"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: AWEN'S RED BOOK JOURNAL & CHARACTER BONDS -->
+    <div id="modal-journal" class="modal-backdrop hidden">
+      <div class="modal-box modal-gallery-box">
+        <div class="modal-header">
+          <div>
+            <span class="pixel-badge gold">JURNAL MERAH AWEN</span>
+            <h2><span data-px-icon="journal" data-px-size="20"></span> Kenangan & Ikatan Karakter</h2>
+          </div>
+          <button id="btn-close-journal" class="btn btn-secondary">Tutup</button>
+        </div>
+        <div id="journal-root" class="gallery-content"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: ENDING GALLERY -->
+    <div id="modal-gallery" class="modal-backdrop hidden">
+      <div class="modal-box modal-gallery-box">
+        <div class="modal-header">
+          <div>
+            <span class="pixel-badge">TROFI & POHON ENDING</span>
+            <h2><span data-px-icon="trophy" data-px-size="20"></span> Pencapaian & Koleksi 11 Ending</h2>
+          </div>
+          <button id="btn-close-gallery" class="btn btn-secondary">Tutup</button>
+        </div>
+        <div id="gallery-root" class="gallery-content"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: ENDLESS SCOREBOARD (SQLITE DATABASE) -->
+    <div id="modal-scoreboard" class="modal-backdrop hidden">
+      <div class="modal-box modal-gallery-box" style="max-width:1020px;">
+        <div class="modal-header">
+          <div>
+            <span class="pixel-badge gold">PAPAN PERINGKAT ENDLESS</span>
+            <h2><span data-px-icon="trophy" data-px-size="20"></span> Scoreboard Mode Endless Hardcore</h2>
+          </div>
+          <button id="btn-close-scoreboard" class="btn btn-secondary">Tutup</button>
+        </div>
+        <div id="scoreboard-root" class="gallery-content"></div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1119 @@
+/* KOHPITIAM — App Shell, Top HUD Bar, Home Screen, Cutscenes, Story & Endings */
+
+/* ====== TOP HUD BAR (Stardew Carved Teak Wood & Brass) ====== */
+.hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 12px;
+  background: linear-gradient(180deg, #3B2315 0%, #24150D 100%);
+  border-bottom: 3px solid #A86E3E;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.16), 0 4px 16px rgba(20, 13, 10, 0.55);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.metric-card.metric-score {
+  border-color: rgba(255, 209, 102, 0.55);
+  background: rgba(255, 209, 102, 0.1);
+}
+.metric-score .metric-val {
+  color: var(--gold-bright);
+}
+
+.hud-left, .hud-metrics, .hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-day-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.hud-day {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: var(--gold-bright);
+}
+
+.hud-phase {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  background: #2C1A11;
+  border: 2px solid #7A4A28;
+  border-radius: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--bg-cream);
+}
+
+.metric-card {
+  background: linear-gradient(180deg, #331F14 0%, #24160E 100%);
+  border: 2px solid #7A4A28;
+  border-radius: 5px;
+  padding: 4px 9px;
+  min-width: 80px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.12);
+}
+
+.metric-kas {
+  min-width: 148px;
+  border-color: var(--brass);
+}
+
+.metric-label {
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.metric-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.metric-percaya .metric-val { color: #7be3b3; }
+.metric-data .metric-val { color: #7ec8f7; }
+
+.kas-progress {
+  margin-top: 3px;
+  height: 5px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.kas-progress-fill {
+  height: 100%;
+  width: 44%;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--jade-glow) 100%);
+  transition: width 0.35s ease;
+}
+
+/* ====== SCREENS ====== */
+.main-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen {
+  display: none;
+  flex: 1;
+  padding: 20px;
+  max-width: 1380px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ====== TITLE SCREEN ====== */
+.title-hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+  padding: 24px 10px;
+}
+
+.title-card {
+  background: linear-gradient(160deg, rgba(29, 38, 34, 0.96), rgba(20, 26, 23, 0.98));
+  border: 2px solid var(--border-gold);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+}
+
+.title-logo {
+  font-family: var(--font-pixel);
+  font-size: 34px;
+  line-height: 1.3;
+  color: var(--gold-bright);
+  text-shadow: 0 4px 0 #5a380c, 0 0 24px rgba(255, 209, 102, 0.25);
+  margin: 14px 0 8px;
+}
+
+.title-subtitle {
+  font-size: 18px;
+  color: var(--jade-glow);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.title-desc {
+  color: var(--text-muted);
+  line-height: 1.65;
+  font-size: 15px;
+  margin-bottom: 22px;
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.pillar-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.pillar-item strong {
+  display: block;
+  color: var(--bg-cream);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.pillar-item span {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.title-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.title-preview-box {
+  background: var(--bg-panel);
+  border: 2px solid var(--jade);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title-preview-box canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 2px solid #0f1613;
+}
+
+.cast-strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cast-chip {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 8px 6px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.cast-chip canvas {
+  width: 54px;
+  height: 54px;
+  border: 2px solid var(--border-gold);
+  border-radius: 8px;
+  margin: 0 auto 5px;
+  display: block;
+}
+
+/* ====== STORY / BRIEFING SCREEN ====== */
+.story-shell {
+  max-width: 920px;
+  width: 100%;
+  margin: 24px auto;
+  background: var(--bg-panel);
+  border: 2px solid var(--border-gold);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.story-banner {
+  background: linear-gradient(135deg, #1b4332 0%, #2d1e12 100%);
+  padding: 20px 26px;
+  border-bottom: 2px solid var(--border-gold);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.story-banner h2 {
+  font-size: 22px;
+  color: var(--gold-bright);
+  margin-top: 6px;
+}
+
+.story-body {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dialogue-box {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--gold);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.dialogue-portrait {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  background: #131b18;
+  border: 2px solid var(--gold);
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+
+.dialogue-speaker {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+}
+
+.dialogue-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+
+.story-alert-card {
+  background: rgba(200, 75, 49, 0.14);
+  border: 1px solid rgba(232, 93, 93, 0.45);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.story-footer {
+  padding: 18px 26px;
+  background: rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ====== ENDING & GALLERY ====== */
+.ending-shell {
+  max-width: 920px;
+  margin: 18px auto;
+  background: var(--bg-panel);
+  border: 2px solid var(--border-gold);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.ending-hero {
+  padding: 26px;
+  background: linear-gradient(135deg, #1b3d2f 0%, #241910 100%);
+  border-bottom: 2px solid var(--border-gold);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.ending-lesson {
+  background: rgba(44, 165, 125, 0.14);
+  border-left: 4px solid var(--jade-glow);
+  padding: 14px 16px;
+  border-radius: 8px;
+  margin-top: 14px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.gallery-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.gallery-card.unlocked {
+  border-color: var(--gold);
+}
+
+.gallery-card.locked {
+  opacity: 0.6;
+}
+
+/* ====== STARDEW × ASFTU ANIMATED CUTSCENE & PIXEL-ART VN DIALOGUE BOX ====== */
+.cutscene-shell {
+  max-width: min(920px, max(620px, calc((100vh - 305px) * 1.7778)));
+  width: 100%;
+  margin: 4px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cutscene-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(180deg, #4A2B18 0%, #341D10 100%);
+  border: 2px solid #A86E3E;
+  outline: 2px solid #2A1A14;
+  border-radius: 6px;
+  padding: 6px 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.25), 0 6px 18px rgba(20, 13, 10, 0.55);
+}
+
+.cutscene-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.cutscene-loc {
+  font-size: 13px;
+  font-weight: 700;
+  color: #F4E7CB;
+  letter-spacing: 0.2px;
+}
+
+.cutscene-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.vn-ctrl-btn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 2px solid #A86E3E;
+  background: #2A1A14;
+  color: #F4E7CB;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.vn-ctrl-btn:hover {
+  background: #5C361E;
+  border-color: #F5B841;
+  color: #FFF1C9;
+}
+
+.vn-ctrl-btn.active {
+  background: #D9A441;
+  border-color: #FFF1C9;
+  color: #2A1A14;
+}
+
+.vn-ctrl-skip {
+  border-color: #7A4A28;
+  color: #E8D5AE;
+}
+
+.cutscene-stage-wrap {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 4px solid #4A2B18;
+  outline: 2px solid #2A1A14;
+  box-shadow: 0 22px 48px rgba(20, 13, 10, 0.72);
+  background: #140D0A;
+}
+
+#cutscene-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #140D0A;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: pointer;
+}
+
+/* Parchment Dialogue Backlog Drawer */
+.cutscene-log-drawer {
+  position: absolute;
+  inset: 12px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #F4E7CB 0%, #E8D5AE 100%);
+  color: #2C1B12;
+  border: 4px solid #4A2B18;
+  outline: 2px solid #2A1A14;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px #A86E3E, 0 16px 38px rgba(20, 13, 10, 0.78);
+  overflow: hidden;
+}
+
+.cutscene-log-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  background: #4A2B18;
+  color: #FAD4A6;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  border-bottom: 2px solid #A86E3E;
+}
+
+.cutscene-log-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cutscene-log-item {
+  padding: 8px 10px;
+  border-left: 3px solid #7A4A28;
+  background: rgba(255, 248, 232, 0.65);
+  border-radius: 0 4px 4px 0;
+}
+
+.cutscene-log-item.is-choice {
+  border-left-color: #2E7D63;
+  background: rgba(46, 125, 99, 0.12);
+}
+
+.cutscene-log-speaker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: #7A4A28;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.cutscene-log-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #2C1B12;
+}
+
+.cutscene-log-empty {
+  font-size: 13px;
+  color: #4A3321;
+  text-align: center;
+  padding: 24px;
+}
+
+/* Ornate Stardew Valley Teak Wood & Parchment Pixel-Art VN Dialogue Box */
+.rpg-dialogue-box {
+  position: relative;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 16px;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, #F4E7CB 0%, #E8D5AE 100%);
+  color: #2C1B12;
+  border-top: 4px solid #4A2B18;
+  box-shadow: inset 0 2px 0 #A86E3E, inset 0 0 0 2px rgba(122, 74, 40, 0.35);
+  cursor: pointer;
+}
+
+.rpg-dialogue-box.cg-mode {
+  background: linear-gradient(180deg, #F6EBD2 0%, #EAD8B2 100%);
+  border-top-color: #D9A441;
+}
+
+.rpg-portrait-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+#rpg-portrait {
+  width: 116px;
+  height: 116px;
+  border: 4px solid #4A2B18;
+  outline: 2px solid #A86E3E;
+  border-radius: 4px;
+  background: #241712;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  box-shadow: inset 0 0 0 2px #2A1A14;
+}
+
+.rpg-nameplate {
+  width: 100%;
+  text-align: center;
+  background: #4A2B18;
+  color: #FCE2B8;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 6px;
+  border-radius: 3px;
+  border: 2px solid #A86E3E;
+  outline: 1px solid #2A1A14;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.rpg-text-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 128px;
+  padding: 2px 4px 0 0;
+}
+
+.rpg-text {
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #2C1B12;
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.65);
+}
+
+.rpg-prompt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 2px dashed rgba(122, 74, 40, 0.34);
+}
+
+.rpg-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rpg-step-ind {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #422B1A;
+}
+
+.rpg-mode-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #4A2B18;
+  color: #F5B841;
+  border: 1px solid #A86E3E;
+}
+
+.rpg-next-hint {
+  font-weight: 800;
+  font-size: 12.5px;
+  color: #7A2E1B;
+  animation: bounceHint 0.8s infinite alternate;
+}
+
+@keyframes bounceHint {
+  from { transform: translateY(0); }
+  to { transform: translateY(3px); }
+}
+
+.empire-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 12px;
+}
+
+.branch-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.branch-card.owned {
+  border-color: var(--gold);
+  background: rgba(230, 169, 56, 0.1);
+}
+
+.branch-select {
+  width: 100%;
+  padding: 6px 8px;
+  background: #141c18;
+  color: var(--gold-bright);
+  border: 1px solid var(--border-gold);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+
+/* ====== STEAM-GRADE FULL-BLEED HOME SCREEN ====== */
+#screen-title.screen {
+  padding: 0;
+  max-width: none;
+  margin: 0;
+}
+
+.steam-home {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.home-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.home-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(14, 20, 17, 0.34) 0%, rgba(9, 13, 11, 0.84) 100%);
+  z-index: 2;
+}
+
+.home-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 26px;
+  padding: 28px 20px;
+  max-width: 480px;
+  width: 100%;
+}
+
+.home-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #ffe3a3;
+  background: rgba(24, 34, 29, 0.84);
+  border: 1.5px solid var(--border-gold);
+  padding: 6px 14px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 12px;
+  backdrop-filter: blur(6px);
+}
+
+.home-title {
+  font-family: var(--font-pixel);
+  font-size: 46px;
+  line-height: 1.2;
+  color: #ffd166;
+  text-shadow: 0 6px 0 #4d2a09, 0 12px 32px rgba(0, 0, 0, 0.8), 0 0 28px rgba(255, 209, 102, 0.38);
+  letter-spacing: 2px;
+}
+
+.home-tagline {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #a8f5d6;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+.home-menu {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  background: rgba(16, 23, 20, 0.76);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 209, 102, 0.42);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.home-btn {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.home-btn span {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.home-btn small {
+  font-size: 12px;
+  opacity: 0.88;
+}
+
+.home-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.home-btn-continue {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  border-color: #93c5fd;
+  color: #fff;
+}
+
+.home-btn-primary {
+  background: linear-gradient(180deg, #2ca57d 0%, #196149 100%);
+  border-color: #7be3b3;
+  color: #fff;
+  box-shadow: 0 4px 0 #0d3b2b;
+}
+
+.home-btn-gold {
+  background: linear-gradient(180deg, #f0b646 0%, #c4841c 100%);
+  border-color: #ffe399;
+  color: #1e1307;
+  box-shadow: 0 4px 0 #70490a;
+}
+
+.home-sub-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.home-btn-mini {
+  background: rgba(36, 48, 43, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text-light);
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.home-btn-mini:hover {
+  border-color: var(--gold);
+  background: rgba(48, 66, 58, 0.95);
+}
+
+.home-footer-note {
+  font-size: 12px;
+  color: rgba(244, 239, 230, 0.78);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* ====== A SPACE FOR THE UNBOUND CHAPTER CARDS, RPG CHOICES, JOURNAL & WHAT-IF ====== */
+.chapter-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 10, 12, 0.92);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px;
+  cursor: pointer;
+  z-index: 5;
+  animation: fadeChapter 0.55s ease-out;
+}
+
+@keyframes fadeChapter {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.chapter-num,
+.chapter-ep-code {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: var(--jade-glow);
+  letter-spacing: 2.5px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.chapter-eyecatch-line {
+  width: 180px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+  margin-bottom: 14px;
+  animation: eyecatchSweep 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes eyecatchSweep {
+  from { width: 0; opacity: 0; }
+  to { width: 240px; opacity: 1; }
+}
+
+.chapter-title {
+  font-size: 32px;
+  color: var(--gold-bright);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+  margin-bottom: 14px;
+}
+
+.chapter-epigraph {
+  max-width: 580px;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.65;
+  color: #e6dcc8;
+  margin-bottom: 24px;
+}
+
+.chapter-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.rpg-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(74, 43, 24, 0.12);
+  border: 2px solid #A86E3E;
+}
+
+.rpg-choice-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: #4A2B18;
+  border: 1.5px solid #D9A441;
+  color: #FFE599;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.rpg-choice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 2.5px solid #8C4A1C;
+  background: linear-gradient(180deg, #FFFDF5 0%, #F5E3BE 100%);
+  color: #261409;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #5C2F10;
+  transition: transform 0.1s ease, border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.rpg-choice-btn:hover {
+  border-color: #C84B31;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFE6B3 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #5C2F10;
+}
+
+.rpg-choice-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #5C2F10;
+}
+
+.rpg-choice-main {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+}
+
+.rpg-choice-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  background: #4A2B18;
+  color: #FFE599;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.rpg-choice-side {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.rpg-choice-chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #246E54;
+  color: #FFFFFF;
+}
+
+.rpg-choice-chip.data {
+  background: #1D4E89;
+}
+
+.rpg-choice-cta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: #4A2B18;
+  color: #FFE599;
+  border: 1px solid #D9A441;
+}
+
+.rpg-choice-btn:hover .rpg-choice-cta {
+  background: #C84B31;
+  border-color: #FFF5D6;
+  color: #FFFFFF;
+}
+
+/* ====== RESPONSIVE BREAKPOINTS (LAYOUT & HUD) ====== */
+@media (max-width: 1024px) {
+  .hud-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding: 6px 10px;
+    gap: 8px;
+  }
+  .hud-left, .hud-metrics, .hud-actions {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .metric-card {
+    min-width: 84px;
+    padding: 4px 9px;
+  }
+  .metric-kas {
+    min-width: 146px;
+  }
+  .title-hero,
+  .ending-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-stage {
+    padding: 10px;
+  }
+  .hud-pill {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  .rpg-dialogue-box {
+    position: static;
+    grid-template-columns: 1fr;
+    margin: 8px;
+  }
+}

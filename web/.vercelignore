@@ -1,0 +1,10 @@
+# Local backend, SQLite DB, tests, dev tools, and documentation (root-anchored so js/data/ is NEVER ignored!)
+/server.py
+/data
+/tests
+/tools
+/__pycache__
+*.pyc
+/*.bat
+/*.md
+/.git
