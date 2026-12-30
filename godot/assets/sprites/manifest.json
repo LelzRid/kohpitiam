@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "art": {
+    "backgrounds": {
+      "bg_interior": "./assets/art/bg_kopitiam_interior.webp",
+      "bg_street": "./assets/art/bg_cutscene_street.webp",
+      "bg_dawn": "./assets/art/bg_cutscene_dawn.webp",
+      "bg_bank": "./assets/art/bg_cutscene_bank.webp"
+    },
+    "portraits": {
+      "awen": "./assets/art/portrait_awen.webp",
+      "bryan": "./assets/art/portrait_bryan.webp",
+      "darto": "./assets/art/portrait_darto.webp",
+      "engkong": "./assets/art/portrait_engkong.webp",
+      "jukir": "./assets/art/portrait_jukir.webp",
+      "kaksiti": "./assets/art/portrait_kaksiti.webp",
+      "mafia": "./assets/art/portrait_mafia.webp",
+      "ojol": "./assets/art/portrait_ojol.webp",
+      "ormas": "./assets/art/portrait_ormas.webp",
+      "pakhok": "./assets/art/portrait_pakhok.webp",
+      "ratna": "./assets/art/portrait_ratna.webp"
+    },
+    "cutouts": {
+      "awen": "./assets/art/cutout_awen.png",
+      "bryan": "./assets/art/cutout_bryan.png",
+      "darto": "./assets/art/cutout_darto.png",
+      "engkong": "./assets/art/cutout_engkong.png",
+      "jukir": "./assets/art/cutout_jukir.png",
+      "kaksiti": "./assets/art/cutout_kaksiti.png",
+      "mafia": "./assets/art/cutout_mafia.png",
+      "ojol": "./assets/art/cutout_ojol.png",
+      "ormas": "./assets/art/cutout_ormas.png",
+      "pakhok": "./assets/art/cutout_pakhok.png",
+      "ratna": "./assets/art/cutout_ratna.png"
+    }
+  },
+  "characters": {}
+}
