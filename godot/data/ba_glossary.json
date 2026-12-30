@@ -1,0 +1,53 @@
+{
+  "count": 8,
+  "glossary": {
+    "hpp_live": {
+      "term": "HPP",
+      "plain": "modal bahan per porsi",
+      "short": "Modal bahan mentah untuk bikin 1 porsi menu sesuai harga pasar hari ini.",
+      "formula": "HPP = Total harga bahan dipakai per porsi"
+    },
+    "margin_kontribusi": {
+      "term": "Margin Kontribusi",
+      "plain": "untung per porsi setelah potong bahan",
+      "short": "Sisa untung dari 1 porsi setelah potong modal bahan, dipakai nutup biaya harian.",
+      "formula": "Untung/Porsi = Harga Jual - HPP"
+    },
+    "solvabilitas": {
+      "term": "Solvabilitas",
+      "plain": "uang siap pakai buat bayar bank",
+      "short": "Uang kas bersih (setelah kurangi utang bank) dibanding target cicilan Hari 7.",
+      "formula": "Kas Bersih = Saldo Kas - Utang Bank"
+    },
+    "opex": {
+      "term": "OpEx",
+      "plain": "biaya rutin di luar bahan",
+      "short": "Biaya operasional rutin harian di luar belanja bahan seperti listrik, air, dan gas.",
+      "formula": "OpEx = Biaya dasar harian + listrik alat"
+    },
+    "laba_rugi": {
+      "term": "Laba / Rugi",
+      "plain": "untung bersih setelah semua biaya",
+      "short": "Sisa uang dari penjualan setelah dipotong modal bahan, gaji staf, OpEx, dan sewa.",
+      "formula": "Laba Bersih = Omzet - Bahan - Gaji - OpEx"
+    },
+    "fifo": {
+      "term": "FIFO",
+      "plain": "pakai stok lama dulu biar tidak basi",
+      "short": "Habiskan stok bahan lama lebih dulu supaya susu, roti, dan es tidak basi.",
+      "formula": "Bahan basi ditekan lewat Freezer dan staf gudang"
+    },
+    "matriks_bcg": {
+      "term": "Matriks BCG",
+      "plain": "peta menu laris vs untung besar",
+      "short": "Peta pengelompokan menu dari yang paling laris sampai yang paling menguntungkan.",
+      "formula": "Kanan = makin laris, Atas = makin untung per porsi"
+    },
+    "bep": {
+      "term": "Titik Impas (BEP)",
+      "plain": "minimal porsi biar modal balik",
+      "short": "Minimal porsi yang harus laku hari ini supaya biaya gaji, listrik, dan sewa ketutup.",
+      "formula": "BEP = Biaya Tetap Harian ÷ Untung per Porsi"
+    }
+  }
+}

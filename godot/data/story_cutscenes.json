@@ -1,0 +1,1512 @@
+{
+  "source": "kohpitiam/js/ui/cutsceneEngine.js",
+  "script_ids": [
+    "sandbox",
+    "day1",
+    "day2",
+    "day3",
+    "day4",
+    "day5",
+    "day6",
+    "day7",
+    "day7_pre_duel"
+  ],
+  "count": 9,
+  "letterbox_presets": {
+    "none": 0,
+    "subtle": 12,
+    "cg": 18,
+    "cinema": 34,
+    "intense": 46
+  },
+  "mood_palettes": {
+    "dawn": {
+      "sky_top": [
+        43,
+        62,
+        99
+      ],
+      "sky_mid": [
+        110,
+        125,
+        162
+      ],
+      "sky_bot": [
+        232,
+        155,
+        108
+      ],
+      "wash_top": [
+        43,
+        62,
+        99,
+        0.14
+      ],
+      "wash_bot": [
+        232,
+        155,
+        108,
+        0.14
+      ],
+      "ray_color": [
+        250,
+        212,
+        166,
+        0.17
+      ],
+      "dust_color": [
+        250,
+        212,
+        166,
+        0.58
+      ],
+      "bokeh_color": [
+        245,
+        184,
+        65,
+        0.48
+      ],
+      "rim_color": "rgba(250, 212, 166, 0.42)"
+    },
+    "morning": {
+      "sky_top": [
+        120,
+        165,
+        206
+      ],
+      "sky_mid": [
+        215,
+        218,
+        198
+      ],
+      "sky_bot": [
+        255,
+        241,
+        194
+      ],
+      "wash_top": [
+        255,
+        241,
+        194,
+        0.1
+      ],
+      "wash_bot": [
+        242,
+        190,
+        75,
+        0.08
+      ],
+      "ray_color": [
+        255,
+        241,
+        194,
+        0.2
+      ],
+      "dust_color": [
+        255,
+        241,
+        194,
+        0.6
+      ],
+      "bokeh_color": [
+        242,
+        190,
+        75,
+        0.44
+      ],
+      "rim_color": "rgba(255, 241, 194, 0.44)"
+    },
+    "sunset": {
+      "sky_top": [
+        74,
+        66,
+        110
+      ],
+      "sky_mid": [
+        200,
+        100,
+        82
+      ],
+      "sky_bot": [
+        242,
+        166,
+        90
+      ],
+      "wash_top": [
+        200,
+        100,
+        82,
+        0.15
+      ],
+      "wash_bot": [
+        59,
+        41,
+        56,
+        0.22
+      ],
+      "ray_color": [
+        255,
+        216,
+        138,
+        0.2
+      ],
+      "dust_color": [
+        255,
+        216,
+        138,
+        0.64
+      ],
+      "bokeh_color": [
+        255,
+        202,
+        92,
+        0.54
+      ],
+      "rim_color": "rgba(255, 216, 138, 0.48)"
+    },
+    "hot": {
+      "sky_top": [
+        148,
+        92,
+        62
+      ],
+      "sky_mid": [
+        224,
+        146,
+        82
+      ],
+      "sky_bot": [
+        255,
+        216,
+        138
+      ],
+      "wash_top": [
+        245,
+        178,
+        72,
+        0.2
+      ],
+      "wash_bot": [
+        140,
+        58,
+        32,
+        0.14
+      ],
+      "ray_color": [
+        255,
+        232,
+        162,
+        0.22
+      ],
+      "dust_color": [
+        255,
+        224,
+        145,
+        0.6
+      ],
+      "bokeh_color": [
+        245,
+        184,
+        65,
+        0.42
+      ],
+      "rim_color": "rgba(255, 216, 138, 0.48)"
+    },
+    "rain": {
+      "sky_top": [
+        24,
+        34,
+        56
+      ],
+      "sky_mid": [
+        36,
+        52,
+        82
+      ],
+      "sky_bot": [
+        60,
+        81,
+        115
+      ],
+      "wash_top": [
+        24,
+        34,
+        56,
+        0.42
+      ],
+      "wash_bot": [
+        36,
+        52,
+        82,
+        0.36
+      ],
+      "ray_color": [
+        140,
+        184,
+        222,
+        0.12
+      ],
+      "dust_color": [
+        140,
+        184,
+        222,
+        0.35
+      ],
+      "bokeh_color": [
+        255,
+        202,
+        92,
+        0.48
+      ],
+      "rim_color": "rgba(140, 184, 222, 0.46)"
+    },
+    "night": {
+      "sky_top": [
+        24,
+        34,
+        56
+      ],
+      "sky_mid": [
+        36,
+        52,
+        82
+      ],
+      "sky_bot": [
+        48,
+        62,
+        92
+      ],
+      "wash_top": [
+        20,
+        30,
+        54,
+        0.46
+      ],
+      "wash_bot": [
+        24,
+        34,
+        56,
+        0.38
+      ],
+      "ray_color": [
+        140,
+        184,
+        222,
+        0.18
+      ],
+      "dust_color": [
+        140,
+        184,
+        222,
+        0.48
+      ],
+      "bokeh_color": [
+        255,
+        202,
+        92,
+        0.62
+      ],
+      "rim_color": "rgba(140, 184, 222, 0.44)"
+    },
+    "court": {
+      "sky_top": [
+        30,
+        40,
+        54
+      ],
+      "sky_mid": [
+        44,
+        58,
+        78
+      ],
+      "sky_bot": [
+        78,
+        43,
+        30
+      ],
+      "wash_top": [
+        22,
+        34,
+        52,
+        0.28
+      ],
+      "wash_bot": [
+        30,
+        40,
+        54,
+        0.24
+      ],
+      "ray_color": [
+        244,
+        220,
+        154,
+        0.22
+      ],
+      "dust_color": [
+        244,
+        220,
+        154,
+        0.54
+      ],
+      "bokeh_color": [
+        82,
+        183,
+        136,
+        0.38
+      ],
+      "rim_color": "rgba(144, 180, 216, 0.48)"
+    }
+  },
+  "scene_bg_map": {
+    "kopitiam_dawn": "res://assets/art/bg_cutscene_dawn.webp",
+    "kopitiam_rain": "res://assets/art/bg_cutscene_dawn.webp",
+    "pantry_night": "res://assets/art/bg_cutscene_dawn.webp",
+    "street_front": "res://assets/art/bg_cutscene_street.webp",
+    "bank_office": "res://assets/art/bg_cutscene_bank.webp"
+  },
+  "timing": {
+    "title_card_auto_dismiss_sec": 2.8,
+    "typewriter_cps": 44,
+    "punct_pause_long_sec": 0.14,
+    "punct_pause_short_sec": 0.055,
+    "dip_to_black_sec": 0.56,
+    "dip_to_black_first_sec": 0.62,
+    "dip_to_black_swap_ratio": 0.48,
+    "cross_dissolve_sec": 0.44,
+    "slash_wipe_sec": 0.34,
+    "impact_flash_sec": 0.14,
+    "cut_in_sec": 0.9,
+    "sfx_callout_sec": 1.25,
+    "choice_feedback_sec": 1.7,
+    "auto_read_base_sec": 1.35,
+    "auto_read_per_char_sec": 0.026,
+    "auto_read_max_sec": 4.2,
+    "post_mg_cut_in_default_sec": 0.78,
+    "post_mg_impact_default_ms": 140,
+    "post_mg_defeat_slowmo_scale": 0.38,
+    "post_mg_defeat_slowmo_default_sec": 0.55
+  },
+  "scripts": {
+    "sandbox": {
+      "episode_code": "EPISODE EX // MODE ENDLESS HARDCORE",
+      "chapter_num": "PROLOG SANDBOX",
+      "chapter_title": "Ruko Kosong di Ujung Fajar",
+      "epigraph": "\"Setiap kedai legendaris selalu dimulai dari satu meja marmer dan secangkir kopi pertama.\"",
+      "chapter_tag": "PROLOG ENDLESS • HARI 1 — 06:00 PAGI",
+      "location_title": "Ruko Kosong Jl. Pecinan Raya No. 18",
+      "scene": "street_front",
+      "time_of_day": "morning",
+      "cinematic_letterbox": "none",
+      "cast_left": [
+        "pakhok",
+        "awen"
+      ],
+      "cast_right": [],
+      "lines": [
+        {
+          "speaker": "pakhok",
+          "name": "Paman Hok",
+          "emotion": "happy",
+          "side": "left",
+          "shot": "wide",
+          "act": "hop",
+          "manpu": "sparkle",
+          "letterbox": "subtle",
+          "mood_from": "dawn",
+          "mood": "morning",
+          "mood_duration_sec": 2.2,
+          "text": "Selamat pagi, Awen! Lihat ruko klasik di depan kita ini... Hari ini resmi menjadi awal bisnis kopitiam pertamamu!",
+          "speaker_id": "pakhok",
+          "portrait": "pakhok",
+          "speaker_name": "Paman Hok"
+        },
+        {
+          "speaker": "awen",
+          "name": "Awen (Kamu)",
+          "emotion": "happy",
+          "side": "left",
+          "shot": "closeup_left",
+          "act": "lunge",
+          "manpu": "exclaim",
+          "letterbox": "none",
+          "text": "Wah, ruangannya luas banget, Paman! Masih polos kosong seperti kanvas. Kita bisa beli & tata sendiri meja, mesin kopi, freezer, sampai AC satu per satu!",
+          "speaker_id": "awen",
+          "portrait": "awen",
+          "speaker_name": "Awen (Kamu)"
+        },
+        {
+          "speaker": "pakhok",
+          "name": "Paman Hok",
+          "emotion": "neutral",
+          "side": "left",
+          "shot": "hero_rise",
+          "act": "none",
+          "manpu": "sparkle",
+          "letterbox": "subtle",
+          "beat_pause_ms": 340,
+          "text": "Paman bantu modal awal Rp4.200.000 plus 1 Meja Marmer di gudangmu. Ingat ya, di Mode Endless Hardcore sewa ruko mulai Rp1.150.000/minggu dan terus naik, plus krisis mendadak siap menguji nyalimu! Apa mimpimu, Wen?",
+          "choices": [
+            {
+              "label": "[Hati] \"Aku ingin kedai hangat tempat semua warga merasa pulang.\"",
+              "effect": {
+                "percaya": 1,
+                "bond": [
+                  "pakhok",
+                  1
+                ]
+              },
+              "journal": {
+                "title": "Janji Pagi di Ruko Kosong",
+                "text": "Aku berjanji pada Paman Hok: kedai ini bukan sekadar mesin uang, melainkan tempat hangat di mana aroma kopi menyatukan warga."
+              },
+              "reply": {
+                "speaker": "pakhok",
+                "name": "Paman Hok",
+                "emotion": "happy",
+                "side": "left",
+                "shot": "spotlight",
+                "act": "hop",
+                "manpu": "heart",
+                "letterbox": "cinema",
+                "text": "Jawaban yang bikin hati Paman hangat, Wen! Kalau pelanggan merasa dihargai, mereka akan selalu kembali.",
+                "speaker_id": "pakhok",
+                "portrait": "pakhok",
+                "speaker_name": "Paman Hok"
+              }
+            },
+            {
+              "label": "[Data] \"Aku mau bangun imperium multi-cabang berbasis data & pecahkan rekor!\"",
+              "effect": {
+                "data": 1,
+                "bond": [
+                  "pakhok",
+                  1
+                ]
+              },
+              "journal": {
+                "title": "Visi Imperium Kopitiam",
+                "text": "Dari satu ruko kosong di Pecinan, aku akan memetakan pasar kota, mengelola HPP dengan presisi, dan membuka cabang hingga ke CBD!"
+              },
+              "reply": {
+                "speaker": "pakhok",
+                "name": "Paman Hok",
+                "emotion": "happy",
+                "side": "left",
+                "shot": "hero_rise",
+                "act": "lunge",
+                "manpu": "sparkle",
+                "cut_in_label": "VISI TYCOON!!",
+                "text": "Wah, ambisi sejati seorang Business Analyst! Paman nggak sabar lihat namamu memuncaki Papan Skor Endless!",
+                "speaker_id": "pakhok",
+                "portrait": "pakhok",
+                "speaker_name": "Paman Hok"
+              }
+            }
+          ],
+          "speaker_id": "pakhok",
+          "portrait": "pakhok",
+          "speaker_name": "Paman Hok"
+        }
+      ],
+      "action_label": "Masuk & Tata Ruko Pertamamu ->",
+      "id": "sandbox",
+      "bg": "res://assets/art/bg_cutscene_street.webp",
+      "mood": "morning",
+      "location": "Ruko Kosong Jl. Pecinan Raya No. 18"
+    },
+    "day1": {
+      "episode_code": "EPISODE 01 // BAB I",
+      "chapter_num": "BAB I",
+      "chapter_title": "Aroma Kopi di Bawah Bayang Neon",
+      "epigraph": "\"Beberapa kenangan tidak bisa dihitung di neraca laba rugi, tapi tanpa neraca yang sehat, kenangan itu akan disita.\"",
+      "chapter_tag": "PROLOG & HARI 1 • SUBUH 05:30",
+      "location_title": "Kedai Kopi Hok Seng — Jl. Pecinan Raya",
+      "scene": "kopitiam_dawn",
+      "time_of_day": "dawn",
+      "cinematic_letterbox": "cinema",
+      "cast_left": [
+        "pakhok",
+        "awen"
+      ],
+      "cast_right": [
+        "bryan"
+      ],
+      "lines": [
+        {
+          "speaker": "pakhok",
+          "name": "Pak Hok",
+          "emotion": "sad",
+          "side": "left",
+          "key_cg": "cg_day1_opening",
+          "shot": "key_cg",
+          "letterbox": "cg",
+          "transition": "dip_to_black",
+          "beat_pause_ms": 420,
+          "mood": "dawn",
+          "text": "Sejak 1998, uap ketel kuningan ini selalu menyapa warga Pecinan sebelum matahari naik... tapi pagi ini terasa jauh lebih sunyi.",
+          "speaker_id": "pakhok",
+          "portrait": "pakhok",
+          "speaker_name": "Pak Hok"
+        },
+        {
+          "speaker": "pakhok",
+          "name": "Pak Hok",
+          "emotion": "sad",
+          "side": "left",
+          "shot": "spotlight",
+          "act": "slump",
+          "manpu": "gloom_lines",
+          "letterbox": "cinema",
+          "transition": "cross_dissolve",
+          "beat_pause_ms": 360,
+          "text": "Hah... sudah subuh lagi. Nota cicilan bank Rp5.000.000 jatuh tempo persis 7 hari dari sekarang. Ayah merasa gagal, Wen... dunia berubah terlalu cepat untuk orang tua seperti Ayah.",
+          "speaker_id": "pakhok",
+          "portrait": "pakhok",
+          "speaker_name": "Pak Hok"
+        },
+        {
+          "speaker": "awen",
+          "name": "Awen (Kamu)",
+          "emotion": "neutral",
+          "side": "left",
+          "shot": "hero_rise",
+          "act": "lunge",
+          "manpu": "sparkle",
+          "cut_in_label": "TEKAD ANALIS!!",
+          "letterbox": "subtle",
+          "mood_from": "dawn",
+          "mood": "morning",
+          "mood_duration_sec": 2,
+          "text": "Ayah nggak pernah gagal. Aku pulang membawa ilmu Sistem Informasi & Business Analyst—sekarang giliranku berjuang di sisi Ayah!",
+          "choices": [
+            {
+              "label": "[Hati] \"Racikan tangan Ayah sejak 1998 nggak akan pernah bisa ditiru mesin kafe modern.\"",
+              "effect": {
+                "percaya": 1,
+                "bond": [
+                  "pakhok",
+                  1
+                ]
+              },
+              "journal": {
+                "title": "Bab I — Janji di Depan Ketel Tua",
+                "text": "Mata Ayah berkaca-kaca saat aku bilang racikan tangannya tak tergantikan. Kita akan menjaga jiwa Kedai Hok Seng sambil membenahi angkanya."
+              },
+              "reply": {
+                "speaker": "pakhok",
+                "name": "Pak Hok",
+                "emotion": "happy",
+                "side": "left",
+                "shot": "closeup_left",
+                "act": "hop",
+                "manpu": "heart",
+                "letterbox": "subtle",
+                "text": "Terima kasih, Nak... Mendengar itu membuat bahu Ayah jauh lebih ringan. Tapi lihat keluar jendela sana...",
+                "speaker_id": "pakhok",
+                "portrait": "pakhok",
+                "speaker_name": "Pak Hok"
+              }
+            },
+            {
+              "label": "[Data] \"Dengan audit HPP, margin, dan kontrol stok, kita pasti tembus Rp5 juta dalam 7 hari!\"",
+              "effect": {
+                "data": 1,
+                "bond": [
+                  "pakhok",
+                  1
+                ]
+              },
+              "journal": {
+                "title": "Bab I — Blueprint Penyelamatan 7 Hari",
+                "text": "Aku membuka laptop dan buku kas Ayah yang kusut. Angka tidak pernah berbohong—jika kita disiplin membaca data, kedai ini pasti selamat."
+              },
+              "reply": {
+                "speaker": "pakhok",
+                "name": "Pak Hok",
+                "emotion": "happy",
+                "side": "left",
+                "shot": "closeup_left",
+                "act": "hop",
+                "manpu": "sparkle",
+                "letterbox": "subtle",
+                "text": "Ayah percaya penuh pada ketajaman analisamu, Wen! Eh, tunggu... lihat di seberang jalan sana...",
+                "speaker_id": "pakhok",
+                "portrait": "pakhok",
+                "speaker_name": "Pak Hok"
+              }
+            }
+          ],
+          "speaker_id": "awen",
+          "portrait": "awen",
+          "speaker_name": "Awen (Kamu)"
+        },
+        {
+          "speaker": "bryan",
+          "name": "Bryan (Rival)",
+          "emotion": "smug",
+          "side": "right",
+          "shake": true,
+          "scene_switch": "street_front",
+          "transition": "dip_to_black",
+          "mood_from": "morning",
+          "mood": "sunset",
+          "mood_duration_sec": 2.4,
+          "shot": "dutch_villain",
+          "act": "smug_lean",
+          "manpu": "menacing",
+          "letterbox": "intense",
+          "beat_pause_ms": 460,
+          "impact_word": "DOOON!!",
+          "cut_in_label": "BRYAN — RIVAL NEON!",
+          "text": "Pagi, kopitiam kuno! Keren kan spanduk DISKON 50% raksasaku? Sengaja kupasang menutupi papan nama kalian biar semua komuter pagi belok ke kafe estetikku!",
+          "speaker_id": "bryan",
+          "portrait": "bryan",
+          "speaker_name": "Bryan (Rival)",
+          "bg_switch": "res://assets/art/bg_cutscene_street.webp"
+        },
+        {
+          "speaker": "awen",
+          "name": "Awen (Kamu)",
+          "emotion": "angry",
+          "side": "left",
+          "shake": true,
+          "shot": "clash",
+          "act": "lunge",
+          "manpu": "anger_vein",
+          "letterbox": "intense",
+          "sfx_word": "GAAAH!!",
+          "text": "Licik banget cara mainmu, Bryan! Tunggu saja—aku bakal robek spanduk liar ini, pasang papan menu otentik kita, dan kalahkan kafemu pakai DATA!",
+          "speaker_id": "awen",
+          "portrait": "awen",
+          "speaker_name": "Awen (Kamu)"
+        }
+      ],
+      "action_label": "Hadapi Sabotase Spanduk Rival (Minigame) ->",
+      "id": "day1",
+      "bg": "res://assets/art/bg_cutscene_dawn.webp",
+      "mood": "dawn",
+      "location": "Kedai Kopi Hok Seng — Jl. Pecinan Raya"
+    },
+    "day2": {
+      "episode_code": "EPISODE 02 // BAB II",
+      "chapter_num": "BAB II",
+      "chapter_title": "Suara Peluit di Trotoar Pagi",
+      "epigraph": "\"Di jalanan kota, kebocoran terbesar sebuah usaha sering kali tidak tertulis di buku pelajaran ekonomi.\"",
+      "chapter_tag": "HARI 2 • SUBUH 05:30",
+      "location_title": "Trotoar Depan Ruko Hok Seng",
+      "scene": "street_front",
+      "time_of_day": "morning",
+      "cinematic_letterbox": "subtle",
+      "cast_left": [
+        "awen",
+        "kaksiti"
+      ],
+      "cast_right": [
+        "jukir"
+      ],
+      "lines": [
+        {
+          "speaker": "kaksiti",
+          "name": "Kak Siti",
+          "emotion": "shock",
+          "side": "left",
+          "shot": "closeup_left",
+          "act": "hop",
+          "manpu": "shock_bolts",
+          "sfx_word": "GAWAT!!",
+          "text": "Mas Awen! Cepat keluar! Ada gerombolan juru parkir liar berompi oranye tiba-tiba pasang tali rafia di depan ruko kita!",
+          "speaker_id": "kaksiti",
+          "portrait": "kaksiti",
+          "speaker_name": "Kak Siti"
+        },
+        {
+          "speaker": "jukir",
+          "name": "Oknum Jukir",
+          "emotion": "smug",
+          "side": "right",
+          "shake": true,
+          "shot": "dutch_villain",
+          "act": "smug_lean",
+          "manpu": "menacing",
+          "letterbox": "intense",
+          "beat_pause_ms": 380,
+          "impact_word": "PRIIIT!!",
+          "cut_in_label": "PUNGLI TROTOAR!",
+          "text": "Priiit! Terus, terus! Motor Rp5.000, mobil Rp10.000! Kalau kedai lu mau aman, kasih jatah setoran 5% omzet harian juga buat anak-anak sini!",
+          "choices": [
+            {
+              "label": "[Pelanggan] \"Lindungi pelanggan dulu, Kak Siti! Halaman ruko ini parkir gratis resmi!\"",
+              "effect": {
+                "percaya": 1,
+                "bond": [
+                  "kaksiti",
+                  1
+                ]
+              },
+              "journal": {
+                "title": "Bab II — Trotoar Milik Bersama",
+                "text": "Kak Siti salut melihat kita tidak gentar membela kenyamanan pelanggan. Parkir tembak Rp5.000 itu membunuh minat mahasiswa dan ojol."
+              },
+              "reply": {
+                "speaker": "kaksiti",
+                "name": "Kak Siti",
+                "emotion": "happy",
+                "side": "left",
+                "shot": "hero_rise",
+                "act": "lunge",
+                "manpu": "sparkle",
+                "letterbox": "subtle",
+                "text": "Betul Mas Awen! Saya bantu awasi pelanggan yang lewat—Mas Awen usir oknum rompi oranye itu!",
+                "speaker_id": "kaksiti",
+                "portrait": "kaksiti",
+                "speaker_name": "Kak Siti"
+              }
+            },
+            {
+              "label": "[Data] \"Potongan 5% omzet itu langsung memangkas laba bersih 15%! Nggak akan kukasih!\"",
+              "effect": {
+                "data": 1
+              },
+              "journal": {
+                "title": "Bab II — Dampak Biaya Siluman",
+                "text": "Aku langsung menghitung di kepala: kehilangan 5% omzet kotor setara menghancurkan hampir seperlima margin bersih harian. Tidak boleh kompromi!"
+              },
+              "reply": {
+                "speaker": "jukir",
+                "name": "Oknum Jukir",
+                "emotion": "angry",
+                "side": "right",
+                "shake": true,
+                "shot": "clash",
+                "act": "lunge",
+                "manpu": "anger_vein",
+                "letterbox": "intense",
+                "text": "Wih, ngomongnya tinggi amat anak kuliahan! Coba aja usir kami kalau berani!",
+                "speaker_id": "jukir",
+                "portrait": "jukir",
+                "speaker_name": "Oknum Jukir"
+              }
+            }
+          ],
+          "speaker_id": "jukir",
+          "portrait": "jukir",
+          "speaker_name": "Oknum Jukir"
+        }
+      ],
+      "action_label": "Usir Pungli Parkir Liar (Minigame) ->",
+      "id": "day2",
+      "bg": "res://assets/art/bg_cutscene_street.webp",
+      "mood": "morning",
+      "location": "Trotoar Depan Ruko Hok Seng"
+    },
+    "day3": {
+      "episode_code": "EPISODE 03 // BAB III",
+      "chapter_num": "BAB III",
+      "chapter_title": "Hujan di Atas Amplop Cokelat",
+      "epigraph": "\"Saat langit runtuh menjadi badai, di situlah keteguhan prinsip sebuah usaha benar-benar diuji.\"",
+      "chapter_tag": "HARI 3 • SUBUH 05:30 — HUJAN BADAI",
+      "location_title": "Kedai Kopi Hok Seng (Hujan Deras)",
+      "scene": "kopitiam_rain",
+      "time_of_day": "rain",
+      "cinematic_letterbox": "cinema",
+      "cast_left": [
+        "awen",
+        "darto"
+      ],
+      "cast_right": [
+        "ormas"
+      ],
+      "lines": [
+        {
+          "speaker": "ormas",
+          "name": "Oknum Ormas",
+          "emotion": "smug",
+          "side": "right",
+          "shake": true,
+          "key_cg": "cg_day3_ormas",
+          "shot": "key_cg",
+          "letterbox": "cg",
+          "transition": "dip_to_black",
+          "beat_pause_ms": 480,
+          "impact_word": "BRAK!!",
+          "text": "Pagi, Bos muda! Hujan deras begini enaknya ngopi sambil tanda tangan \"Proposal Dana Pembinaan Keamanan & Kebersihan Kawasan\". Cuma Rp1.200.000 kok!",
+          "speaker_id": "ormas",
+          "portrait": "ormas",
+          "speaker_name": "Oknum Ormas"
+        },
+        {
+          "speaker": "darto",
+          "name": "Bang Darto",
+          "emotion": "smug",
+          "side": "left",
+          "shot": "spotlight",
+          "act": "smug_lean",
+          "manpu": "sweatdrop",
+          "letterbox": "cinema",
+          "transition": "cross_dissolve",
+          "beat_pause_ms": 340,
+          "sfx_word": "PSSST...",
+          "text": "Pssst Wen... pas banget hujan badai gini harga kopi naik. Gua bawa kopi bubuk \"spesial\" oplosan jagung setengah harga! Lumayan buat nebelin kas bank.",
+          "speaker_id": "darto",
+          "portrait": "darto",
+          "speaker_name": "Bang Darto"
+        },
+        {
+          "speaker": "awen",
+          "name": "Awen (Kamu)",
+          "emotion": "angry",
+          "side": "left",
+          "shot": "hero_rise",
+          "act": "lunge",
+          "manpu": "exclaim",
+          "letterbox": "intense",
+          "cut_in_label": "TOLAK PUNGLI!!",
+          "text": "Satu per satu! Pertama kita hadapi dulu amplop proposal fiktif ini di depan mata semua orang!",
+          "choices": [
+            {
+              "label": "[Hukum] \"Semua retribusi resmi kami tercatat sah di kelurahan. Mari kita bedah rincian kalian!\"",
+              "effect": {
+                "data": 1,
+                "bond": [
+                  "ratna",
+                  1
+                ]
+              },
+              "journal": {
+                "title": "Bab III — Hujan & Kertas Legal",
+                "text": "Di tengah derai hujan badai, aku menyadari satu kekuatan terbesar pebisnis jujur: pembukuan dan izin resmi yang tidak bisa dibantah intimidasi."
+              },
+              "reply": {
+                "speaker": "ormas",
+                "name": "Oknum Ormas",
+                "emotion": "angry",
+                "side": "right",
+                "shake": true,
+                "shot": "clash",
+                "act": "lunge",
+                "manpu": "anger_vein",
+                "letterbox": "intense",
+                "text": "Heh, berani juga lu adu pasal sama kami! Coba buktikan dalam 48 detik!",
+                "speaker_id": "ormas",
+                "portrait": "ormas",
+                "speaker_name": "Oknum Ormas"
+              }
+            },
+            {
+              "label": "[Warga] \"Kami warga ruko sudah saling jaga sejak 1998. Jangan menakuti pelanggan kami!\"",
+              "effect": {
+                "percaya": 1,
+                "bond": [
+                  "engkong",
+                  1
+                ]
+              },
+              "journal": {
+                "title": "Bab III — Harga Diri Kedai Tua",
+                "text": "Engkong Lim dan tetangga ruko ikut menatap tajam ke arah oknum ormas itu. Kedai ini tidak sendirian."
+              },
+              "reply": {
+                "speaker": "ormas",
+                "name": "Oknum Ormas",
+                "emotion": "smug",
+                "side": "right",
+                "shot": "clash",
+                "act": "smug_lean",
+                "manpu": "menacing",
+                "letterbox": "intense",
+                "text": "Oke, kalau memang merasa legal, tunjukkan bukti pasalmu sekarang!",
+                "speaker_id": "ormas",
+                "portrait": "ormas",
+                "speaker_name": "Oknum Ormas"
+              }
+            }
+          ],
+          "speaker_id": "awen",
+          "portrait": "awen",
+          "speaker_name": "Awen (Kamu)"
+        }
+      ],
+      "action_label": "Negosiasi & Audit Proposal Ormas (Minigame) ->",
+      "id": "day3",
+      "bg": "res://assets/art/bg_cutscene_dawn.webp",
+      "mood": "rain",
+      "location": "Kedai Kopi Hok Seng (Hujan Deras)"
+    },
+    "day4": {
+      "episode_code": "EPISODE 04 // BAB IV",
+      "chapter_num": "BAB IV",
+      "chapter_title": "Roda yang Berhenti di Jalan Protokol",
+      "epigraph": "\"Sebuah bisnis bukan hanya bangunan dan mesin—ia bernapas lewat tangan-tangan lelah orang yang menjaganya.\"",
+      "chapter_tag": "HARI 4 • SUBUH 05:30",
+      "location_title": "Jalan Protokol Macet & Dapur Kedai",
+      "scene": "street_front",
+      "time_of_day": "dawn",
+      "cinematic_letterbox": "cinema",
+      "cast_left": [
+        "awen",
+        "kaksiti"
+      ],
+      "cast_right": [
+        "ojol"
+      ],
+      "lines": [
+        {
+          "speaker": "ojol",
+          "name": "Sopir Logistik",
+          "emotion": "shock",
+          "side": "right",
+          "shake": true,
+          "shot": "dutch_hero",
+          "act": "recoil",
+          "manpu": "shock_bolts",
+          "letterbox": "cinema",
+          "impact_word": "DARURAT!!",
+          "text": "Gawat Mas Awen! Truk kontainer mogok melintang di jalan protokol! Pikap bahan segar kita—susu, roti, telur, es kristal—terjebak macet total!",
+          "speaker_id": "ojol",
+          "portrait": "ojol",
+          "speaker_name": "Sopir Logistik"
+        },
+        {
+          "speaker": "kaksiti",
+          "name": "Kak Siti",
+          "emotion": "sad",
+          "side": "left",
+          "shot": "spotlight",
+          "act": "slump",
+          "manpu": "sweatdrop",
+          "letterbox": "cinema",
+          "transition": "cross_dissolve",
+          "beat_pause_ms": 480,
+          "text": "Mas... saya juga harus jujur hari ini. Gaji saya sudah menunggak 2 bulan dan uang sekolah adik saya jatuh tempo. Bryan barusan menawari saya kerja di kafenya...",
+          "choices": [
+            {
+              "label": "[Hati] \"Maafkan kami, Kak Siti. Hak Kak Siti adalah prioritas—habis urus pikap kita selesaikan!\"",
+              "effect": {
+                "percaya": 1,
+                "bond": [
+                  "kaksiti",
+                  1
+                ]
+              },
+              "journal": {
+                "title": "Bab IV — Tangan yang Menyeduh Kopi",
+                "text": "Baru kali ini aku melihat Kak Siti setegang itu. Sebagai analis, mudah melihat gaji sebagai sekadar angka beban—padahal di baliknya ada keluarga yang bergantung."
+              },
+              "reply": {
+                "speaker": "kaksiti",
+                "name": "Kak Siti",
+                "emotion": "happy",
+                "side": "left",
+                "shot": "closeup_left",
+                "act": "hop",
+                "manpu": "heart",
+                "letterbox": "subtle",
+                "text": "Makasih banyak, Mas Awen... Saya masih ingin bertahan di Kedai Pak Hok. Ayo selamatkan pikap bahan dulu!",
+                "speaker_id": "kaksiti",
+                "portrait": "kaksiti",
+                "speaker_name": "Kak Siti"
+              }
+            },
+            {
+              "label": "[Data] \"Beri aku 5 menit pandu pikap lewat gang tikus, lalu kita buka proyeksi arus kas bersama.\"",
+              "effect": {
+                "data": 1
+              },
+              "journal": {
+                "title": "Bab IV — Krisis Ganda Rantai Pasok & SDM",
+                "text": "Logistik macet dan risiko kehilangan barista senior datang bersamaan. Aku harus tenang dan menyelesaikannya satu per satu dengan terukur."
+              },
+              "reply": {
+                "speaker": "ojol",
+                "name": "Sopir Logistik",
+                "emotion": "shock",
+                "side": "right",
+                "shot": "closeup_right",
+                "act": "lunge",
+                "manpu": "exclaim",
+                "letterbox": "subtle",
+                "text": "Cepat Mas Awen! Es batunya mulai mencair di bak belakang!",
+                "speaker_id": "ojol",
+                "portrait": "ojol",
+                "speaker_name": "Sopir Logistik"
+              }
+            }
+          ],
+          "speaker_id": "kaksiti",
+          "portrait": "kaksiti",
+          "speaker_name": "Kak Siti"
+        }
+      ],
+      "action_label": "Pandu Rute Gang Tikus Logistik (Minigame) ->",
+      "id": "day4",
+      "bg": "res://assets/art/bg_cutscene_street.webp",
+      "mood": "dawn",
+      "location": "Jalan Protokol Macet & Dapur Kedai"
+    },
+    "day5": {
+      "episode_code": "EPISODE 05 // BAB V",
+      "chapter_num": "BAB V",
+      "chapter_title": "Harga Sebuah Kenangan",
+      "epigraph": "\"Selalu ada seseorang yang datang membawa cek tunai tepat di saat kakimu paling goyah.\"",
+      "chapter_tag": "HARI 5 • SUBUH 05:30 — KRISIS GUDANG & PAJAK +40%",
+      "location_title": "Kedai & Gudang Penyimpanan Belakang",
+      "scene": "pantry_night",
+      "time_of_day": "night",
+      "cinematic_letterbox": "cinema",
+      "cast_left": [
+        "pakhok",
+        "awen"
+      ],
+      "cast_right": [
+        "bryan"
+      ],
+      "lines": [
+        {
+          "speaker": "pakhok",
+          "name": "Pak Hok",
+          "emotion": "shock",
+          "side": "left",
+          "shake": true,
+          "shot": "closeup_left",
+          "act": "recoil",
+          "manpu": "shock_bolts",
+          "letterbox": "cinema",
+          "impact_word": "KRAAAK!!",
+          "text": "Awen!! Ventilasi gudang jebol semalaman! Kawanan tikus kota menyerbu karung biji kopi dan peti roti sisa kemarin!",
+          "speaker_id": "pakhok",
+          "portrait": "pakhok",
+          "speaker_name": "Pak Hok"
+        },
+        {
+          "speaker": "awen",
+          "name": "Awen (Kamu)",
+          "emotion": "sad",
+          "side": "left",
+          "shot": "dutch_hero",
+          "act": "slump",
+          "manpu": "gloom_lines",
+          "letterbox": "cinema",
+          "beat_pause_ms": 360,
+          "text": "Dan barusan masuk berita pemerintah menaikkan tarif pajak impor bahan baku +40%! Kalau stok sisa ini rusak, HPP hari ini bakal meledak!",
+          "speaker_id": "awen",
+          "portrait": "awen",
+          "speaker_name": "Awen (Kamu)"
+        },
+        {
+          "speaker": "bryan",
+          "name": "Bryan (Rival)",
+          "emotion": "smug",
+          "side": "right",
+          "shake": true,
+          "shot": "dutch_villain",
+          "act": "smug_lean",
+          "manpu": "menacing",
+          "letterbox": "intense",
+          "transition": "cross_dissolve",
+          "beat_pause_ms": 440,
+          "cut_in_label": "TAWARAN Rp300 JUTA!",
+          "text": "Hahaha, kasihan amat sih! Nih, cek tunai Rp300 juta buat beli ruko tua kalian sekarang juga. Ambil uangnya, istirahat yang tenang!",
+          "choices": [
+            {
+              "label": "[Prinsip] \"Simpan cekmu, Bryan! Warisan keluarga ini tidak dijual dengan harga berapa pun!\"",
+              "effect": {
+                "percaya": 1,
+                "bond": [
+                  "pakhok",
+                  1
+                ]
+              },
+              "journal": {
+                "title": "Bab V — Cek Rp300 Juta",
+                "text": "Bryan pikir semua hal di dunia bisa dinilai dengan angka nol di selembar cek. Wajah bangga Ayah saat aku menolaknya lebih berharga dari itu."
+              },
+              "reply": {
+                "speaker": "pakhok",
+                "name": "Pak Hok",
+                "emotion": "happy",
+                "side": "left",
+                "shot": "hero_rise",
+                "act": "hop",
+                "manpu": "heart",
+                "letterbox": "subtle",
+                "text": "Ayo ambil sapu, Wen! Kita usir tikus-tikus ini bareng-bareng!",
+                "speaker_id": "pakhok",
+                "portrait": "pakhok",
+                "speaker_name": "Pak Hok"
+              }
+            },
+            {
+              "label": "[Data] \"Valuasi aset ruko & brand Hok Seng jauh di atas Rp300 juta. Hitunganmu ngawur, Bryan.\"",
+              "effect": {
+                "data": 1,
+                "bond": [
+                  "bryan",
+                  1
+                ]
+              },
+              "journal": {
+                "title": "Bab V — Valuasi Undervalued",
+                "text": "Bryan tampak terkejut saat aku mematahkan tawarannya pakai valuasi properti & goodwill brand. Sekarang saatnya menyelamatkan stok gudang!"
+              },
+              "reply": {
+                "speaker": "bryan",
+                "name": "Bryan (Rival)",
+                "emotion": "angry",
+                "side": "right",
+                "shake": true,
+                "shot": "clash",
+                "act": "lunge",
+                "manpu": "anger_vein",
+                "letterbox": "intense",
+                "text": "Cih, sombong sekali! Lihat saja apakah kalian selamat dari pajak impor +40% hari ini!",
+                "speaker_id": "bryan",
+                "portrait": "bryan",
+                "speaker_name": "Bryan (Rival)"
+              }
+            }
+          ],
+          "speaker_id": "bryan",
+          "portrait": "bryan",
+          "speaker_name": "Bryan (Rival)"
+        }
+      ],
+      "action_label": "Usir Kawanan Tikus Gudang (Minigame) ->",
+      "id": "day5",
+      "bg": "res://assets/art/bg_cutscene_dawn.webp",
+      "mood": "night",
+      "location": "Kedai & Gudang Penyimpanan Belakang"
+    },
+    "day6": {
+      "episode_code": "EPISODE 06 // BAB VI",
+      "chapter_num": "BAB VI",
+      "chapter_title": "Tinta Palsu di Kertas Tua",
+      "epigraph": "\"Di bawah matahari 36 derajat, kebohongan paling rapi pun selalu meninggalkan celah di ujung materai.\"",
+      "chapter_tag": "HARI 6 • SUBUH 05:30 — GELOMBANG PANAS 36°C",
+      "location_title": "Depan Ruko Kedai Hok Seng (Panas Terik)",
+      "scene": "street_front",
+      "time_of_day": "hot",
+      "cinematic_letterbox": "cinema",
+      "cast_left": [
+        "awen",
+        "engkong"
+      ],
+      "cast_right": [
+        "mafia"
+      ],
+      "lines": [
+        {
+          "speaker": "mafia",
+          "name": "Mafia Tanah",
+          "emotion": "smug",
+          "side": "right",
+          "shake": true,
+          "shot": "dutch_villain",
+          "act": "smug_lean",
+          "manpu": "menacing",
+          "letterbox": "intense",
+          "beat_pause_ms": 420,
+          "impact_word": "SOMASI!!",
+          "cut_in_label": "MAFIA TANAH!",
+          "text": "Selamat pagi! Berdasarkan surat somasi berkop resmi ini, sertifikat ruko Hok Seng telah dilelang sepihak. Silakan kosongkan kedai sebelum kami rantai!",
+          "speaker_id": "mafia",
+          "portrait": "mafia",
+          "speaker_name": "Mafia Tanah"
+        },
+        {
+          "speaker": "engkong",
+          "name": "Engkong Lim",
+          "emotion": "angry",
+          "side": "left",
+          "shake": true,
+          "shot": "closeup_left",
+          "act": "lunge",
+          "manpu": "anger_vein",
+          "letterbox": "cinema",
+          "sfx_word": "KURANG AJAR!!",
+          "text": "Eh kurang ajar!! Saya saksi mata Pak Hok beli sewa sah sejak tahun 1998! Awen, periksa surat mereka dengan ketelitian analis kamu!",
+          "choices": [
+            {
+              "label": "[Audit] \"Serahkan surat itu ke sini! Aku akan audit setiap huruf, tanggal, dan tanda tangannya!\"",
+              "effect": {
+                "data": 1,
+                "bond": [
+                  "engkong",
+                  1
+                ]
+              },
+              "journal": {
+                "title": "Bab VI — Audit di Depan Warga",
+                "text": "Engkong Lim berdiri tepat di sampingku membela kedai Ayah. Kini aku akan membuktikan bahwa mata seorang Business Analyst lebih tajam dari gertakan mafia tanah!"
+              },
+              "reply": {
+                "speaker": "engkong",
+                "name": "Engkong Lim",
+                "emotion": "happy",
+                "side": "left",
+                "shot": "hero_rise",
+                "act": "hop",
+                "manpu": "sparkle",
+                "cut_in_label": "AUDIT FORENSIK!!",
+                "text": "Nah gitu dong! Bikin malu penipu berdasi itu di depan seluruh Pecinan Raya!",
+                "speaker_id": "engkong",
+                "portrait": "engkong",
+                "speaker_name": "Engkong Lim"
+              }
+            },
+            {
+              "label": "[Hati] \"Terima kasih sudah selalu berdiri bersama kami, Engkong. Kedai ini aman di tanganku!\"",
+              "effect": {
+                "percaya": 1,
+                "bond": [
+                  "engkong",
+                  1
+                ]
+              },
+              "journal": {
+                "title": "Bab VI — Solidaritas Pecinan Raya",
+                "text": "Kehangatan Engkong Lim dan para pelanggan setia mengingatkan kenapa kedai ini layak diperjuangkan mati-matian."
+              },
+              "reply": {
+                "speaker": "mafia",
+                "name": "Mafia Tanah",
+                "emotion": "smug",
+                "side": "right",
+                "shot": "clash",
+                "act": "smug_lean",
+                "manpu": "menacing",
+                "letterbox": "intense",
+                "text": "Banyak drama! Coba temukan kejanggalan di surat kami kalau memang sanggup!",
+                "speaker_id": "mafia",
+                "portrait": "mafia",
+                "speaker_name": "Mafia Tanah"
+              }
+            }
+          ],
+          "speaker_id": "engkong",
+          "portrait": "engkong",
+          "speaker_name": "Engkong Lim"
+        }
+      ],
+      "action_label": "Audit Sertifikat Palsu Mafia Tanah (Minigame) ->",
+      "id": "day6",
+      "bg": "res://assets/art/bg_cutscene_street.webp",
+      "mood": "hot",
+      "location": "Depan Ruko Kedai Hok Seng (Panas Terik)"
+    },
+    "day7": {
+      "episode_code": "EPISODE 07 // FINAL",
+      "chapter_num": "BAB VII (FINAL)",
+      "chapter_title": "Di Hadapan Palu dan Pembukuan",
+      "epigraph": "\"Tujuh hari penuh keringat, hujan, dan angka kini bermuara di satu meja penentuan.\"",
+      "chapter_tag": "HARI 7 (FINAL) • 06:00 PAGI — PENENTUAN NASIB",
+      "location_title": "Kedai Hok Seng & Ruang Evaluasi Bank Nusantara",
+      "scene": "bank_office",
+      "time_of_day": "court",
+      "cinematic_letterbox": "intense",
+      "cast_left": [
+        "pakhok",
+        "awen"
+      ],
+      "cast_right": [
+        "ratna",
+        "bryan"
+      ],
+      "lines": [
+        {
+          "speaker": "ratna",
+          "name": "Bu Ratna (Bank)",
+          "emotion": "neutral",
+          "side": "right",
+          "shot": "spotlight",
+          "act": "none",
+          "manpu": "exclaim",
+          "letterbox": "intense",
+          "transition": "dip_to_black",
+          "beat_pause_ms": 460,
+          "text": "Selamat pagi, Saudara Awen dan Pak Hok. Hari ini batas akhir pelunasan cicilan Rp5.000.000. Kedai boleh beroperasi setengah hari sampai pukul 12:00.",
+          "speaker_id": "ratna",
+          "portrait": "ratna",
+          "speaker_name": "Bu Ratna (Bank)"
+        },
+        {
+          "speaker": "bryan",
+          "name": "Bryan (Rival)",
+          "emotion": "smug",
+          "side": "right",
+          "shake": true,
+          "shot": "dutch_villain",
+          "act": "smug_lean",
+          "manpu": "menacing",
+          "letterbox": "intense",
+          "beat_pause_ms": 380,
+          "impact_word": "TANTANGAN!!",
+          "cut_in_label": "BRYAN — AUDIT TANDINGAN!",
+          "text": "Tepat jam 13:30 aku akan memaparkan audit tandinganku di meja ini, Bu Ratna! Aku siap bayar tunai lelang ruko mereka begitu mereka gagal menjawab!",
+          "speaker_id": "bryan",
+          "portrait": "bryan",
+          "speaker_name": "Bryan (Rival)"
+        },
+        {
+          "speaker": "pakhok",
+          "name": "Pak Hok",
+          "emotion": "happy",
+          "side": "left",
+          "shot": "closeup_left",
+          "act": "none",
+          "manpu": "heart",
+          "letterbox": "cinema",
+          "transition": "cross_dissolve",
+          "beat_pause_ms": 420,
+          "text": "Apapun hasilnya siang nanti, Ayah sudah sangat bangga melihat perjuanganmu selama 7 hari ini, Wen.",
+          "choices": [
+            {
+              "label": "[Hati] \"Kita sudah melangkah sejauh ini bersama, Yah. Hari ini kita menangkan untuk Kedai Hok Seng!\"",
+              "effect": {
+                "percaya": 1,
+                "bond": [
+                  "pakhok",
+                  1
+                ]
+              },
+              "journal": {
+                "title": "Bab VII — Pagi Terakhir Sebelum Sidang",
+                "text": "Senyum tenang Ayah di pagi ketujuh menghilangkan seluruh rasa gugupku. Kita akan membuka kedai setengah hari dengan sepenuh hati."
+              },
+              "reply": {
+                "speaker": "awen",
+                "name": "Awen (Kamu)",
+                "emotion": "neutral",
+                "side": "left",
+                "shot": "hero_rise",
+                "act": "lunge",
+                "manpu": "sparkle",
+                "cut_in_label": "HARI PENENTUAN!!",
+                "letterbox": "intense",
+                "text": "Ayo maksimalkan sesi pagi 06:30–12:00, lalu jam 13:30 kita patahkan semua fitnah Bryan!",
+                "speaker_id": "awen",
+                "portrait": "awen",
+                "speaker_name": "Awen (Kamu)"
+              }
+            },
+            {
+              "label": "[Data] \"Bu Ratna, saya siap mempertanggungjawabkan rasio HPP, Margin, dan Solvabilitas kami!\"",
+              "effect": {
+                "data": 1,
+                "bond": [
+                  "ratna",
+                  1
+                ]
+              },
+              "journal": {
+                "title": "Bab VII — Kesiapan Data Final",
+                "text": "Bu Ratna mengangguk tipis menghargai kesiapan pembukuanku. Aku harus memeriksa Dashboard TAB sebelum pukul 12:00!"
+              },
+              "reply": {
+                "speaker": "ratna",
+                "name": "Bu Ratna (Bank)",
+                "emotion": "happy",
+                "side": "right",
+                "shot": "closeup_right",
+                "act": "none",
+                "manpu": "sparkle",
+                "letterbox": "cinema",
+                "text": "Sikap yang profesional, Saudara Awen. Saya tunggu laporan lengkap Anda pukul 13:30.",
+                "speaker_id": "ratna",
+                "portrait": "ratna",
+                "speaker_name": "Bu Ratna (Bank)"
+              }
+            }
+          ],
+          "speaker_id": "pakhok",
+          "portrait": "pakhok",
+          "speaker_name": "Pak Hok"
+        }
+      ],
+      "action_label": "Masuk Persiapan Terakhir Hari 7 ->",
+      "id": "day7",
+      "bg": "res://assets/art/bg_cutscene_bank.webp",
+      "mood": "court",
+      "location": "Kedai Hok Seng & Ruang Evaluasi Bank Nusantara"
+    },
+    "day7_pre_duel": {
+      "episode_code": "EPISODE FINAL // KLIMAKS",
+      "chapter_num": "KLIMAKS",
+      "chapter_title": "Duel Data di Meja Bank",
+      "epigraph": "\"Kebenaran data adalah perisai terakhir seorang Business Analyst.\"",
+      "chapter_tag": "KLIMAKS HARI 7 • 13:30 — SIDANG BANK NUSANTARA",
+      "location_title": "Sidang Evaluasi Kreditur — Bank Nusantara",
+      "scene": "bank_office",
+      "time_of_day": "court",
+      "cinematic_letterbox": "intense",
+      "cast_left": [
+        "pakhok",
+        "awen"
+      ],
+      "cast_right": [
+        "ratna",
+        "bryan"
+      ],
+      "lines": [
+        {
+          "speaker": "ratna",
+          "name": "Bu Ratna (Bank)",
+          "emotion": "neutral",
+          "side": "right",
+          "shake": true,
+          "key_cg": "cg_day7_bank",
+          "shot": "key_cg",
+          "letterbox": "cg",
+          "transition": "dip_to_black",
+          "beat_pause_ms": 560,
+          "sfx_event": "gavel",
+          "impact_word": "TOK!! TOK!!",
+          "cut_in_label": "SIDANG DIMULAI!!",
+          "text": "Pukul 13:30 tepat. Sidang evaluasi pelunasan utang Kedai Kopi Hok Seng dimulai! Saudara Bryan mengajukan klaim bahwa pembukuan kedai Anda merugi.",
+          "speaker_id": "ratna",
+          "portrait": "ratna",
+          "speaker_name": "Bu Ratna (Bank)"
+        },
+        {
+          "speaker": "bryan",
+          "name": "Bryan (Rival)",
+          "emotion": "smug",
+          "side": "right",
+          "shot": "dutch_villain",
+          "act": "smug_lean",
+          "manpu": "menacing",
+          "letterbox": "intense",
+          "transition": "cross_dissolve",
+          "beat_pause_ms": 420,
+          "sfx_word": "HEH...",
+          "text": "Heh, lihat saja Bu Ratna—dia pasti panik dan nggak hafal rasio HPP, Margin Kotor, maupun Solvabilitas Kas kedainya sendiri!",
+          "speaker_id": "bryan",
+          "portrait": "bryan",
+          "speaker_name": "Bryan (Rival)"
+        },
+        {
+          "speaker": "awen",
+          "name": "Awen (Kamu)",
+          "emotion": "angry",
+          "side": "left",
+          "shake": true,
+          "shot": "clash",
+          "act": "lunge",
+          "manpu": "sparkle",
+          "letterbox": "intense",
+          "beat_pause_ms": 360,
+          "impact_word": "OBJECTION!!",
+          "cut_in_label": "SKAKMAT DATA!!",
+          "text": "Silakan tanya apapun, Bu Ratna! Semua pembukuan, nota, dan rasio finansial Kedai Hok Seng ada di ujung jariku!",
+          "speaker_id": "awen",
+          "portrait": "awen",
+          "speaker_name": "Awen (Kamu)"
+        }
+      ],
+      "action_label": "MULAI DUEL DATA MEJA BANK! ->",
+      "id": "day7_pre_duel",
+      "bg": "res://assets/art/bg_cutscene_bank.webp",
+      "mood": "court",
+      "location": "Sidang Evaluasi Kreditur — Bank Nusantara"
+    }
+  }
+}

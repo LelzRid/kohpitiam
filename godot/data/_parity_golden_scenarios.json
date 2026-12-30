@@ -1,0 +1,782 @@
+{
+  "schema_version": 1,
+  "source": "kohpitiam/js/engine/state.js + endings.js + dashboard.js",
+  "hpp_cases": [
+    {
+      "name": "standar_dinein",
+      "tier": "standar",
+      "sop": "standar",
+      "cheapKopi": false,
+      "pakhokBond": 2,
+      "roaster": 0,
+      "takeout": false,
+      "menu": "kopi_susu_panas",
+      "expected_unit_costs": {
+        "kopi": 2200,
+        "susu": 1900,
+        "roti": 2600,
+        "telur": 2800,
+        "esgula": 1000,
+        "cup": 900
+      },
+      "expected_usage": {
+        "kopi": 1,
+        "susu": 1,
+        "esgula": 1
+      },
+      "expected_hpp": 5100,
+      "expected_margin_pct": 73.1579
+    },
+    {
+      "name": "standar_takeout",
+      "tier": "standar",
+      "sop": "standar",
+      "cheapKopi": false,
+      "pakhokBond": 2,
+      "roaster": 0,
+      "takeout": true,
+      "menu": "es_kopi_susu",
+      "expected_unit_costs": {
+        "kopi": 2200,
+        "susu": 1900,
+        "roti": 2600,
+        "telur": 2800,
+        "esgula": 1000,
+        "cup": 900
+      },
+      "expected_usage": {
+        "kopi": 1,
+        "susu": 1,
+        "esgula": 2,
+        "cup": 1
+      },
+      "expected_hpp": 7000,
+      "expected_margin_pct": 66.6667
+    },
+    {
+      "name": "hemat_ekonomis_pakhok_roaster",
+      "tier": "ekonomis",
+      "sop": "hemat",
+      "cheapKopi": false,
+      "pakhokBond": 5,
+      "roaster": 1,
+      "takeout": true,
+      "menu": "kopi_susu_panas",
+      "expected_unit_costs": {
+        "kopi": 1850,
+        "susu": 1550,
+        "roti": 2150,
+        "telur": 2300,
+        "esgula": 850,
+        "cup": 750
+      },
+      "expected_usage": {
+        "kopi": 0.9,
+        "susu": 0.9,
+        "esgula": 0.9,
+        "cup": 1
+      },
+      "expected_hpp": 4326,
+      "expected_margin_pct": 77.2316
+    },
+    {
+      "name": "signature_specialty_cheapkopi",
+      "tier": "specialty",
+      "sop": "signature",
+      "cheapKopi": true,
+      "pakhokBond": 4,
+      "roaster": 1,
+      "takeout": false,
+      "menu": "kopi_gula_aren_botol",
+      "expected_unit_costs": {
+        "kopi": 1200,
+        "susu": 2050,
+        "roti": 2800,
+        "telur": 3050,
+        "esgula": 1100,
+        "cup": 1000
+      },
+      "expected_usage": {
+        "kopi": 3.3,
+        "susu": 2.2,
+        "esgula": 2.2
+      },
+      "expected_hpp": 10296,
+      "expected_margin_pct": 84.8588
+    }
+  ],
+  "bep_cases": [
+    {
+      "name": "story_day1_base",
+      "mode": "story",
+      "day": 1,
+      "branches": [],
+      "loan_indices": [],
+      "expected": {
+        "base_opex": 95000,
+        "furniture_upkeep": 0,
+        "payroll": 95000,
+        "main_shop_rent_pro_rata": 0,
+        "branch_rent_pro_rata": 0,
+        "rent_pro_rata": 0,
+        "daily_interest": 0,
+        "fixed_daily_cost": 190000,
+        "avg_price": 17778,
+        "avg_contribution_margin": 14244,
+        "bep_units": 14,
+        "bep_revenue": 248892
+      }
+    },
+    {
+      "name": "endless_day14_2branches_2loans",
+      "mode": "sandbox",
+      "day": 14,
+      "branches": [
+        "cabang_kampus",
+        "cabang_cbd"
+      ],
+      "loan_indices": [
+        0,
+        1
+      ],
+      "expected": {
+        "base_opex": 95000,
+        "furniture_upkeep": 0,
+        "payroll": 0,
+        "main_shop_rent_pro_rata": 185714,
+        "branch_rent_pro_rata": 192858,
+        "rent_pro_rata": 378572,
+        "daily_interest": 185000,
+        "fixed_daily_cost": 658572,
+        "avg_price": 17750,
+        "avg_contribution_margin": 14338,
+        "bep_units": 46,
+        "bep_revenue": 816500
+      }
+    }
+  ],
+  "waterfall_case": {
+    "start_kas": 3500000,
+    "transactions": [
+      [
+        "revenue",
+        420000,
+        "Penjualan Kopi"
+      ],
+      [
+        "tips",
+        35000,
+        "Tips Pelanggan"
+      ],
+      [
+        "vip_bonus",
+        180000,
+        "Bonus VIP Live: REZA ARAP"
+      ],
+      [
+        "minigame_bonus",
+        200000,
+        "Bonus Viral"
+      ],
+      [
+        "branch_net",
+        310000,
+        "Laba Cabang"
+      ],
+      [
+        "ba_task",
+        450000,
+        "Keputusan BA"
+      ],
+      [
+        "loan",
+        2000000,
+        "KUR Mikro"
+      ],
+      [
+        "loan",
+        -500000,
+        "Cicilan Bank"
+      ],
+      [
+        "restock",
+        -260000,
+        "Belanja Bahan"
+      ],
+      [
+        "furniture",
+        -350000,
+        "Beli Meja"
+      ],
+      [
+        "branch_capex",
+        -2200000,
+        "Buka Cabang"
+      ],
+      [
+        "rd",
+        -450000,
+        "R&D Menu"
+      ],
+      [
+        "marketing",
+        -350000,
+        "Brosur"
+      ],
+      [
+        "hr",
+        -150000,
+        "Rekrut"
+      ],
+      [
+        "payroll",
+        -95000,
+        "Gaji"
+      ],
+      [
+        "opex",
+        -95000,
+        "OpEx"
+      ],
+      [
+        "rent",
+        -500000,
+        "Sewa"
+      ],
+      [
+        "interest",
+        -50000,
+        "Bunga"
+      ],
+      [
+        "illegal",
+        -120000,
+        "Pungli"
+      ]
+    ],
+    "expected_end_kas": 1975000,
+    "expected_revenue": 420000,
+    "expected_tips": 35000,
+    "expected_vip_bonus": 180000,
+    "expected_steps": [
+      {
+        "label": "Omzet",
+        "val": 455000,
+        "type": "pos"
+      },
+      {
+        "label": "Bonus/VIP",
+        "val": 380000,
+        "type": "pos"
+      },
+      {
+        "label": "Laba Cbg",
+        "val": 310000,
+        "type": "pos"
+      },
+      {
+        "label": "BA Task",
+        "val": 450000,
+        "type": "pos"
+      },
+      {
+        "label": "Pinjaman",
+        "val": 1500000,
+        "type": "pos"
+      },
+      {
+        "label": "Belanja",
+        "val": -260000,
+        "type": "neg"
+      },
+      {
+        "label": "Furnitur",
+        "val": -350000,
+        "type": "neg"
+      },
+      {
+        "label": "Buka Cbg",
+        "val": -2200000,
+        "type": "neg"
+      },
+      {
+        "label": "R&D",
+        "val": -450000,
+        "type": "neg"
+      },
+      {
+        "label": "Marketing",
+        "val": -350000,
+        "type": "neg"
+      },
+      {
+        "label": "HR/Latih",
+        "val": -150000,
+        "type": "neg"
+      },
+      {
+        "label": "Gaji Staf",
+        "val": -95000,
+        "type": "neg"
+      },
+      {
+        "label": "OpEx/Sewa",
+        "val": -645000,
+        "type": "neg"
+      },
+      {
+        "label": "Pungli",
+        "val": -120000,
+        "type": "danger"
+      },
+      {
+        "label": "Selisih Kas",
+        "val": -1525000,
+        "type": "total"
+      }
+    ]
+  },
+  "what_if_cases": [
+    {
+      "name": "story_base_plus10_1staff_1branch",
+      "mode": "story",
+      "day": 2,
+      "kas": 4000000,
+      "brosur": 2,
+      "endorse": 0,
+      "jukir": false,
+      "priceDeltaPct": 10,
+      "addStaff": 1,
+      "addBranches": 1,
+      "todayServed": 45,
+      "expected": {
+        "weighted_sensitivity": 1.03,
+        "base_vol": 70,
+        "proj_vol": 67,
+        "base_daily_net": 807080,
+        "proj_daily_net": 918045,
+        "base_end_kas": 8842480,
+        "proj_end_kas": 7208270,
+        "rem_days": 6,
+        "proj_fixed": 326429,
+        "proj_bep": 21,
+        "proj_avg_price": 19556,
+        "proj_cm": 16022,
+        "added_payroll": 65000,
+        "staff_hire_capex": 100000,
+        "added_branch_daily_net": 171000,
+        "added_branch_rent_prorata": 71429,
+        "branch_open_capex": 2200000,
+        "total_upfront_capex": 2300000
+      }
+    },
+    {
+      "name": "story_minus10_0staff_0branch_jukir",
+      "mode": "story",
+      "day": 4,
+      "kas": 3200000,
+      "brosur": 0,
+      "endorse": 3,
+      "jukir": true,
+      "priceDeltaPct": -10,
+      "addStaff": 0,
+      "addBranches": 0,
+      "todayServed": 62,
+      "expected": {
+        "weighted_sensitivity": 0.97,
+        "base_vol": 73,
+        "proj_vol": 79,
+        "base_daily_net": 849812,
+        "proj_daily_net": 794893,
+        "base_end_kas": 6599248,
+        "proj_end_kas": 6379572,
+        "rem_days": 4,
+        "proj_fixed": 190000,
+        "proj_bep": 16,
+        "proj_avg_price": 16000,
+        "proj_cm": 12467,
+        "added_payroll": 0,
+        "staff_hire_capex": 0,
+        "added_branch_daily_net": 0,
+        "added_branch_rent_prorata": 0,
+        "branch_open_capex": 0,
+        "total_upfront_capex": 0
+      }
+    },
+    {
+      "name": "endless_day10_plus5_2staff_2branch",
+      "mode": "sandbox",
+      "day": 10,
+      "kas": 8500000,
+      "brosur": 1,
+      "endorse": 2,
+      "jukir": false,
+      "priceDeltaPct": 5,
+      "addStaff": 2,
+      "addBranches": 2,
+      "todayServed": 70,
+      "expected": {
+        "weighted_sensitivity": 1.04,
+        "base_vol": 87,
+        "proj_vol": 113,
+        "base_daily_net": 966692,
+        "proj_daily_net": 1542853,
+        "base_end_kas": 15266844,
+        "proj_end_kas": 13199971,
+        "rem_days": 7,
+        "proj_fixed": 633572,
+        "proj_bep": 42,
+        "proj_avg_price": 18638,
+        "proj_cm": 15225,
+        "added_payroll": 160000,
+        "staff_hire_capex": 100000,
+        "added_branch_daily_net": 456000,
+        "added_branch_rent_prorata": 192858,
+        "branch_open_capex": 6000000,
+        "total_upfront_capex": 6100000
+      }
+    }
+  ],
+  "branch_cases": [
+    {
+      "branch_id": "cabang_kampus",
+      "manager_id": null,
+      "weather": "hot",
+      "brosur": 2,
+      "endorse": 0,
+      "expected": {
+        "rev": 659000,
+        "cogs": 163000,
+        "opex": 240000,
+        "net": 256000,
+        "role_fit_label": "Autopilot"
+      }
+    },
+    {
+      "branch_id": "cabang_kampus",
+      "manager_id": "rina_kasir",
+      "weather": "rain",
+      "brosur": 0,
+      "endorse": 0,
+      "expected": {
+        "rev": 931000,
+        "cogs": 230000,
+        "opex": 240000,
+        "net": 461000,
+        "role_fit_label": "⭐ Cocok Ideal (+14%)"
+      }
+    },
+    {
+      "branch_id": "cabang_cbd",
+      "manager_id": "joko_roaster",
+      "weather": "normal",
+      "brosur": 0,
+      "endorse": 0,
+      "expected": {
+        "rev": 2018000,
+        "cogs": 505000,
+        "opex": 420000,
+        "net": 1093000,
+        "role_fit_label": "⭐ Cocok Ideal (+14%)"
+      }
+    },
+    {
+      "branch_id": "cabang_cbd",
+      "manager_id": "udin_logistik",
+      "weather": "hot",
+      "brosur": 0,
+      "endorse": 0,
+      "expected": {
+        "rev": 1596000,
+        "cogs": 399000,
+        "opex": 420000,
+        "net": 777000,
+        "role_fit_label": "⚠ Kurang Cocok (-6%)"
+      }
+    },
+    {
+      "branch_id": "cabang_cloud",
+      "manager_id": "dinda_pelayan",
+      "weather": "rain",
+      "brosur": 0,
+      "endorse": 3,
+      "expected": {
+        "rev": 3345000,
+        "cogs": 925000,
+        "opex": 540000,
+        "net": 1880000,
+        "role_fit_label": "⭐ Cocok Ideal (+14%)"
+      }
+    }
+  ],
+  "bank_case": {
+    "expected_story_limit_base": 4500000,
+    "expected_story_limit_ratna": 5500000,
+    "expected_endless_limit_2br_ratna": 12500000,
+    "expected_rate_kur_ratna": 0.02,
+    "expected_rate_ekspansi_ratna": 0.024,
+    "expected_interest_before": 148000,
+    "expected_repay_paid": 2000000,
+    "expected_debt_after": 4500000,
+    "expected_interest_after": 100000,
+    "expected_remaining_by_product": [
+      {
+        "product_id": "kur_mikro",
+        "remaining": 2000000
+      },
+      {
+        "product_id": "kredit_ekspansi",
+        "remaining": 2500000
+      }
+    ]
+  },
+  "hr_and_bonds_case": {
+    "expected_solo_speed_mult": 0.72,
+    "expected_team": {
+      "speed_mult": 1.9236,
+      "quality_bonus": 2,
+      "service_bonus": 6,
+      "waste_reduction": 0.15,
+      "drink_speed_bonus": 0.08,
+      "patience_bonus_pct": 10,
+      "stamina_drain_reduction": 0.25,
+      "morale_decay_reduction": 0.6
+    },
+    "expected_bonds": {
+      "unlocked_count": 5,
+      "ingredient_cost_discount": 0.06,
+      "morale_decay_reduction": 0.3,
+      "team_speed_bonus": 0.05,
+      "crisis_penalty_reduction": 0.25,
+      "engkong_tip_bonus": 0.1,
+      "general_tip_bonus": 0.03,
+      "loan_interest_discount": 0.2,
+      "loan_credit_limit_bonus": 1000000,
+      "rival_cross_traffic_bonus": 0.08,
+      "has_market_intel": true
+    }
+  },
+  "ending_cases": [
+    {
+      "name": "ending_1_heritage",
+      "kas": 6000000,
+      "debt": 0,
+      "percaya": 8,
+      "data": 6,
+      "duel": true,
+      "jukir": true,
+      "ormas": true,
+      "audit": true,
+      "flags": {},
+      "expected_ending_id": 1
+    },
+    {
+      "name": "ending_2_cloud",
+      "kas": 6000000,
+      "debt": 0,
+      "percaya": 4,
+      "data": 8,
+      "duel": true,
+      "jukir": true,
+      "ormas": true,
+      "audit": true,
+      "flags": {},
+      "expected_ending_id": 2
+    },
+    {
+      "name": "ending_3_communal",
+      "kas": 5200000,
+      "debt": 0,
+      "percaya": 10,
+      "data": 3,
+      "duel": true,
+      "jukir": true,
+      "ormas": true,
+      "audit": true,
+      "flags": {},
+      "expected_ending_id": 3
+    },
+    {
+      "name": "ending_4_tycoon",
+      "kas": 8500000,
+      "debt": 0,
+      "percaya": -4,
+      "data": 4,
+      "duel": true,
+      "jukir": true,
+      "ormas": true,
+      "audit": true,
+      "flags": {},
+      "expected_ending_id": 4
+    },
+    {
+      "name": "ending_5_upeti",
+      "kas": 5600000,
+      "debt": 0,
+      "percaya": 1,
+      "data": 3,
+      "duel": true,
+      "jukir": false,
+      "ormas": false,
+      "audit": true,
+      "flags": {
+        "ormasCompromised": true
+      },
+      "expected_ending_id": 5
+    },
+    {
+      "name": "ending_6_franchise",
+      "kas": 6500000,
+      "debt": 0,
+      "percaya": 7,
+      "data": 8,
+      "duel": true,
+      "jukir": true,
+      "ormas": true,
+      "audit": true,
+      "flags": {
+        "franchiseLoanTaken": true
+      },
+      "expected_ending_id": 1
+    },
+    {
+      "name": "ending_7_cart",
+      "kas": 2500000,
+      "debt": 0,
+      "percaya": 8,
+      "data": 6,
+      "duel": true,
+      "jukir": true,
+      "ormas": true,
+      "audit": true,
+      "flags": {},
+      "expected_ending_id": 7
+    },
+    {
+      "name": "ending_8_restructure",
+      "kas": 3600000,
+      "debt": 0,
+      "percaya": 5,
+      "data": 5,
+      "duel": true,
+      "jukir": true,
+      "ormas": true,
+      "audit": true,
+      "flags": {},
+      "expected_ending_id": 8
+    },
+    {
+      "name": "ending_9_exodus_debt_anti_exploit",
+      "kas": 5800000,
+      "debt": 3500000,
+      "percaya": 2,
+      "data": 2,
+      "duel": true,
+      "jukir": true,
+      "ormas": true,
+      "audit": true,
+      "flags": {},
+      "expected_ending_id": 9
+    },
+    {
+      "name": "ending_10_bryan_takeover",
+      "kas": 6000000,
+      "debt": 0,
+      "percaya": 8,
+      "data": 8,
+      "duel": false,
+      "jukir": true,
+      "ormas": true,
+      "audit": true,
+      "flags": {},
+      "expected_ending_id": 10
+    },
+    {
+      "name": "ending_11_red_seal_debt_anti_exploit",
+      "kas": 5500000,
+      "debt": 1000000,
+      "percaya": 1,
+      "data": 1,
+      "duel": false,
+      "jukir": false,
+      "ormas": false,
+      "audit": false,
+      "flags": {},
+      "expected_ending_id": 11
+    }
+  ],
+  "endless_cases": {
+    "rent_checks": [
+      {
+        "day": 7,
+        "expected_rent": 1150000
+      },
+      {
+        "day": 14,
+        "expected_rent": 1300000
+      },
+      {
+        "day": 21,
+        "expected_rent": 1500000
+      },
+      {
+        "day": 28,
+        "expected_rent": 1750000
+      }
+    ],
+    "score_cases": [
+      {
+        "name": "rank_d",
+        "day": 1,
+        "served": 5,
+        "profit": 0,
+        "mgWins": 0,
+        "branches": 0,
+        "percaya": 2,
+        "data": 1,
+        "expected_total": 1950,
+        "expected_rank": "D",
+        "expected_rank_title": "NYARIS GULUNG TIKAR"
+      },
+      {
+        "name": "rank_b",
+        "day": 6,
+        "served": 45,
+        "profit": 1500000,
+        "mgWins": 1,
+        "branches": 0,
+        "percaya": 6,
+        "data": 4,
+        "expected_total": 9250,
+        "expected_rank": "C",
+        "expected_rank_title": "PENGUSAHA PEMULA"
+      },
+      {
+        "name": "rank_s",
+        "day": 18,
+        "served": 120,
+        "profit": 6000000,
+        "mgWins": 4,
+        "branches": 2,
+        "percaya": 8,
+        "data": 6,
+        "expected_total": 29100,
+        "expected_rank": "A",
+        "expected_rank_title": "BOS KOPITIAM TANGGUH"
+      },
+      {
+        "name": "rank_s_plus",
+        "day": 30,
+        "served": 260,
+        "profit": 12000000,
+        "mgWins": 8,
+        "branches": 3,
+        "percaya": 10,
+        "data": 8,
+        "expected_total": 55200,
+        "expected_rank": "S",
+        "expected_rank_title": "MASTER BUSINESS ANALYST"
+      }
+    ]
+  }
+}

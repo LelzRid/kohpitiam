@@ -1,0 +1,1559 @@
+{
+  "constants": {
+    "bank_target_kas": 5000000,
+    "starting_kas": 3100000,
+    "sandbox_starting_kas": 4200000,
+    "starting_percaya": 4,
+    "starting_data": 2,
+    "daily_base_opex": 95000
+  },
+  "weather_types": {
+    "normal": {
+      "id": "normal",
+      "name": "Cerah Berawan",
+      "icon": "⛅",
+      "temp": "29°C",
+      "dine_in_ratio": 0.5,
+      "take_out_ratio": 0.5,
+      "warm_boost": 1,
+      "cold_boost": 1,
+      "dwell_multiplier": 1,
+      "desc": "Keseimbangan normal antara pelanggan Dine-in (50%) dan Take-out (50%).",
+      "dwell_mult": 1
+    },
+    "rain": {
+      "id": "rain",
+      "name": "Hujan Lebat / Badai",
+      "icon": "🌧️",
+      "temp": "24°C",
+      "dine_in_ratio": 0.85,
+      "take_out_ratio": 0.15,
+      "warm_boost": 1.6,
+      "cold_boost": 0.45,
+      "dwell_multiplier": 1.6,
+      "desc": "Rasio Dine-in melonjak ke 85%! Pelanggan duduk lebih lama (turnover melambat). Minuman hangat & roti bakar naik +60%. Pastikan meja cukup!",
+      "dwell_mult": 1.6
+    },
+    "hot": {
+      "id": "hot",
+      "name": "Panas Terik Ekstrem",
+      "icon": "🔥",
+      "temp": "36°C",
+      "dine_in_ratio": 0.3,
+      "take_out_ratio": 0.7,
+      "warm_boost": 0.65,
+      "cold_boost": 1.75,
+      "dwell_multiplier": 0.85,
+      "desc": "Rasio Take-out mencapai 70%! Es Kopi Susu Cup laris manis. Stok cup plastik & es batu cepat menipis. Kecepatan saji sangat krusial!",
+      "dwell_mult": 0.85
+    }
+  },
+  "ingredients": [
+    {
+      "id": "kopi",
+      "name": "Biji Kopi Robusta & Arabika",
+      "unit": "porsi",
+      "base_unit_price": 2200,
+      "min_mult": 0.72,
+      "max_mult": 1.55,
+      "volatility": 0.16,
+      "perishable": false,
+      "spoil_rate": 0.04,
+      "import_sensitive": true,
+      "icon": "🫘",
+      "tip": "Tahan lama! Beli banyak saat harga turun (diskon panen) untuk menekan HPP.",
+      "base_price": 2200
+    },
+    {
+      "id": "susu",
+      "name": "Susu Kental Manis & Evaporasi",
+      "unit": "porsi",
+      "base_unit_price": 1900,
+      "min_mult": 0.78,
+      "max_mult": 1.55,
+      "volatility": 0.15,
+      "perishable": true,
+      "spoil_rate": 0.34,
+      "import_sensitive": true,
+      "icon": "🥛",
+      "tip": "Mudah basi jika overstock! Pasang Kulkas Display untuk menekan waste.",
+      "base_price": 1900
+    },
+    {
+      "id": "roti",
+      "name": "Roti Tawar & Selai Srikaya",
+      "unit": "porsi",
+      "base_unit_price": 2600,
+      "min_mult": 0.8,
+      "max_mult": 1.4,
+      "volatility": 0.14,
+      "perishable": true,
+      "spoil_rate": 0.42,
+      "import_sensitive": false,
+      "icon": "🍞",
+      "tip": "Cepat mengeras/basi. Hitung kebutuhan harian dari prakiraan cuaca.",
+      "base_price": 2600
+    },
+    {
+      "id": "telur",
+      "name": "Telur Ayam Kampung",
+      "unit": "porsi",
+      "base_unit_price": 2800,
+      "min_mult": 0.78,
+      "max_mult": 1.45,
+      "volatility": 0.18,
+      "perishable": true,
+      "spoil_rate": 0.25,
+      "import_sensitive": false,
+      "icon": "🥚",
+      "tip": "Harga telur lokal sering berfluktuasi tajam tiap pekan.",
+      "base_price": 2800
+    },
+    {
+      "id": "esgula",
+      "name": "Es Batu Kristal & Gula Pasir",
+      "unit": "porsi",
+      "base_unit_price": 1000,
+      "min_mult": 0.75,
+      "max_mult": 1.5,
+      "volatility": 0.15,
+      "perishable": true,
+      "spoil_rate": 0.55,
+      "import_sensitive": false,
+      "icon": "🧊",
+      "tip": "Cepat mencair jika tidak habis! Melonjak drastis saat hari panas 36°C.",
+      "base_price": 1000
+    },
+    {
+      "id": "cup",
+      "name": "Cup Plastik + Sedotan",
+      "unit": "pcs",
+      "base_unit_price": 900,
+      "min_mult": 0.75,
+      "max_mult": 1.35,
+      "volatility": 0.1,
+      "perishable": false,
+      "spoil_rate": 0,
+      "import_sensitive": false,
+      "icon": "🥤",
+      "tip": "Tidak basi! Wajib diborong saat murah sebelum cuaca panas / promo Ojol.",
+      "base_price": 900
+    }
+  ],
+  "market_news_pool": [
+    {
+      "text": "Panen Raya Kopi Gayo & Lampung melimpah — harga Biji Kopi turun!",
+      "shifts": {
+        "kopi": -0.18
+      }
+    },
+    {
+      "text": "Gangguan distribusi pelabuhan — harga Susu & Biji Kopi naik!",
+      "shifts": {
+        "kopi": 0.16,
+        "susu": 0.18
+      }
+    },
+    {
+      "text": "Harga pakan ternak naik — Telur Ayam Kampung melonjak!",
+      "shifts": {
+        "telur": 0.22
+      }
+    },
+    {
+      "text": "Promo grosir pabrik kemasan plastik — Cup & Sedotan diskon!",
+      "shifts": {
+        "cup": -0.16
+      }
+    },
+    {
+      "text": "Gelombang panas kota — permintaan Es Kristal bikin harga naik!",
+      "shifts": {
+        "esgula": 0.2
+      }
+    },
+    {
+      "text": "Toko roti lokal cuci gudang — Roti Tawar & Srikaya lebih murah!",
+      "shifts": {
+        "roti": -0.15
+      }
+    },
+    {
+      "text": "Inflasi gula & susu mingguan — biaya bahan minuman meningkat.",
+      "shifts": {
+        "susu": 0.14,
+        "esgula": 0.14
+      }
+    },
+    {
+      "text": "Pasar induk stabil — harga bahan baku cenderung normal hari ini.",
+      "shifts": {}
+    }
+  ],
+  "furniture_catalog": [
+    {
+      "id": "meja_marmer",
+      "name": "Meja Marmer & 2 Kursi",
+      "category": "Ruang Duduk",
+      "placement": "floor",
+      "cost": 350000,
+      "daily_upkeep": 0,
+      "icon": "🪑",
+      "color": "#f5efe6",
+      "accent": "#6b4226",
+      "seats": 2,
+      "is_table": true,
+      "effect": "+1 Meja (2 kursi) • Pasang di lantai duduk",
+      "short_label": "Meja 2 Kursi"
+    },
+    {
+      "id": "sofa_vintage",
+      "name": "Sofa Rotan Vintage (2 Kursi)",
+      "category": "Ruang Duduk",
+      "placement": "floor",
+      "cost": 520000,
+      "daily_upkeep": 0,
+      "icon": "🛋️",
+      "color": "#2b8a6b",
+      "accent": "#ffd166",
+      "seats": 2,
+      "is_table": true,
+      "comfort_bonus": 10,
+      "hot_tip_bonus": 0.08,
+      "effect": "+2 Kursi • Nyaman +10 • Tips +8%",
+      "short_label": "Sofa 2 Kursi"
+    },
+    {
+      "id": "meja_komunal",
+      "name": "Meja Komunal (4 Kursi)",
+      "category": "Ruang Duduk",
+      "placement": "floor",
+      "cost": 650000,
+      "daily_upkeep": 0,
+      "icon": "🪑",
+      "color": "#e6d5b8",
+      "accent": "#1e6b52",
+      "seats": 4,
+      "is_table": true,
+      "effect": "+2 Slot (4 kursi) • Hemat ruang",
+      "short_label": "Meja 4 Kursi"
+    },
+    {
+      "id": "lampion_peranakan",
+      "name": "Lampion Berdiri Peranakan",
+      "category": "Dekorasi",
+      "placement": "floor",
+      "cost": 250000,
+      "daily_upkeep": 0,
+      "icon": "🏮",
+      "color": "#e85d5d",
+      "accent": "#ffd166",
+      "comfort_bonus": 6,
+      "taste_bonus": 3,
+      "effect": "Nyaman +6 • Rasa +3 • Bebas listrik",
+      "short_label": "LAMPION"
+    },
+    {
+      "id": "tanaman_monstera",
+      "name": "Pot Keramik Monstera",
+      "category": "Dekorasi",
+      "placement": "floor",
+      "cost": 220000,
+      "daily_upkeep": 0,
+      "icon": "🌿",
+      "color": "#2ea86a",
+      "accent": "#2563eb",
+      "comfort_bonus": 8,
+      "traffic_bonus": 0.05,
+      "effect": "Nyaman +8 • Pengunjung +5% • Estetik",
+      "short_label": "Monstera"
+    },
+    {
+      "id": "meja_bar_jendela",
+      "name": "Meja Bar Kayu & 2 Kursi Tinggi",
+      "category": "Ruang Duduk",
+      "placement": "floor",
+      "cost": 440000,
+      "daily_upkeep": 0,
+      "icon": "🪑",
+      "color": "#c4834b",
+      "accent": "#d49e35",
+      "seats": 2,
+      "is_table": true,
+      "comfort_bonus": 7,
+      "traffic_bonus": 0.06,
+      "effect": "+2 Kursi Tinggi • Nyaman +7 • Pengunjung +6%",
+      "short_label": "Bar 2 Kursi"
+    },
+    {
+      "id": "rak_buku_kopi",
+      "name": "Rak Buku & Majalah Vintage",
+      "category": "Dekorasi",
+      "placement": "floor",
+      "cost": 320000,
+      "daily_upkeep": 0,
+      "icon": "📚",
+      "color": "#6b3e22",
+      "accent": "#e9c46a",
+      "comfort_bonus": 11,
+      "hot_tip_bonus": 0.06,
+      "effect": "Nyaman +11 • Tips +6% • Suasana santai membaca",
+      "short_label": "Rak Buku"
+    },
+    {
+      "id": "jam_antik_bandul",
+      "name": "Jam Bandul Antik 1998",
+      "category": "Dekorasi",
+      "placement": "floor",
+      "cost": 380000,
+      "daily_upkeep": 0,
+      "icon": "🕰️",
+      "color": "#5c3318",
+      "accent": "#ffd166",
+      "comfort_bonus": 8,
+      "taste_bonus": 5,
+      "effect": "Nyaman +8 • Persepsi Rasa +5 • Nilai nostalgia tinggi",
+      "short_label": "Jam Antik"
+    },
+    {
+      "id": "panggung_akustik",
+      "name": "Sudut Gitar Akustik & Vinyl",
+      "category": "Dekorasi",
+      "placement": "floor",
+      "cost": 780000,
+      "daily_upkeep": 10000,
+      "icon": "🎸",
+      "color": "#d98a3c",
+      "accent": "#ffd166",
+      "comfort_bonus": 14,
+      "traffic_bonus": 0.12,
+      "hot_tip_bonus": 0.1,
+      "effect": "Nyaman +14 • Pengunjung +12% • Tips +10%",
+      "short_label": "Sudut Vinyl"
+    },
+    {
+      "id": "ketel_pro",
+      "name": "Ketel Kopi & Espresso Pro",
+      "category": "Alat Dapur",
+      "placement": "auto",
+      "install_spot": "Bar Dapur Kiri",
+      "max_owned": 2,
+      "cost": 550000,
+      "daily_upkeep": 15000,
+      "icon": "☕",
+      "color": "#d4a338",
+      "accent": "#5c3a21",
+      "drink_speed_bonus": 0.22,
+      "taste_bonus": 5,
+      "effect": "Seduh +22% • Rasa +5 • Pasang otomatis di Bar Dapur",
+      "short_label": "Ketel Pro"
+    },
+    {
+      "id": "mesin_roaster",
+      "name": "Mesin Sangrai Kopi Mini (In-House)",
+      "category": "Alat Dapur",
+      "placement": "auto",
+      "install_spot": "Bar Dapur Kiri",
+      "max_owned": 1,
+      "cost": 950000,
+      "daily_upkeep": 25000,
+      "icon": "🔥",
+      "color": "#b45309",
+      "accent": "#ffd166",
+      "coffee_hpp_discount": 0.15,
+      "taste_bonus": 8,
+      "effect": "Modal Biji Kopi -15% • Rasa +8 • Integrasi hulu dapur!",
+      "short_label": "Roaster Kopi"
+    },
+    {
+      "id": "toaster_auto",
+      "name": "Toaster Roti Otomatis",
+      "category": "Alat Dapur",
+      "placement": "auto",
+      "install_spot": "Konter Dapur Kiri",
+      "max_owned": 2,
+      "cost": 600000,
+      "daily_upkeep": 15000,
+      "icon": "🔥",
+      "color": "#cbd5e1",
+      "accent": "#38bdf8",
+      "food_speed_bonus": 0.38,
+      "effect": "Panggang -38% • Pasang otomatis di Dapur",
+      "short_label": "Toaster"
+    },
+    {
+      "id": "kulkas_freezer",
+      "name": "Kulkas & Freezer Komersial",
+      "category": "Alat Dapur",
+      "placement": "auto",
+      "install_spot": "Pantry Kanan",
+      "max_owned": 1,
+      "cost": 500000,
+      "daily_upkeep": 20000,
+      "icon": "🧊",
+      "color": "#9ad5ff",
+      "accent": "#1d4e89",
+      "waste_reduction": 0.35,
+      "effect": "Bahan Basi -35% • Pasang otomatis di Pantry",
+      "short_label": "Freezer"
+    },
+    {
+      "id": "sistem_pos_qris",
+      "name": "Kasir Digital POS & QRIS Instan",
+      "category": "Konter",
+      "placement": "auto",
+      "install_spot": "Meja Kasir Kanan",
+      "max_owned": 1,
+      "cost": 480000,
+      "daily_upkeep": 10000,
+      "icon": "💳",
+      "color": "#0f172a",
+      "accent": "#38bdf8",
+      "drink_speed_bonus": 0.16,
+      "food_speed_bonus": 0.16,
+      "effect": "Kecepatan transaksi semua menu +16% • Tanpa antre kembalian!",
+      "short_label": "POS & QRIS"
+    },
+    {
+      "id": "ac_split",
+      "name": "AC Split 2 PK Dingin",
+      "category": "Dinding",
+      "placement": "auto",
+      "install_spot": "Dinding Atas",
+      "max_owned": 1,
+      "cost": 1250000,
+      "daily_upkeep": 45000,
+      "icon": "❄️",
+      "color": "#f1f5f9",
+      "accent": "#38bdf8",
+      "comfort_bonus": 14,
+      "hot_tip_bonus": 0.2,
+      "effect": "Nyaman +14 • Tips Panas +20% • Pasang di Dinding",
+      "short_label": "AC 2 PK"
+    },
+    {
+      "id": "wifi_colokan",
+      "name": "Router WiFi & Colokan",
+      "category": "Dinding",
+      "placement": "auto",
+      "install_spot": "Dinding Tengah",
+      "max_owned": 1,
+      "cost": 400000,
+      "daily_upkeep": 15000,
+      "icon": "🔌",
+      "color": "#4ea8de",
+      "accent": "#1b2621",
+      "traffic_bonus": 0.14,
+      "comfort_bonus": 8,
+      "effect": "Pengunjung +14% • Nyaman +8 • Pasang di Dinding",
+      "short_label": "WiFi & Colokan"
+    },
+    {
+      "id": "cctv_keamanan",
+      "name": "Kamera CCTV & Papan Parkir Resmi",
+      "category": "Dinding",
+      "placement": "auto",
+      "install_spot": "Dinding Atas Kiri",
+      "max_owned": 1,
+      "cost": 520000,
+      "daily_upkeep": 10000,
+      "icon": "📹",
+      "color": "#e2e8f0",
+      "accent": "#38bdf8",
+      "comfort_bonus": 9,
+      "illegal_reduction": 0.4,
+      "effect": "Keamanan +9 • Menekan kebocoran biaya pungli/siluman -40%!",
+      "short_label": "CCTV 24 Jam"
+    },
+    {
+      "id": "booth_ojol",
+      "name": "Rak Pickup Pesan Antar & Ojol",
+      "category": "Konter",
+      "placement": "auto",
+      "install_spot": "Ujung Bar Take-Out",
+      "max_owned": 1,
+      "cost": 700000,
+      "daily_upkeep": 15000,
+      "icon": "📱",
+      "color": "#2dc653",
+      "accent": "#111111",
+      "take_out_boost": 0.45,
+      "effect": "Pesanan Ojol +45% • Pasang otomatis di Bar Take-Out",
+      "short_label": "Rak Ojol"
+    }
+  ],
+  "employee_roster_pool": [
+    {
+      "id": "kaksiti",
+      "name": "Kak Siti",
+      "role": "Barista Senior",
+      "role_type": "barista",
+      "portrait": "kaksiti",
+      "shirt_color": "#e6a938",
+      "hair_color": "#2b6e56",
+      "daily_wage": 95000,
+      "hire_fee": 0,
+      "stats": {
+        "speed": 78,
+        "quality": 84,
+        "service": 82,
+        "stamina": 80
+      },
+      "bio": "Staf setia kedai Pak Hok sejak lama. Seduhan kopi tariknya sangat dicintai Engkong."
+    },
+    {
+      "id": "budi_magang",
+      "name": "Budi Santoso",
+      "role": "Barista Junior",
+      "role_type": "barista",
+      "portrait": "budi_magang",
+      "fallback_portrait": "awen",
+      "shirt_color": "#4ea8de",
+      "hair_color": "#1f1b18",
+      "daily_wage": 65000,
+      "hire_fee": 100000,
+      "stats": {
+        "speed": 62,
+        "quality": 58,
+        "service": 68,
+        "stamina": 75
+      },
+      "bio": "Mahasiswa part-time yang murah dan rajin. Cocok untuk tekan biaya gaji awal!"
+    },
+    {
+      "id": "rina_kasir",
+      "name": "Rina Kusuma",
+      "role": "Kasir & Frontdesk",
+      "role_type": "kasir",
+      "portrait": "rina_kasir",
+      "fallback_portrait": "ratna",
+      "shirt_color": "#ff8fa3",
+      "hair_color": "#2d1e17",
+      "daily_wage": 85000,
+      "hire_fee": 150000,
+      "stats": {
+        "speed": 84,
+        "quality": 65,
+        "service": 90,
+        "stamina": 78
+      },
+      "bio": "Ramah dan super cekatan menghitung pesanan. Membuat pelanggan jauh lebih sabar!"
+    },
+    {
+      "id": "joko_roaster",
+      "name": "Mas Joko",
+      "role": "Master Barista & Dapur",
+      "role_type": "roaster",
+      "portrait": "joko_roaster",
+      "fallback_portrait": "darto",
+      "shirt_color": "#8d5b4c",
+      "hair_color": "#1a1512",
+      "daily_wage": 135000,
+      "hire_fee": 250000,
+      "stats": {
+        "speed": 88,
+        "quality": 95,
+        "service": 72,
+        "stamina": 85
+      },
+      "bio": "Eks kepala barista kafe besar. Gaji lumayan, tapi kualitas rasa & kecepatan top tier!"
+    },
+    {
+      "id": "dinda_pelayan",
+      "name": "Dinda Putri",
+      "role": "Pramusaji & Take-out",
+      "role_type": "pelayan",
+      "portrait": "dinda_pelayan",
+      "fallback_portrait": "kaksiti",
+      "shirt_color": "#45d19e",
+      "hair_color": "#261a16",
+      "daily_wage": 75000,
+      "hire_fee": 120000,
+      "stats": {
+        "speed": 76,
+        "quality": 64,
+        "service": 86,
+        "stamina": 88
+      },
+      "bio": "Lincah antar pesanan meja & siapkan kantong Ojol. Tidak mudah lelah saat jam ramai!"
+    },
+    {
+      "id": "udin_logistik",
+      "name": "Bang Udin",
+      "role": "Staf Gudang & Kebersihan",
+      "role_type": "logistik",
+      "portrait": "udin_logistik",
+      "fallback_portrait": "ojol",
+      "shirt_color": "#2dc653",
+      "hair_color": "#111111",
+      "daily_wage": 70000,
+      "hire_fee": 100000,
+      "stats": {
+        "speed": 65,
+        "quality": 70,
+        "service": 74,
+        "stamina": 94
+      },
+      "bio": "Menjaga gudang rapi (waste bahan -15%) dan meja selalu bersih mengilap!"
+    },
+    {
+      "id": "cici_mei",
+      "name": "Cici Mei",
+      "role": "Supervisor Operasional",
+      "role_type": "manajer",
+      "portrait": "cici_mei",
+      "fallback_portrait": "ratna",
+      "shirt_color": "#ffd166",
+      "hair_color": "#1e1916",
+      "daily_wage": 165000,
+      "hire_fee": 320000,
+      "stats": {
+        "speed": 92,
+        "quality": 90,
+        "service": 94,
+        "stamina": 90
+      },
+      "bio": "All-rounder kelas atas! Mahal, tapi mendongkrak kecepatan, rasa, dan tips secara masif."
+    }
+  ],
+  "marketing_campaigns": [
+    {
+      "id": "brosur_kampus",
+      "name": "Spanduk Banner & Brosur Kampus",
+      "cost": 350000,
+      "duration_days": 2,
+      "icon": "📢",
+      "effect": "Traffic segmen Mahasiswa +35% selama 2 hari."
+    },
+    {
+      "id": "endorse_ojol",
+      "name": "Endorsement Kuliner Lokal & Listing Ojol",
+      "cost": 900000,
+      "duration_days": 5,
+      "icon": "📱",
+      "effect": "Menggandakan pesanan Take-out & membuka akses pekerja kantoran jarak jauh (5 hari)."
+    }
+  ],
+  "menus": [
+    {
+      "id": "kopi_susu_panas",
+      "name": "Kopi Susu Saring",
+      "temp": "warm",
+      "category": "drink",
+      "core": true,
+      "base_price": 19000,
+      "min_price": 12000,
+      "max_price": 32000,
+      "prep_seconds": 2.2,
+      "recipe": {
+        "kopi": 1,
+        "susu": 1,
+        "esgula": 1
+      },
+      "icon": "☕",
+      "popularity": 1.35,
+      "desc": "Andalan warisan Pak Hok. Disukai Engkong & Pekerja."
+    },
+    {
+      "id": "es_kopi_susu",
+      "name": "Es Kopi Susu Cup",
+      "temp": "cold",
+      "category": "drink",
+      "core": true,
+      "base_price": 21000,
+      "min_price": 14000,
+      "max_price": 35000,
+      "prep_seconds": 2,
+      "recipe": {
+        "kopi": 1,
+        "susu": 1,
+        "esgula": 2
+      },
+      "icon": "🧋",
+      "popularity": 1.4,
+      "desc": "Juara Take-out & cuaca panas! Favorit Ojol & Mahasiswa."
+    },
+    {
+      "id": "kopi_o",
+      "name": "Kopi O Tubruk Panas",
+      "temp": "warm",
+      "category": "drink",
+      "core": true,
+      "base_price": 15000,
+      "min_price": 9000,
+      "max_price": 26000,
+      "prep_seconds": 1.6,
+      "recipe": {
+        "kopi": 1,
+        "esgula": 1
+      },
+      "icon": "🍵",
+      "popularity": 1,
+      "desc": "Kopi hitam pekat otentik, margin tinggi & cepat saji."
+    },
+    {
+      "id": "teh_tarik",
+      "name": "Teh Tarik Panas",
+      "temp": "warm",
+      "category": "drink",
+      "core": true,
+      "base_price": 17000,
+      "min_price": 10000,
+      "max_price": 28000,
+      "prep_seconds": 2,
+      "recipe": {
+        "susu": 1,
+        "esgula": 1
+      },
+      "icon": "🫖",
+      "popularity": 0.95,
+      "desc": "Laris manis saat hujan badai, tidak memakai biji kopi."
+    },
+    {
+      "id": "roti_srikaya",
+      "name": "Roti Bakar Srikaya",
+      "temp": "warm",
+      "category": "food",
+      "core": true,
+      "base_price": 18000,
+      "min_price": 11000,
+      "max_price": 30000,
+      "prep_seconds": 3.3,
+      "recipe": {
+        "roti": 1
+      },
+      "icon": "🥪",
+      "popularity": 1.25,
+      "desc": "Dipanggang hangat. Jauh lebih cepat jika kamu memasang Toaster Otomatis!"
+    },
+    {
+      "id": "telur_kampung",
+      "name": "Telur 1/2 Matang",
+      "temp": "warm",
+      "category": "food",
+      "core": true,
+      "base_price": 16000,
+      "min_price": 10000,
+      "max_price": 28000,
+      "prep_seconds": 2.4,
+      "recipe": {
+        "telur": 1
+      },
+      "icon": "🍳",
+      "popularity": 0.85,
+      "desc": "Menu sarapan klasik pekerja pagi & pensiunan."
+    },
+    {
+      "id": "paket_pagi",
+      "name": "Paket Pagi Hemat",
+      "temp": "warm",
+      "category": "bundle",
+      "core": false,
+      "unlockable": true,
+      "base_price": 22000,
+      "min_price": 16000,
+      "max_price": 30000,
+      "prep_seconds": 2.5,
+      "recipe": {
+        "kopi": 1,
+        "susu": 1,
+        "roti": 1
+      },
+      "icon": "🍱",
+      "popularity": 1.5,
+      "desc": "Bundling Kopi Susu + Roti Srikaya untuk kejar volume transaksi!"
+    },
+    {
+      "id": "kaya_bun_warisan",
+      "name": "Kaya Butter Warisan",
+      "temp": "warm",
+      "category": "food",
+      "core": false,
+      "heritage": true,
+      "base_price": 18000,
+      "min_price": 12000,
+      "max_price": 28000,
+      "prep_seconds": 3.5,
+      "recipe": {
+        "roti": 1,
+        "susu": 1
+      },
+      "icon": "🥐",
+      "popularity": 0.35,
+      "desc": "Menu warisan nostalgia Pak Hok — jarang dipesan, rawan dead stock."
+    },
+    {
+      "id": "kopi_butter_rd",
+      "name": "Kopi Butter Peranakan",
+      "temp": "warm",
+      "category": "drink",
+      "core": false,
+      "rd_cost": 450000,
+      "base_price": 26000,
+      "min_price": 18000,
+      "max_price": 38000,
+      "prep_seconds": 2.1,
+      "recipe": {
+        "kopi": 1,
+        "susu": 1,
+        "esgula": 1
+      },
+      "icon": "🧈",
+      "popularity": 1.45,
+      "desc": "Menu R&D signature! Kopi saring kental dengan butter wangi premium."
+    },
+    {
+      "id": "matcha_kaya_rd",
+      "name": "Matcha Kaya Toast",
+      "temp": "warm",
+      "category": "food",
+      "core": false,
+      "rd_cost": 550000,
+      "base_price": 25000,
+      "min_price": 17000,
+      "max_price": 36000,
+      "prep_seconds": 2.6,
+      "recipe": {
+        "roti": 1,
+        "susu": 1
+      },
+      "icon": "🍵",
+      "popularity": 1.35,
+      "desc": "Menu R&D modern! Roti bakar srikaya matcha favorit Mahasiswa & Pekerja."
+    },
+    {
+      "id": "cold_brew_rd",
+      "name": "Cold Brew Botol 250ml",
+      "temp": "cold",
+      "category": "drink",
+      "core": false,
+      "rd_cost": 700000,
+      "base_price": 32000,
+      "min_price": 22000,
+      "max_price": 44000,
+      "prep_seconds": 1.2,
+      "recipe": {
+        "kopi": 2,
+        "esgula": 1
+      },
+      "icon": "🍾",
+      "popularity": 1.5,
+      "desc": "Menu riset margin tertinggi! Cepat saji & sangat laris untuk pesan antar."
+    },
+    {
+      "id": "pisang_goreng_kaya",
+      "name": "Pisang Goreng Srikaya Madu",
+      "temp": "warm",
+      "category": "food",
+      "core": true,
+      "base_price": 19000,
+      "min_price": 13000,
+      "max_price": 32000,
+      "prep_seconds": 2.4,
+      "recipe": {
+        "roti": 1,
+        "esgula": 1
+      },
+      "icon": "🍌",
+      "popularity": 1.18,
+      "desc": "Camilan sore renyah favorit warga & mahasiswa! Margin besar & bikin betah."
+    },
+    {
+      "id": "es_teh_leci",
+      "name": "Es Teh Leci Segar",
+      "temp": "cold",
+      "category": "drink",
+      "core": true,
+      "base_price": 17000,
+      "min_price": 11000,
+      "max_price": 28000,
+      "prep_seconds": 1.5,
+      "recipe": {
+        "esgula": 1
+      },
+      "icon": "🍹",
+      "popularity": 1.22,
+      "desc": "Minuman segar hemat biji kopi! Margin hingga 80% di hari panas."
+    },
+    {
+      "id": "mie_kari_kopitiam",
+      "name": "Mie Kari Laksa Peranakan",
+      "temp": "warm",
+      "category": "food",
+      "core": false,
+      "rd_cost": 620000,
+      "base_price": 29000,
+      "min_price": 20000,
+      "max_price": 44000,
+      "prep_seconds": 3.1,
+      "recipe": {
+        "telur": 1,
+        "susu": 1,
+        "roti": 1
+      },
+      "icon": "🍜",
+      "popularity": 1.48,
+      "desc": "Menu berat bintang makan siang & hujan deras! Nilai transaksi sangat tinggi."
+    },
+    {
+      "id": "nasi_lemak_komplit",
+      "name": "Nasi Lemak Telur & Sambal",
+      "temp": "warm",
+      "category": "food",
+      "core": false,
+      "rd_cost": 680000,
+      "base_price": 31000,
+      "min_price": 22000,
+      "max_price": 46000,
+      "prep_seconds": 3,
+      "recipe": {
+        "telur": 2,
+        "roti": 1
+      },
+      "icon": "🍛",
+      "popularity": 1.42,
+      "desc": "Menu sarapan & makan siang komplit! Menaikkan omzet rata-rata per tamu."
+    },
+    {
+      "id": "kopi_gula_aren_botol",
+      "name": "Kopi Susu Literan (1 Liter)",
+      "temp": "cold",
+      "category": "drink",
+      "core": false,
+      "rd_cost": 850000,
+      "base_price": 68000,
+      "min_price": 52000,
+      "max_price": 92000,
+      "prep_seconds": 2.2,
+      "recipe": {
+        "kopi": 3,
+        "susu": 2,
+        "esgula": 2
+      },
+      "icon": "🧴",
+      "popularity": 1.32,
+      "desc": "Paket kantoran & pesanan Ojol ukuran jumbo! Satu transaksi langsung dongkrak kas."
+    }
+  ],
+  "business_policies": {
+    "portion_sop": [
+      {
+        "id": "hemat",
+        "label": "Hemat Bahan",
+        "icon": "✂️",
+        "hpp_mult": 0.9,
+        "taste_mod": -6,
+        "tip_mod": -0.04,
+        "desc": "Modal bahan -10%, skor rasa -6"
+      },
+      {
+        "id": "standar",
+        "label": "Takaran Standar",
+        "icon": "⚖️",
+        "hpp_mult": 1,
+        "taste_mod": 0,
+        "tip_mod": 0,
+        "desc": "Seimbang rasa & biaya"
+      },
+      {
+        "id": "signature",
+        "label": "Racikan Premium",
+        "icon": "✨",
+        "hpp_mult": 1.1,
+        "taste_mod": 10,
+        "tip_mod": 0.16,
+        "desc": "Modal +10%, rasa +10 & tips +16%"
+      }
+    ],
+    "channel_focus": [
+      {
+        "id": "seimbang",
+        "label": "Kanal Seimbang",
+        "icon": "⚖️",
+        "dine_bonus": 0,
+        "takeout_bonus": 0,
+        "traffic_mod": 0,
+        "desc": "Dine-in & bungkus seimbang"
+      },
+      {
+        "id": "dinein",
+        "label": "Fokus Makan di Tempat",
+        "icon": "🛋️",
+        "dine_bonus": 0.18,
+        "takeout_bonus": -0.1,
+        "traffic_mod": 0.05,
+        "desc": "Tips duduk +15%, butuh cukup kursi"
+      },
+      {
+        "id": "takeout",
+        "label": "Fokus Ojol & Bungkus",
+        "icon": "🛵",
+        "dine_bonus": -0.1,
+        "takeout_bonus": 0.28,
+        "traffic_mod": 0.16,
+        "desc": "Volume cepat +16%, butuh banyak cup"
+      }
+    ],
+    "happy_hour": [
+      {
+        "id": "normal",
+        "label": "Harga Normal Seharian",
+        "icon": "🏷️",
+        "waste_mult": 1,
+        "afternoon_price_mult": 1,
+        "afternoon_vol_mult": 1,
+        "desc": "Margin utuh sampai tutup"
+      },
+      {
+        "id": "cuci_gudang",
+        "label": "Happy Hour Sore (-15%)",
+        "icon": "🌅",
+        "waste_mult": 0.55,
+        "afternoon_price_mult": 0.85,
+        "afternoon_vol_mult": 1.35,
+        "desc": "Diskon jam 15:00+, bahan basi -45%!"
+      }
+    ]
+  },
+  "branch_catalog": [
+    {
+      "id": "cabang_kampus",
+      "name": "Cabang 2: Kios Kopi Area Kampus",
+      "district": "Koridor Universitas",
+      "open_cost": 2200000,
+      "weekly_rent": 500000,
+      "base_daily_rev": 780000,
+      "base_daily_opex": 240000,
+      "primary_persona": "mahasiswa",
+      "take_out_ratio": 0.45,
+      "preferred_roles": [
+        "kasir",
+        "barista"
+      ],
+      "secondary_roles": [
+        "manajer",
+        "pelayan"
+      ],
+      "icon": "🎓",
+      "desc": "Traffic mahasiswa padat sepanjang hari! Sensitif harga & sangat ramai saat cuaca panas.",
+      "map_pos": {
+        "x": 0.24,
+        "y": 0.3
+      }
+    },
+    {
+      "id": "cabang_cbd",
+      "name": "Cabang 3: Booth CBD Sudirman",
+      "district": "Distrik Perkantoran",
+      "open_cost": 3800000,
+      "weekly_rent": 850000,
+      "base_daily_rev": 1350000,
+      "base_daily_opex": 420000,
+      "primary_persona": "pekerja",
+      "take_out_ratio": 0.5,
+      "preferred_roles": [
+        "roaster",
+        "manajer"
+      ],
+      "secondary_roles": [
+        "barista",
+        "kasir"
+      ],
+      "icon": "🏙️",
+      "desc": "Pekerja kantoran berdaya beli tinggi! Tahan harga premium & sangat cocok dipimpin Roaster/Manajer.",
+      "map_pos": {
+        "x": 0.72,
+        "y": 0.26
+      }
+    },
+    {
+      "id": "cabang_cloud",
+      "name": "Cabang 4: Cloud Kitchen & Drive-Thru Ojol",
+      "district": "Hub Logistik Kota",
+      "open_cost": 4500000,
+      "weekly_rent": 950000,
+      "base_daily_rev": 1750000,
+      "base_daily_opex": 540000,
+      "primary_persona": "ojol",
+      "take_out_ratio": 0.95,
+      "preferred_roles": [
+        "pelayan",
+        "logistik"
+      ],
+      "secondary_roles": [
+        "manajer",
+        "kasir"
+      ],
+      "icon": "🛵",
+      "desc": "95% pesanan Take-out & aplikasi daring! Melonjak tajam saat hujan & optimal dipimpin Pelayan/Logistik.",
+      "map_pos": {
+        "x": 0.76,
+        "y": 0.72
+      }
+    }
+  ],
+  "loan_products": [
+    {
+      "id": "kur_mikro",
+      "name": "KUR Mikro Modal Kerja",
+      "amount": 2000000,
+      "daily_interest_rate": 0.025,
+      "desc": "Pinjaman cepat Rp2.000.000 (bunga 2,5%/hari) untuk borong bahan murah atau beli mesin."
+    },
+    {
+      "id": "kredit_ekspansi",
+      "name": "Kredit Ekspansi Cabang",
+      "amount": 4500000,
+      "daily_interest_rate": 0.03,
+      "desc": "Modal ekspansi Rp4.500.000 (bunga 3%/hari) untuk langsung membuka Cabang 2 atau 3!"
+    }
+  ],
+  "supplier_tiers": [
+    {
+      "id": "ekonomis",
+      "name": "Grosir Ekonomis",
+      "price_mult": 0.88,
+      "taste_mod": -8,
+      "tip_mod": -0.03,
+      "desc": "Harga beli bahan mentah -12%, tetapi Skor Rasa turun -8."
+    },
+    {
+      "id": "standar",
+      "name": "Otentik Standar Pak Hok",
+      "price_mult": 1,
+      "taste_mod": 0,
+      "tip_mod": 0,
+      "desc": "Kualitas resep asli 1998 yang seimbang antara HPP dan kepuasan."
+    },
+    {
+      "id": "specialty",
+      "name": "Specialty Artisan Grade",
+      "price_mult": 1.16,
+      "taste_mod": 12,
+      "tip_mod": 0.14,
+      "desc": "Harga beli +16%, namun Skor Rasa +12 & Tips pelanggan melonjak +14%!"
+    }
+  ],
+  "personas": {
+    "mahasiswa": {
+      "id": "mahasiswa",
+      "name": "Mahasiswa",
+      "price_sensitivity": 1.25,
+      "dwell_seconds": 7.5,
+      "patience": 20,
+      "tip_factor": 0.04,
+      "prefers": [
+        "es_kopi_susu",
+        "paket_pagi",
+        "roti_srikaya",
+        "teh_tarik"
+      ],
+      "shirt_color": "#4ea8de",
+      "hair_color": "#1f1b18"
+    },
+    "pekerja": {
+      "id": "pekerja",
+      "name": "Pekerja Kantoran",
+      "price_sensitivity": 0.72,
+      "dwell_seconds": 4.5,
+      "patience": 14,
+      "tip_factor": 0.16,
+      "prefers": [
+        "kopi_susu_panas",
+        "paket_pagi",
+        "telur_kampung",
+        "es_kopi_susu"
+      ],
+      "shirt_color": "#e9ecef",
+      "hair_color": "#252422"
+    },
+    "ojol": {
+      "id": "ojol",
+      "name": "Driver Ojol",
+      "price_sensitivity": 1.2,
+      "dwell_seconds": 3.8,
+      "patience": 16,
+      "tip_factor": 0.05,
+      "prefers": [
+        "es_kopi_susu",
+        "kopi_o",
+        "teh_tarik"
+      ],
+      "shirt_color": "#2dc653",
+      "hair_color": "#111111"
+    },
+    "engkong": {
+      "id": "engkong",
+      "name": "Engkong Tetap",
+      "price_sensitivity": 0.85,
+      "dwell_seconds": 7,
+      "patience": 21,
+      "tip_factor": 0.12,
+      "prefers": [
+        "kopi_o",
+        "kopi_susu_panas",
+        "telur_kampung",
+        "roti_srikaya",
+        "kaya_bun_warisan"
+      ],
+      "shirt_color": "#f5ebd6",
+      "hair_color": "#d9d9d9"
+    }
+  },
+  "vip_streamers": [
+    {
+      "id": "vip_windah",
+      "name": "Windah Basudara",
+      "short_name": "WINDAH",
+      "handle": "@WindahBasudara",
+      "tag": "🔴 LIVE • WINDAH BASUDARA",
+      "bgm_track": "vip_windah",
+      "bgm_label": "Retro PS1 Adventure",
+      "base_viewers": 54200,
+      "shirt_color": "#1e222a",
+      "hair_color": "#18181b",
+      "accent": "#ef4444",
+      "bg_start": "#991b1b",
+      "bg_end": "#27070a",
+      "prefers": [
+        "es_kopi_susu",
+        "pisang_goreng_kaya",
+        "paket_pagi",
+        "roti_srikaya"
+      ],
+      "patience": 20,
+      "dwell_seconds": 8,
+      "price_sensitivity": 0.35,
+      "tip_factor": 0.5,
+      "cash_bonus": 145000,
+      "percaya_bonus": 1,
+      "data_bonus": 0,
+      "viral_minutes": 135,
+      "cut_in_title": "BOCIL KEMATIAN RAID!!",
+      "cut_in_sub": "🔴 WINDAH BASUDARA LIVE • +Rp145.000 & CHARITY RAID!",
+      "enter_msg": "🔴 WINDAH BASUDARA masuk sambil LIVE STREAM (54.2K Bocil Kematian)! Backsound Retro PS1 menyala!",
+      "win_log": "🔴 WINDAH BASUDARA akting dramatis & teriak \"TAMAT!! GG PARAH!\" di Live! Raid Bocil Kematian membanjiri kedai (+Rp145.000, Percaya +1)!",
+      "fail_log": "😱 KENA KLIP LIVE! Windah melotot kaget (\"Gak bahaya ta stoknya habis pas live?!\") di depan 54K penonton. Percaya -1!",
+      "chat_reactions": [
+        "GAK BAHAYA TA?!",
+        "BOCIL HADIR!",
+        "TAMAT!!",
+        "GG PARAH!",
+        "🔥",
+        "❤️"
+      ],
+      "chatter": [
+        "Halo guys! Kita lagi main Simulator Kopitiam di dunia nyata nih!",
+        "Woi bocil kematian jangan spam \"Gak bahaya ta?\"! Kopinya GG parah!",
+        "Aroma kopinya bikin nostalgia PS2... TAMAT!! Traktir warga Pecinan!",
+        "Eh seberang ada Bryan Cafe? Gak bahaya ta lawan Kedai Hok Seng?!"
+      ],
+      "bgm_file": "res://assets/audio/Windah Basudara.mp3"
+    },
+    {
+      "id": "vip_miawaug",
+      "name": "MiawAug",
+      "short_name": "MIAWAUG",
+      "handle": "@MiawAug",
+      "tag": "🔴 LIVE • MIAWAUG",
+      "bgm_track": "vip_miawaug",
+      "bgm_label": "Cozy Indie Pop",
+      "base_viewers": 38600,
+      "shirt_color": "#9f1239",
+      "hair_color": "#1f1714",
+      "accent": "#fb7185",
+      "bg_start": "#881337",
+      "bg_end": "#2e0814",
+      "prefers": [
+        "kopi_susu_panas",
+        "roti_srikaya",
+        "teh_tarik",
+        "kaya_bun_warisan"
+      ],
+      "patience": 23,
+      "dwell_seconds": 8.5,
+      "price_sensitivity": 0.3,
+      "tip_factor": 0.55,
+      "cash_bonus": 130000,
+      "percaya_bonus": 2,
+      "data_bonus": 0,
+      "viral_minutes": 120,
+      "cut_in_title": "COZY REVIEW 10/10!!",
+      "cut_in_sub": "🔴 MIAWAUG LIVE • +Rp130.000 & +2 PERCAYA WARGA!",
+      "enter_msg": "🔴 MIAWAUG (Bang Reggie) masuk ramah sambil LIVE (38.6K penonton)! Backsound Cozy Indie Pop mengalun!",
+      "win_log": "🔴 MIAWAUG memuji kehangatan & kebersihan Kedai Hok Seng tanpa toxic! Penonton langsung sayang (+Rp130.000, Percaya +2)!",
+      "fail_log": "😱 ADUH! Bang Reggie tetap sopan tapi terpaksa pulang karena lama menunggu saat live. Percaya -1!",
+      "chat_reactions": [
+        "HALO REGGIE!",
+        "COZY BGT~",
+        "HALO PUS!",
+        "ANTI TOXIC",
+        "❤️",
+        "🐾"
+      ],
+      "chatter": [
+        "Halo semuanya, kembali lagi bersama MiawAug! Adem banget kedainya!",
+        "Aduh kaget suara ketel uapnya—hahaha! Kirain jumpscare lagi!",
+        "Eh ada pus Mochi lagi bobo! Halo pus~ Ramah keluarga banget di sini!",
+        "Tetap semangat ya Mas Awen & Pak Hok! Sampai jumpa di kunjungan berikutnya!"
+      ],
+      "bgm_file": "res://assets/audio/Miawaug.mp3"
+    },
+    {
+      "id": "vip_deankt",
+      "name": "DeanKT",
+      "short_name": "DEANKT",
+      "handle": "@DeanKT",
+      "tag": "🔴 LIVE • DEANKT",
+      "bgm_track": "vip_deankt",
+      "bgm_label": "Lo-Fi Podcast Groove",
+      "base_viewers": 47900,
+      "shirt_color": "#1e293b",
+      "hair_color": "#18181b",
+      "accent": "#f59e0b",
+      "bg_start": "#92400e",
+      "bg_end": "#271204",
+      "prefers": [
+        "kopi_o",
+        "kopi_butter_rd",
+        "telur_kampung",
+        "kopi_susu_panas"
+      ],
+      "patience": 18,
+      "dwell_seconds": 7.5,
+      "price_sensitivity": 0.3,
+      "tip_factor": 0.6,
+      "cash_bonus": 160000,
+      "percaya_bonus": 1,
+      "data_bonus": 0,
+      "viral_minutes": 145,
+      "cut_in_title": "TIER S+ NO DEBAT!!",
+      "cut_in_sub": "🔴 DEANKT LIVE • +Rp160.000 SAWERIA & SERBUAN BALATENTARA!",
+      "enter_msg": "🔴 DEANKT (Mas Dean) datang sambil IRL PODCAST (47.9K Balatentara)! Backsound Lo-Fi Boom-Bap menyala!",
+      "win_log": "🔴 DEANKT kasih penilaian tegas \"Draft operasional rapi, Tier S+ No Debat!\" Balatentara serbu (+Rp160.000, Percaya +1)!",
+      "fail_log": "😱 KENA ROASTING TEGAS! Mas Dean pasang muka datar saat stok habis di depan 47K Balatentara. Percaya -1!",
+      "chat_reactions": [
+        "NO DEBAT!",
+        "TIER S+!",
+        "MUKA DATAR",
+        "BALATENTARA!",
+        "💰",
+        "🔥"
+      ],
+      "chatter": [
+        "Gue jujur aja ya chat, secara operasional kedai ini draft-nya rapi!",
+        "Kafe seberang cuma bakar duit promo. Bisnis itu marathon, bukan sprint!",
+        "Balatentara mana suaranya? Kopi di sini jelas tier S+, no debat!",
+        "Lu jaga konsistensi HPP & margin kayak gini, auto lolos playoff!"
+      ],
+      "bgm_file": ""
+    },
+    {
+      "id": "vip_luthfi",
+      "name": "Luthfi Halimawan",
+      "short_name": "LUTHFI H.",
+      "handle": "@LuthfiHalimawan",
+      "tag": "🔴 LIVE • LUTHFI HALIMAWAN",
+      "bgm_track": "vip_luthfi",
+      "bgm_label": "Shibuya-Kei Vlog Funk",
+      "base_viewers": 31400,
+      "shirt_color": "#312e81",
+      "hair_color": "#1c1917",
+      "accent": "#38bdf8",
+      "bg_start": "#1e3a8a",
+      "bg_end": "#0b1433",
+      "prefers": [
+        "matcha_kaya_rd",
+        "es_kopi_susu",
+        "roti_srikaya",
+        "kopi_butter_rd"
+      ],
+      "patience": 20,
+      "dwell_seconds": 8,
+      "price_sensitivity": 0.38,
+      "tip_factor": 0.5,
+      "cash_bonus": 135000,
+      "percaya_bonus": 1,
+      "data_bonus": 1,
+      "viral_minutes": 125,
+      "cut_in_title": "PULL SSR — 10/10!!",
+      "cut_in_sub": "🔴 LUTHFI HALIMAWAN LIVE • +Rp135.000 & +1 DATA ANALIS!",
+      "enter_msg": "🔴 LUTHFI HALIMAWAN (Bang Upi) masuk sambil UNBOXING VLOG (31.4K penonton)! Backsound Shibuya-Kei Funk menyala!",
+      "win_log": "🔴 LUTHFI HALIMAWAN review detail vibe anime & kualitas racikan Hok Seng (\"Ini pull SSR!\") (+Rp135.000, Percaya +1, Data +1)!",
+      "fail_log": "😱 ZONK GACHA! Luthfi pasang ekspresi pasrah melongo karena stok habis di vlog live. Percaya -1!",
+      "chat_reactions": [
+        "PULL SSR!!",
+        "ANIME BGT!",
+        "UNBOXING!",
+        "ANTI ZONK",
+        "✨",
+        "📊"
+      ],
+      "chatter": [
+        "Yo guys! Vibes kedai ini gokil sih, berasa masuk anime slice-of-life!",
+        "Semoga pesenanku nggak zonk kayak gacha kemarin... wah SSR ini sih!",
+        "Chat, kita unboxing Roti Srikaya Hok Seng! Auto masuk tier list atas!",
+        "Bukan endorse ya chat, emang racikan & kontrol kualitasnya niat banget!"
+      ],
+      "bgm_file": "res://assets/audio/Luthfi Halimawan.mp3"
+    },
+    {
+      "id": "vip_tara",
+      "name": "Tara Arts",
+      "short_name": "TARA ARTS",
+      "handle": "@TaraArtsGame",
+      "tag": "🔴 LIVE • TARA ARTS",
+      "bgm_track": "vip_tara",
+      "bgm_label": "Retro Arcade Rock",
+      "base_viewers": 26500,
+      "shirt_color": "#b91c1c",
+      "hair_color": "#18181b",
+      "accent": "#ffd166",
+      "bg_start": "#7f1d1d",
+      "bg_end": "#1c0a0a",
+      "prefers": [
+        "kopi_susu_panas",
+        "pisang_goreng_kaya",
+        "kopi_o",
+        "roti_srikaya"
+      ],
+      "patience": 20,
+      "dwell_seconds": 7.5,
+      "price_sensitivity": 0.35,
+      "tip_factor": 0.5,
+      "cash_bonus": 125000,
+      "percaya_bonus": 1,
+      "data_bonus": 0,
+      "viral_minutes": 120,
+      "cut_in_title": "MANTAP JIWA!!",
+      "cut_in_sub": "🔴 TARA ARTS LIVE • +Rp125.000 & VLOG RETRO VIRAL!",
+      "enter_msg": "🔴 TARA ARTS masuk sambil VLOG RETRO (26.5K penonton)! Backsound Arcade Rock Retro menyala!",
+      "win_log": "🔴 TARA ARTS teriak \"MANTAP JIWA!\" di vlog retro! Penonton nostalgia serbu kedai (+Rp125.000, Percaya +1)!",
+      "fail_log": "😱 WADUH! Tara Arts batal bikin review karena antrean/stok bermasalah saat live. Percaya -1!",
+      "chat_reactions": [
+        "MANTAP JIWA!",
+        "ERA PS1!",
+        "NOSTALGIA!",
+        "🕹️",
+        "🔥",
+        "GG!"
+      ],
+      "chatter": [
+        "Yo guys! Kedai tahun 1998 nih, sejaman sama rental PS1 dulu! Mantap jiwa!",
+        "Kopi klasik plus pisang goreng kaya = combo legendaris tak terkalahkan!",
+        "Tongkrongan asli ya kopitiam begini, bikin inget masa kecil!"
+      ],
+      "bgm_file": "res://assets/audio/Tara Arts.mp3"
+    },
+    {
+      "id": "vip_arap",
+      "name": "Reza Arap",
+      "short_name": "REZA ARAP",
+      "handle": "@ybrap",
+      "tag": "🔴 LIVE • REZA ARAP",
+      "bgm_track": "vip_arap",
+      "bgm_label": "Marapthon EDM Trap",
+      "base_viewers": 62100,
+      "shirt_color": "#111318",
+      "hair_color": "#111318",
+      "accent": "#a855f7",
+      "bg_start": "#581c87",
+      "bg_end": "#140624",
+      "prefers": [
+        "es_kopi_susu",
+        "kopi_butter_rd",
+        "paket_pagi",
+        "matcha_kaya_rd"
+      ],
+      "patience": 17,
+      "dwell_seconds": 7,
+      "price_sensitivity": 0.25,
+      "tip_factor": 0.65,
+      "cash_bonus": 180000,
+      "percaya_bonus": 1,
+      "data_bonus": 0,
+      "viral_minutes": 155,
+      "cut_in_title": "MARAPTHON HYPE!!",
+      "cut_in_sub": "🔴 REZA ARAP LIVE • +Rp180.000 TRAKTIR KRU & VIRAL +55%!",
+      "enter_msg": "🔴 REZA ARAP mampir di tengah MARAPTHON LIVE (62.1K penonton)! Backsound EDM Trap langsung menggema!",
+      "win_log": "🔴 REZA ARAP traktir seluruh kru & spam api di live 62K penonton (+Rp180.000, Percaya +1, Viral Besar)!",
+      "fail_log": "😱 DRAMA MARAPTHON! Reza Arap keluar tanpa pesanan di depan 62K penonton live! Percaya -1!",
+      "chat_reactions": [
+        "MARAPTHON!",
+        "NO CAP!",
+        "SPAM API!!",
+        "🔥",
+        "🚀",
+        "TRAKTIR!"
+      ],
+      "chatter": [
+        "Yo chat! Stop bentar marapthon-nya, kita isi bensin kopi di sini!",
+        "Gila rame amat, es kopi susunya beneran enak no cap!",
+        "Ambilin kopi buat seluruh kru! Chat spam api biar kedai ini trending!"
+      ],
+      "bgm_file": "res://assets/audio/Reza Arap.mp3"
+    }
+  ],
+  "bond_profiles": [
+    {
+      "id": "pakhok",
+      "name": "Pak Hok (Ayah)",
+      "role": "Pendiri Kedai Kopi Hok Seng (1998)",
+      "portrait": "pakhok",
+      "bio": "Pria lembut yang mendedikasikan hidupnya meracik kopi saring & roti srikaya. Meski gagap teknologi, hatinya adalah jiwa kedai ini.",
+      "quotes": [
+        "Ayah khawatir kita kehilangan kedai ini...",
+        "Melihatmu berjuang membuat Ayah kembali punya harapan.",
+        "Ayah bangga sekali padamu, Wen. Kopi kita terasa lebih hangat hari ini!"
+      ]
+    },
+    {
+      "id": "kaksiti",
+      "name": "Kak Siti",
+      "role": "Barista Senior & Tulang Punggung Dapur",
+      "portrait": "kaksiti",
+      "bio": "Sudah bekerja bertahun-tahun bersama Pak Hok. Seduhan teh tarik dan kopi susunya selalu ditunggu pelanggan pagi.",
+      "quotes": [
+        "Saya harap kondisi keuangan kedai cepat membaik, Mas...",
+        "Senang sekali kerja bareng Mas Awen! Dapur jadi makin rapi!",
+        "Kedai Hok Seng sudah seperti rumah kedua buat saya, Mas!"
+      ]
+    },
+    {
+      "id": "engkong",
+      "name": "Engkong Lim",
+      "role": "Pelanggan Tetap Sejak 1998",
+      "portrait": "engkong",
+      "bio": "Pensiunan bijak yang hafal sejarah seluruh Pecinan Raya. Paling sensitif terhadap kualitas biji kopi asli.",
+      "quotes": [
+        "Jangan sampai kualitas kopi Pak Hok berubah ya, Nak...",
+        "Hahaha, kopi hari ini mantap! Persis seperti tahun 98!",
+        "Kalau ada yang berani mengganggu kedai ini, Engkong dan warga siap pasang badan!"
+      ]
+    },
+    {
+      "id": "ratna",
+      "name": "Bu Ratna",
+      "role": "Petugas Kreditur Bank Nusantara",
+      "portrait": "ratna",
+      "bio": "Tegas, profesional, dan hanya percaya pada angka pembukuan yang transparan. Penentu nasib kedai di Hari ke-7.",
+      "quotes": [
+        "Saya hanya melihat fakta arus kas dan rasio solvabilitas.",
+        "Pembukuan Saudara Awen mulai terlihat terstruktur dan meyakinkan.",
+        "Integritas data Anda luar biasa—sangat jarang UMKM serapi ini!"
+      ]
+    },
+    {
+      "id": "bryan",
+      "name": "Bryan (Rival)",
+      "role": "Pemilik Bryan Modern Cafe",
+      "portrait": "bryan",
+      "bio": "Pengusaha muda agresif di seberang jalan yang percaya modal besar & estetika neon selalu mengalahkan tradisi.",
+      "quotes": [
+        "Kopitiam tua kalian cuma tinggal tunggu tanggal lelang!",
+        "Lumayan juga cara main analisismu... tapi aku nggak akan kalah!",
+        "Jujur, aku mulai respek sama cara kamu mengelola bisnis ini, Wen."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/screens/title_screen.tscn" id="2_title"]
+[ext_resource type="PackedScene" path="res://scenes/screens/story_screen.tscn" id="3_story"]
+[ext_resource type="PackedScene" path="res://scenes/screens/prep_screen.tscn" id="4_prep"]
+[ext_resource type="PackedScene" path="res://scenes/screens/ops_screen.tscn" id="5_ops"]
+[ext_resource type="PackedScene" path="res://scenes/screens/report_screen.tscn" id="6_report"]
+[ext_resource type="PackedScene" path="res://scenes/screens/ending_screen.tscn" id="7_ending"]
+[ext_resource type="PackedScene" path="res://scenes/ui/minigame_overlay.tscn" id="8_mg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dashboard_modal.tscn" id="9_dash"]
+[ext_resource type="PackedScene" path="res://scenes/ui/journal_modal.tscn" id="10_journal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/gallery_modal.tscn" id="11_gallery"]
+[ext_resource type="PackedScene" path="res://scenes/ui/scoreboard_modal.tscn" id="12_sb"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tutorial_overlay.tscn" id="13_tut"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.118, 0.078, 0.063, 1)
+
+[node name="RootVBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="HudBar" type="PanelContainer" parent="RootVBox"]
+visible = false
+layout_mode = 2
+
+[node name="HudHBox" type="HBoxContainer" parent="RootVBox/HudBar"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="BrandBadge" type="PanelContainer" parent="RootVBox/HudBar/HudHBox"]
+layout_mode = 2
+
+[node name="BrandLabel" type="Label" parent="RootVBox/HudBar/HudHBox/BrandBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.957, 0.906, 0.796, 1)
+theme_override_font_sizes/font_size = 10
+text = "HOK SENG"
+
+[node name="DayStack" type="VBoxContainer" parent="RootVBox/HudBar/HudHBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 0
+
+[node name="HudDay" type="Label" parent="RootVBox/HudBar/HudHBox/DayStack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.831, 0.651, 1)
+theme_override_font_sizes/font_size = 13
+text = "HARI 1 / 7"
+
+[node name="HudPhase" type="Label" parent="RootVBox/HudBar/HudHBox/DayStack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.855, 0.753, 1)
+theme_override_font_sizes/font_size = 11
+text = "05:30 SUBUH"
+
+[node name="WeatherPill" type="PanelContainer" parent="RootVBox/HudBar/HudHBox"]
+layout_mode = 2
+
+[node name="WeatherHBox" type="HBoxContainer" parent="RootVBox/HudBar/HudHBox/WeatherPill"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="HudWeatherIcon" type="TextureRect" parent="RootVBox/HudBar/HudHBox/WeatherPill/WeatherHBox"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HudWeather" type="Label" parent="RootVBox/HudBar/HudHBox/WeatherPill/WeatherHBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.957, 0.906, 0.796, 1)
+theme_override_font_sizes/font_size = 12
+text = "Cerah Berawan"
+
+[node name="SpacerLeft" type="Control" parent="RootVBox/HudBar/HudHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="KasCard" type="PanelContainer" parent="RootVBox/HudBar/HudHBox"]
+custom_minimum_size = Vector2(154, 0)
+layout_mode = 2
+
+[node name="KasVBox" type="VBoxContainer" parent="RootVBox/HudBar/HudHBox/KasCard"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="KasLbl" type="Label" parent="RootVBox/HudBar/HudHBox/KasCard/KasVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.855, 0.753, 1)
+theme_override_font_sizes/font_size = 10
+text = "KAS RIIL"
+
+[node name="HudKas" type="Label" parent="RootVBox/HudBar/HudHBox/KasCard/KasVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.831, 0.651, 1)
+theme_override_font_sizes/font_size = 14
+text = "Rp3.100.000"
+
+[node name="KasBar" type="ProgressBar" parent="RootVBox/HudBar/HudHBox/KasCard/KasVBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+max_value = 100.0
+value = 62.0
+show_percentage = false
+
+[node name="PercayaCard" type="PanelContainer" parent="RootVBox/HudBar/HudHBox"]
+custom_minimum_size = Vector2(82, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="RootVBox/HudBar/HudHBox/PercayaCard"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="L" type="Label" parent="RootVBox/HudBar/HudHBox/PercayaCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.855, 0.753, 1)
+theme_override_font_sizes/font_size = 10
+text = "PERCAYA"
+
+[node name="HudPercaya" type="Label" parent="RootVBox/HudBar/HudHBox/PercayaCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.482, 0.89, 0.702, 1)
+theme_override_font_sizes/font_size = 15
+text = "4"
+
+[node name="DataCard" type="PanelContainer" parent="RootVBox/HudBar/HudHBox"]
+custom_minimum_size = Vector2(74, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="RootVBox/HudBar/HudHBox/DataCard"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="L" type="Label" parent="RootVBox/HudBar/HudHBox/DataCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.855, 0.753, 1)
+theme_override_font_sizes/font_size = 10
+text = "DATA"
+
+[node name="HudData" type="Label" parent="RootVBox/HudBar/HudHBox/DataCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.494, 0.784, 0.969, 1)
+theme_override_font_sizes/font_size = 15
+text = "2"
+
+[node name="ScoreCard" type="PanelContainer" parent="RootVBox/HudBar/HudHBox"]
+visible = false
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="RootVBox/HudBar/HudHBox/ScoreCard"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="L" type="Label" parent="RootVBox/HudBar/HudHBox/ScoreCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.831, 0.651, 1)
+theme_override_font_sizes/font_size = 10
+text = "SKOR"
+
+[node name="HudScore" type="Label" parent="RootVBox/HudBar/HudHBox/ScoreCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 15
+text = "0"
+
+[node name="Spacer" type="Control" parent="RootVBox/HudBar/HudHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BtnJournal" type="Button" parent="RootVBox/HudBar/HudHBox"]
+layout_mode = 2
+text = "JURNAL"
+
+[node name="BtnDashboard" type="Button" parent="RootVBox/HudBar/HudHBox"]
+layout_mode = 2
+text = "DASHBOARD BISNIS [TAB]"
+
+[node name="BtnAudio" type="Button" parent="RootVBox/HudBar/HudHBox"]
+layout_mode = 2
+text = ""
+
+[node name="BtnMenu" type="Button" parent="RootVBox/HudBar/HudHBox"]
+layout_mode = 2
+text = ""
+
+[node name="Stage" type="MarginContainer" parent="RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="TitleScreen" parent="RootVBox/Stage" instance=ExtResource("2_title")]
+layout_mode = 2
+
+[node name="StoryScreen" parent="RootVBox/Stage" instance=ExtResource("3_story")]
+visible = false
+layout_mode = 2
+
+[node name="PrepScreen" parent="RootVBox/Stage" instance=ExtResource("4_prep")]
+visible = false
+layout_mode = 2
+
+[node name="OpsScreen" parent="RootVBox/Stage" instance=ExtResource("5_ops")]
+visible = false
+layout_mode = 2
+
+[node name="ReportScreen" parent="RootVBox/Stage" instance=ExtResource("6_report")]
+visible = false
+layout_mode = 2
+
+[node name="EndingScreen" parent="RootVBox/Stage" instance=ExtResource("7_ending")]
+visible = false
+layout_mode = 2
+
+[node name="MinigameOverlay" parent="." instance=ExtResource("8_mg")]
+visible = false
+layout_mode = 1
+
+[node name="DashboardModal" parent="." instance=ExtResource("9_dash")]
+visible = false
+layout_mode = 1
+
+[node name="JournalModal" parent="." instance=ExtResource("10_journal")]
+visible = false
+layout_mode = 1
+
+[node name="GalleryModal" parent="." instance=ExtResource("11_gallery")]
+visible = false
+layout_mode = 1
+
+[node name="ScoreboardModal" parent="." instance=ExtResource("12_sb")]
+visible = false
+layout_mode = 1
+
+[node name="TutorialOverlay" parent="." instance=ExtResource("13_tut")]
+visible = false
+layout_mode = 1
+
+[node name="ToastPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -364.0
+offset_top = 64.0
+offset_right = -16.0
+offset_bottom = 110.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="ToastLabel" type="Label" parent="ToastPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.957, 0.906, 0.796, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+text = "Notifikasi"

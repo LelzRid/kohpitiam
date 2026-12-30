@@ -1,0 +1,114 @@
+{
+  "app_title": "KOHPITIAM: The Business Analyst Tycoon",
+  "brand_title": "KOHPITIAM",
+  "brand_subtitle": "The Business Analyst Tycoon • Kedai Kopi Hok Seng 1998",
+  "prep_groups": {
+    "priority": "PRIORITAS HARI INI",
+    "expansion": "EKSPANSI LANJUTAN"
+  },
+  "prep_tabs": [
+    {
+      "id": "batask",
+      "label": "Tugas BA",
+      "group": "priority",
+      "tour": "prep_task"
+    },
+    {
+      "id": "supply",
+      "label": "Pasar Bahan",
+      "group": "priority",
+      "tour": "prep_market"
+    },
+    {
+      "id": "pricing",
+      "label": "Harga & BEP",
+      "group": "priority",
+      "tour": "prep_pricing"
+    },
+    {
+      "id": "strategy",
+      "label": "Strategi",
+      "group": "expansion",
+      "tour": "prep_strategy"
+    },
+    {
+      "id": "interior",
+      "label": "Interior",
+      "group": "expansion",
+      "tour": "prep_interior"
+    },
+    {
+      "id": "hr",
+      "label": "Karyawan",
+      "group": "expansion",
+      "tour": "prep_hr"
+    },
+    {
+      "id": "empire",
+      "label": "Cabang & Bank",
+      "group": "expansion",
+      "tour": "prep_empire"
+    }
+  ],
+  "scoreboard": {
+    "source_sqlite_label": "SQLite Server (server.py)",
+    "source_local_label": "Penyimpanan Lokal (Offline Fallback)",
+    "empty_name_error": "Mohon masukkan namamu terlebih dahulu!",
+    "fail_reason_badges": {
+      "bankrupt": {
+        "label": "Bangkrut",
+        "icon": "💸",
+        "bg": "#4A1A1A",
+        "fg": "#FCA5A5"
+      },
+      "reputation": {
+        "label": "Diboikot",
+        "icon": "💔",
+        "bg": "#4A1936",
+        "fg": "#FF9ECD"
+      },
+      "retired": {
+        "label": "Pensiun",
+        "icon": "🏳️",
+        "bg": "#1E3A5F",
+        "fg": "#93C5FD"
+      }
+    }
+  },
+  "fonts": {
+    "display_pixel": {
+      "name": "Press Start 2P",
+      "path": "res://assets/fonts/PressStart2P-Regular.ttf"
+    },
+    "ui_sans": {
+      "name": "Space Grotesk",
+      "path": "res://assets/fonts/SpaceGrotesk.ttf"
+    },
+    "numeric_mono": {
+      "name": "JetBrains Mono",
+      "path": "res://assets/fonts/JetBrainsMono.ttf"
+    }
+  },
+  "palette": {
+    "bg_deep": "#1E1410",
+    "bg_panel": "#2C1E16",
+    "bg_card": "#38261B",
+    "bg_cream": "#F4E7CB",
+    "wood_outline": "#2A1A14",
+    "wood_frame": "#4A2B18",
+    "wood_bevel": "#7A4A28",
+    "wood_hi": "#A86E3E",
+    "brass": "#D9A441",
+    "gold_bright": "#FAD4A6",
+    "jade": "#246E54",
+    "jade_light": "#2E8B6A",
+    "jade_glow": "#52B788",
+    "brick": "#C84B31",
+    "danger": "#D9534F",
+    "warning": "#F2A65A",
+    "info": "#8CB8DE",
+    "text_light": "#F6ECD4",
+    "text_muted": "#E8DAC0",
+    "text_dark": "#2C1B12"
+  }
+}

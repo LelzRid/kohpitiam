@@ -1,0 +1,604 @@
+{
+  "days": [
+    {
+      "day": 1,
+      "title": "Perang Dingin Seberang Jalan & Realitas Meja Kasir",
+      "weather": "normal",
+      "tax_multiplier": {
+        "kopi": 1,
+        "susu": 1
+      },
+      "close_hour": 17,
+      "minigame_id": "day1_banner",
+      "minigame_timing": "subuh",
+      "briefing": [
+        {
+          "speaker": "Pak Hok",
+          "portrait": "pakhok",
+          "text": "Wen... cicilan bank Rp5.000.000 jatuh tempo 7 hari lagi. Ruko kita masih sederhana dengan 2 meja tua. Kelola tata ruang, stok bahan, karyawan, dan pembukuan dengan cerdas ya!"
+        },
+        {
+          "speaker": "Awen (Kamu)",
+          "portrait": "awen",
+          "text": "Siap, Yah! Aku lulusan Business Analyst. Kita atur sendiri interior ruko satu per satu, pantau harga bahan mentah harian, rekrut staf sesuai kebutuhan, dan kejar BEP tiap hari!"
+        },
+        {
+          "speaker": "Bryan (Rival)",
+          "portrait": "bryan",
+          "text": "Pagi, kopitiam tua! Lihat spanduk DISKON 50% kafe modernku? Sengaja kupasang nutupin papan nama kalian biar komuter pagi pindah ke tempatku!"
+        }
+      ],
+      "alert_text": "KRISIS SUBUH (05:30): Spanduk liar Bryan menutupi ruko! Lepas ikatan tali spanduknya dan pasang papan chalkboard menu otentik di trotoar strategis dalam 30 detik!",
+      "ba_task": {
+        "title": "Keputusan Hari 1: Pilih Menu Utama",
+        "summary": "70% omzet datang dari Kopi Susu & Roti Srikaya.",
+        "desc": "Dari audit buku kas Pak Hok, 70% omzet datang dari Kopi Susu & Roti Srikaya. Menu warisan lain jarang dipesan sehingga bahan sering basi.",
+        "chart_data": [
+          {
+            "label": "Kopi Susu & Es",
+            "val": 46
+          },
+          {
+            "label": "Roti Srikaya",
+            "val": 24
+          },
+          {
+            "label": "Kopi O / Teh / Telur",
+            "val": 22
+          },
+          {
+            "label": "Menu Warisan Sepi",
+            "val": 8
+          }
+        ],
+        "options": [
+          {
+            "id": "prune_menu",
+            "title": "Fokus 6 Menu Terlaris",
+            "desc": "Pangkas menu warisan yang jarang laku supaya stok bahan lebih awet dan tidak cepat basi.",
+            "chips": [
+              {
+                "text": "Data +1",
+                "tone": "info"
+              },
+              {
+                "text": "Bahan Basi -28%",
+                "tone": "pos"
+              }
+            ],
+            "impact": "Data +1 | Waste -28%"
+          },
+          {
+            "id": "keep_heritage",
+            "title": "Pertahankan Menu Warisan Ayah",
+            "desc": "Tetap jual Kaya Butter Warisan demi menjaga tradisi Pak Hok dan Engkong Lim.",
+            "chips": [
+              {
+                "text": "Percaya +1",
+                "tone": "pos"
+              },
+              {
+                "text": "Risiko Basi Tinggi",
+                "tone": "warn"
+              }
+            ],
+            "impact": "Percaya +1 | Risiko stok basi lebih tinggi"
+          }
+        ]
+      },
+      "bg": "res://assets/art/bg_cutscene_dawn.webp"
+    },
+    {
+      "day": 2,
+      "title": "Serbuan Rompi Oranye & Elastisitas Sarapan",
+      "weather": "normal",
+      "tax_multiplier": {
+        "kopi": 1,
+        "susu": 1.05
+      },
+      "close_hour": 17,
+      "minigame_id": "day2_jukir",
+      "minigame_timing": "subuh",
+      "briefing": [
+        {
+          "speaker": "Kak Siti",
+          "portrait": "kaksiti",
+          "text": "Mas Awen, gawat! Tiba-tiba gerombolan juru parkir liar berompi oranye pasang tali rafia depan ruko! Motor ditembak Rp5.000, mobil Rp10.000!"
+        },
+        {
+          "speaker": "Oknum Jukir",
+          "portrait": "jukir",
+          "text": "Priiit! Terus, terus! Parkir sini bayar uang koordinasi lahan dulu, Bang! Kalau nggak, pelanggan lu pada males mampir!"
+        },
+        {
+          "speaker": "Awen (Kamu)",
+          "portrait": "awen",
+          "text": "Halaman ruko ini parkir gratis untuk pelanggan! Ayo usir para oknum sebelum jam sibuk pekerja 07:00!"
+        }
+      ],
+      "alert_text": "KRISIS SUBUH (05:30): Tepok Pungli Parkir! Klik oknum rompi oranye yang muncul dari balik kendaraan (target 8 tepokan dalam 35 detik) tanpa mengenai pelanggan yang lewat!",
+      "ba_task": {
+        "title": "Keputusan Hari 2: Atur Harga Pagi",
+        "summary": "Pekerja pagi cari sarapan cepat dengan harga pas.",
+        "desc": "Tamu jam 06:30 sampai 08:30 ingin sarapan cepat dan ramah kantong setelah ribut parkir tadi. Mau kejar ramai atau naikin harga?",
+        "options": [
+          {
+            "id": "bundle_pagi",
+            "title": "Buka Paket Pagi Hemat",
+            "desc": "Jual paket Kopi Susu + Roti Srikaya biar pesanan pagi makin ramai.",
+            "chips": [
+              {
+                "text": "Data +1",
+                "tone": "info"
+              },
+              {
+                "text": "Percaya +1",
+                "tone": "pos"
+              },
+              {
+                "text": "Tamu Pagi +20%",
+                "tone": "pos"
+              }
+            ],
+            "impact": "Data +1 | Percaya +1 | Tamu pagi +20%"
+          },
+          {
+            "id": "raise_price_20",
+            "title": "Naikkan Semua Harga +20%",
+            "desc": "Ambil untung lebih besar per gelas untuk tutup biaya harian dan pungli.",
+            "chips": [
+              {
+                "text": "Harga +20%",
+                "tone": "warn"
+              },
+              {
+                "text": "Percaya -1",
+                "tone": "neg"
+              }
+            ],
+            "impact": "Harga jual +20% | Percaya -1"
+          }
+        ]
+      },
+      "bg": "res://assets/art/bg_cutscene_street.webp"
+    },
+    {
+      "day": 3,
+      "title": "Surat Kaleng Ormas & Badai Pasokan",
+      "weather": "rain",
+      "tax_multiplier": {
+        "kopi": 1.1,
+        "susu": 1.05
+      },
+      "close_hour": 17,
+      "minigame_id": "day3_ormas",
+      "minigame_timing": "subuh",
+      "briefing": [
+        {
+          "speaker": "Oknum Ormas",
+          "portrait": "ormas",
+          "text": "Selamat pagi, Bos muda. Ini ada \"Proposal Dana Pembinaan Kebersihan & Keamanan Kawasan\" resmi dari kami. Totalnya cuma Rp1.200.000 kok, biar usaha lancar."
+        },
+        {
+          "speaker": "Bang Darto",
+          "portrait": "darto",
+          "text": "Pssst Wen, hujan badai gini harga kopi lagi naik. Gua ada stok kopi bubuk \"spesial\" campur jagung, setengah harga! Lumayan buat nebelin kas bank."
+        },
+        {
+          "speaker": "Awen (Kamu)",
+          "portrait": "awen",
+          "text": "Urus dulu proposal fiktif ormas ini pakai data izin resmi & retribusi kelurahan! Lalu kita hitung ulang tawaran Bang Darto."
+        }
+      ],
+      "alert_text": "KRISIS SUBUH (05:30): Hitung Cepat Proposal Ormas! Patahkan 4 biaya fiktif di proposal menggunakan pasal legal & bukti retribusi sah sampai total klaim Rp0 dalam 48 detik!",
+      "ba_task": {
+        "title": "Keputusan Hari 3: Kopi Asli atau Oplosan?",
+        "summary": "Hujan badai hari ini. Bang Darto tawari kopi jagung setengah harga.",
+        "desc": "Hujan deras bikin 85% tamu makan di tempat dan minuman panas laris. Bang Darto menawarkan kopi bubuk campuran jagung setengah harga.",
+        "options": [
+          {
+            "id": "reject_darto",
+            "title": "Tolak Kopi Oplosan Darto",
+            "desc": "Tetap pakai biji kopi asli Pak Hok biar rasa dan kepercayaan pelanggan aman.",
+            "chips": [
+              {
+                "text": "Percaya +2",
+                "tone": "pos"
+              },
+              {
+                "text": "Data +1",
+                "tone": "info"
+              }
+            ],
+            "impact": "Percaya +2 | Data +1"
+          },
+          {
+            "id": "accept_darto",
+            "title": "Beli Kopi Oplosan Darto",
+            "desc": "Harga kopi turun 50% hari ini dan dapat tambahan kas +Rp450.000, tapi rasa kopi jatuh.",
+            "chips": [
+              {
+                "text": "Kas +Rp450rb",
+                "tone": "pos"
+              },
+              {
+                "text": "Kopi -50%",
+                "tone": "warn"
+              },
+              {
+                "text": "Percaya -2",
+                "tone": "neg"
+              }
+            ],
+            "impact": "Kas +Rp450.000 | Harga kopi -50% | Percaya -2"
+          }
+        ]
+      },
+      "bg": "res://assets/art/bg_cutscene_street.webp"
+    },
+    {
+      "day": 4,
+      "title": "Jalur Logistik Macet & Krisis Dapur",
+      "weather": "normal",
+      "tax_multiplier": {
+        "kopi": 1.1,
+        "susu": 1.15
+      },
+      "close_hour": 17,
+      "minigame_id": "day4_traffic",
+      "minigame_timing": "subuh",
+      "briefing": [
+        {
+          "speaker": "Sopir Logistik",
+          "portrait": "ojol",
+          "text": "Halo Mas Awen! Truk kontainer mogok di jalan protokol! Pikap susu segar, roti, telur, dan es kristal terjebak macet total. Kalau telat, es cair dan susu basi!"
+        },
+        {
+          "speaker": "Kak Siti",
+          "portrait": "kaksiti",
+          "text": "Mas Awen... maaf saya harus jujur. Gaji saya sudah nunggak 2 bulan. Bryan barusan nawarin saya kerja di kafenya mulai hari ini."
+        },
+        {
+          "speaker": "Awen (Kamu)",
+          "portrait": "awen",
+          "text": "Tahan dulu, Kak Siti! Biar aku arahkan pikap lewat gang tikus sekarang, habis itu kita selesaikan hak gaji Kak Siti!"
+        }
+      ],
+      "alert_text": "KRISIS SUBUH (05:30): Ekspedisi Logistik Macet! Putar jalur jalan & singkirkan hambatan macet agar pikap menemukan rute gang tikus ke kedai dalam 60 detik!",
+      "ba_task": {
+        "title": "Keputusan Hari 4: Pertahankan Kak Siti?",
+        "summary": "Gaji Kak Siti nunggak 2 bulan dan Bryan nawarin pindah.",
+        "desc": "Kak Siti adalah barista senior andalanmu. Kalau dia keluar, dapur langsung melambat kecuali kamu rekrut staf baru di tab HR.",
+        "options": [
+          {
+            "id": "pay_siti",
+            "title": "Lunasi Tunggakan Kak Siti",
+            "desc": "Bayar Rp800.000 sekarang supaya Kak Siti tetap bertahan dan semangat kerja tim penuh.",
+            "chips": [
+              {
+                "text": "Kas -Rp800rb",
+                "tone": "neg"
+              },
+              {
+                "text": "Percaya +3",
+                "tone": "pos"
+              },
+              {
+                "text": "Moral 100%",
+                "tone": "pos"
+              }
+            ],
+            "impact": "Kas -Rp800.000 | Percaya +3 | Moral 100%"
+          },
+          {
+            "id": "let_siti_go",
+            "title": "Tahan Kas & Lepas Kak Siti",
+            "desc": "Kak Siti keluar dan pindah ke kafe Bryan supaya kas aman sementara.",
+            "chips": [
+              {
+                "text": "Hemat Rp800rb",
+                "tone": "warn"
+              },
+              {
+                "text": "Percaya -2",
+                "tone": "neg"
+              },
+              {
+                "text": "Kak Siti Keluar",
+                "tone": "neg"
+              }
+            ],
+            "impact": "Hemat Rp800.000 | Percaya -2 | Kak Siti keluar"
+          }
+        ]
+      },
+      "bg": "res://assets/art/bg_cutscene_street.webp"
+    },
+    {
+      "day": 5,
+      "title": "Serangan Tikus Gudang & Ledakan Pajak Pasokan",
+      "weather": "rain",
+      "tax_multiplier": {
+        "kopi": 1.4,
+        "susu": 1.4
+      },
+      "close_hour": 17,
+      "minigame_id": "day5_rats",
+      "minigame_timing": "subuh",
+      "briefing": [
+        {
+          "speaker": "Pak Hok",
+          "portrait": "pakhok",
+          "text": "Awen! Pemanggang roti korsleting, gudang lembap, dan tikus-tikus got jebol ventilasi menyerbu karung biji kopi & peti roti sisa kemarin!"
+        },
+        {
+          "speaker": "Berita Pagi",
+          "portrait": "ratna",
+          "text": "BREAKING NEWS: Pemerintah kota resmi menerapkan lonjakan tarif pajak & cukai impor bahan baku sebesar +40% mulai hari ini!"
+        },
+        {
+          "speaker": "Bryan (Rival)",
+          "portrait": "bryan",
+          "text": "Hahaha, pajak impor naik 40%, alat rusak pula! Nih, cek tunai Rp300 juta buat beli ruko ini sekarang juga. Nyerah aja, Wen."
+        }
+      ],
+      "alert_text": "KRISIS SUBUH (05:30): Serangan Tikus Gudang! Klik cepat untuk menghalau kawanan tikus dengan sapu sebelum mereka menjarah karung kopi & roti selama 20 detik!",
+      "ba_task": {
+        "title": "Keputusan Hari 5: Cek Rp300 Juta Bryan",
+        "summary": "Pajak bahan naik +40% dan Bryan sodorkan cek beli ruko.",
+        "desc": "Harga kopi & susu lonjak +40% hari ini. Sementara Bryan menawarkan cek Rp300 juta untuk mengambil alih ruko Pak Hok.",
+        "options": [
+          {
+            "id": "reject_bryan_check",
+            "title": "Tolak Cek Bryan & Pertahankan Kedai",
+            "desc": "Jaga harga diri kedai keluarga dan atur ulang harga menu menghadapi pajak naik.",
+            "chips": [
+              {
+                "text": "Percaya +2",
+                "tone": "pos"
+              },
+              {
+                "text": "Data +1",
+                "tone": "info"
+              }
+            ],
+            "impact": "Percaya +2 | Data +1"
+          },
+          {
+            "id": "keep_bryan_check",
+            "title": "Simpan Cek Bryan di Laci",
+            "desc": "Simpan cek sebagai cadangan darurat dan pangkas biaya dapur demi tabungan kas.",
+            "chips": [
+              {
+                "text": "Kas +Rp350rb",
+                "tone": "pos"
+              },
+              {
+                "text": "Percaya -2",
+                "tone": "neg"
+              }
+            ],
+            "impact": "Kas +Rp350.000 | Percaya -2"
+          }
+        ]
+      },
+      "bg": "res://assets/art/bg_kopitiam_interior.webp"
+    },
+    {
+      "day": 6,
+      "title": "Gugatan Sertifikat Palsu & Gelombang Panas 36°C",
+      "weather": "hot",
+      "tax_multiplier": {
+        "kopi": 1.25,
+        "susu": 1.25
+      },
+      "close_hour": 17,
+      "minigame_id": "day6_audit",
+      "minigame_timing": "subuh",
+      "briefing": [
+        {
+          "speaker": "Mafia Tanah",
+          "portrait": "mafia",
+          "text": "Pagi! Berdasarkan surat somasi & sertifikat lelang resmi ini, ruko Hok Seng sudah berpindah tangan. Silakan kosongkan kedai sebelum kami rantai!"
+        },
+        {
+          "speaker": "Engkong Lim",
+          "portrait": "engkong",
+          "text": "Eh kurang ajar! Pak Hok pegang sertifikat asli dari tahun 1998! Awen, periksa surat mereka dengan mata analis kamu!"
+        },
+        {
+          "speaker": "Awen (Kamu)",
+          "portrait": "awen",
+          "text": "Suhu hari ini diprediksi tembus 36°C — puncak penjualan Es Kopi Take-out! Aku nggak akan biarkan mafia tanah ini menyegel ruko kita!"
+        }
+      ],
+      "alert_text": "KRISIS SUBUH (05:30): Bongkar Sertifikat Palsu! Bandingkan dokumen asli Pak Hok (kiri) dengan somasi penipu (kanan) dan klik 5 kejanggalan fatal dalam 65 detik!",
+      "ba_task": {
+        "title": "Keputusan Hari 6: Langkah Terakhir Sebelum Sidang",
+        "summary": "Besok jatuh tempo Rp5 juta. Hari ini panas 36°C.",
+        "desc": "Besok cicilan bank Rp5.000.000 jatuh tempo. Hari ini panas terik (bungkus 70%+) dan ada investor lokal yang menawari modal waralaba.",
+        "options": [
+          {
+            "id": "promo_es_kampus",
+            "title": "Sewa Gerobak Es & Promo Kampus",
+            "desc": "Kejar lonjakan pesanan Es Kopi Susu saat cuaca panas 36°C.",
+            "chips": [
+              {
+                "text": "Kas -Rp400rb",
+                "tone": "neg"
+              },
+              {
+                "text": "Data +1",
+                "tone": "info"
+              },
+              {
+                "text": "Bungkus +65%",
+                "tone": "pos"
+              }
+            ],
+            "impact": "Kas -Rp400.000 | Data +1 | Bungkus +65%"
+          },
+          {
+            "id": "hold_cash",
+            "title": "Tahan Kas Buat Cicilan",
+            "desc": "Simpan seluruh uang kas supaya pelunasan Rp5 juta ke Bu Ratna besok aman.",
+            "chips": [
+              {
+                "text": "Risiko Rp0",
+                "tone": "pos"
+              },
+              {
+                "text": "Data +1",
+                "tone": "info"
+              }
+            ],
+            "impact": "Rp0 risiko | Data +1"
+          },
+          {
+            "id": "franchise_loan",
+            "title": "Terima Modal Investor Waralaba",
+            "desc": "Investor masukin Rp1.500.000 modal dengan syarat buka jalur waralaba.",
+            "chips": [
+              {
+                "text": "Kas +Rp1,5jt",
+                "tone": "pos"
+              },
+              {
+                "text": "Data +1",
+                "tone": "info"
+              },
+              {
+                "text": "Jalur Waralaba",
+                "tone": "warn"
+              }
+            ],
+            "impact": "Kas +Rp1.500.000 | Data +1 | Jalur Waralaba"
+          }
+        ]
+      },
+      "bg": "res://assets/art/bg_cutscene_bank.webp"
+    },
+    {
+      "day": 7,
+      "title": "Hari Penentuan Meja Bank & Duel Terakhir",
+      "weather": "hot",
+      "tax_multiplier": {
+        "kopi": 1.15,
+        "susu": 1.15
+      },
+      "close_hour": 12,
+      "minigame_id": "day7_duel",
+      "minigame_timing": "afternoon",
+      "briefing": [
+        {
+          "speaker": "Bu Ratna (Bank)",
+          "portrait": "ratna",
+          "text": "Selamat pagi, Saudara Awen. Hari ini batas akhir pelunasan cicilan Rp5.000.000. Kedai boleh beroperasi setengah hari sampai jam 12:00. Tepat jam 13:00 kita evaluasi pembukuan."
+        },
+        {
+          "speaker": "Bryan (Rival)",
+          "portrait": "bryan",
+          "text": "Jam 13:30 aku juga bakal hadir bawa audit tandinganku ke Bu Ratna. Siap-siap lihat ruko kalian dilelang ke perusahaanku!"
+        },
+        {
+          "speaker": "Awen (Kamu)",
+          "portrait": "awen",
+          "text": "Ini babak penentuan! Maksimalkan omzet pagi ini (06:30–12:00), lalu patahkan semua fitnah Bryan dengan data finansial asli kita di Meja Bank!"
+        }
+      ],
+      "alert_text": "PERHATIAN HARI KE-7: Operasional hanya setengah hari (06:30–12:00)! Setelah itu pukul 13:30 kamu akan menghadapi DUEL DATA MEJA BANK melawan Bryan. Kalah di Duel Bank = Instant Bad Ending!",
+      "ba_task": null,
+      "bg": "res://assets/art/bg_cutscene_bank.webp"
+    }
+  ],
+  "endless_minigame_pool": [
+    {
+      "id": "endless_espresso_rush",
+      "icon_id": "valve",
+      "title": "LEDAKAN MESIN ESPRESSO!",
+      "bg": "res://assets/art/bg_kopitiam_interior.webp",
+      "portrait": "kaksiti",
+      "desc": "Tekanan uap ketel melonjak — tahan di zona hijau (salah -2 detik)!"
+    },
+    {
+      "id": "endless_bpom_inspect",
+      "icon_id": "magnifier",
+      "title": "SIDAK MENDADAK DINAS KESEHATAN!",
+      "bg": "res://assets/art/bg_kopitiam_interior.webp",
+      "portrait": "ratna",
+      "desc": "Bersihkan 7 pelanggaran higienitas dapur dalam 20 detik (salah -3 detik)!"
+    },
+    {
+      "id": "endless_fake_qris",
+      "icon_id": "qris",
+      "title": "SERANGAN STRUK QRIS PALSU!",
+      "bg": "res://assets/art/bg_cutscene_street.webp",
+      "portrait": "awen",
+      "desc": "Verifikasi 4/5 bukti transfer QRIS dalam 24 detik sebelum kas bocor!"
+    },
+    {
+      "id": "endless_blackout",
+      "icon_id": "bolt",
+      "title": "MATI LAMPU TOTAL!",
+      "bg": "res://assets/art/bg_cutscene_dawn.webp",
+      "portrait": "pakhok",
+      "desc": "Nyalakan sekring anjlok & pompa genset hingga 100% dalam 20 detik!"
+    },
+    {
+      "id": "endless_flash_viral",
+      "icon_id": "camera",
+      "title": "ANTREAN VIRAL TIKTOK MEMBLUDAK!",
+      "bg": "res://assets/art/bg_cutscene_street.webp",
+      "portrait": "ojol",
+      "desc": "Rakit 5 pesanan kilat dalam 23 detik (salah urutan -2 detik)!"
+    },
+    {
+      "id": "day1_banner",
+      "icon_id": "scissors",
+      "title": "SABOTASE SPANDUK RIVAL!",
+      "bg": "res://assets/art/bg_cutscene_dawn.webp",
+      "portrait": "bryan",
+      "desc": "Potong 4 tali spanduk rival & pasang papan Hok Seng dalam 30 detik!"
+    },
+    {
+      "id": "day2_jukir",
+      "icon_id": "whistle",
+      "title": "SERBUAN JUKIR PUNGLI!",
+      "bg": "res://assets/art/bg_cutscene_street.webp",
+      "portrait": "jukir",
+      "desc": "Tepok 8 jukir pungli dalam 35 detik tanpa mengenai warga!"
+    },
+    {
+      "id": "day3_ormas",
+      "icon_id": "gavel",
+      "title": "PROPOSAL PUNGLI ORMAS!",
+      "bg": "res://assets/art/bg_cutscene_street.webp",
+      "portrait": "ormas",
+      "desc": "Patahkan 4 klaim fiktif dalam 48 detik (salah bukti -1 detik)!"
+    },
+    {
+      "id": "day4_traffic",
+      "icon_id": "pickup",
+      "title": "MACET TOTAL LOGISTIK!",
+      "bg": "res://assets/art/bg_cutscene_street.webp",
+      "portrait": "ojol",
+      "desc": "Pandu pikap bahan segar lewat gang tikus dalam 60 detik!"
+    },
+    {
+      "id": "day5_rats",
+      "icon_id": "broom",
+      "title": "SERANGAN TIKUS GUDANG!",
+      "bg": "res://assets/art/bg_kopitiam_interior.webp",
+      "portrait": "pakhok",
+      "desc": "Pertahankan gudang kopi & roti selama 20 detik (HP Stok 100%)!"
+    },
+    {
+      "id": "day6_audit",
+      "icon_id": "magnifier",
+      "title": "AUDIT SURAT SENGKETA!",
+      "bg": "res://assets/art/bg_cutscene_bank.webp",
+      "portrait": "mafia",
+      "desc": "Bongkar 5 kejanggalan surat somasi palsu dalam 65 detik!"
+    }
+  ]
+}

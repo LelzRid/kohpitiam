@@ -1,0 +1,724 @@
+{
+  "economy_balance": {
+    "story_cash_target": 5000000,
+    "endless_cash_target": 10000000
+  },
+  "endless_rent_balance": {
+    "days_per_week": 7,
+    "base_weekly_rent": 1150000,
+    "weekly_growth_multiplier": 1.15,
+    "round_step": 50000
+  },
+  "endless_score_balance": {
+    "weights": {
+      "per_day": 1000,
+      "per_served": 100,
+      "profit_divisor": 1000,
+      "per_minigame_win": 750,
+      "per_branch": 2500,
+      "per_percaya": 150,
+      "per_data": 150
+    },
+    "ranks": [
+      {
+        "min_score": 60000,
+        "rank": "S+",
+        "rank_title": "TYCOON LEGENDA NUSANTARA",
+        "rank_color": "#ffe066"
+      },
+      {
+        "min_score": 35000,
+        "rank": "S",
+        "rank_title": "MASTER BUSINESS ANALYST",
+        "rank_color": "#ffd166"
+      },
+      {
+        "min_score": 20000,
+        "rank": "A",
+        "rank_title": "BOS KOPITIAM TANGGUH",
+        "rank_color": "#45d19e"
+      },
+      {
+        "min_score": 10000,
+        "rank": "B",
+        "rank_title": "PEJUANG UMKM HANDAL",
+        "rank_color": "#38bdf8"
+      },
+      {
+        "min_score": 4500,
+        "rank": "C",
+        "rank_title": "PENGUSAHA PEMULA",
+        "rank_color": "#f4a261"
+      },
+      {
+        "min_score": 0,
+        "rank": "D",
+        "rank_title": "NYARIS GULUNG TIKAR",
+        "rank_color": "#ff8585"
+      }
+    ]
+  },
+  "market_balance": {
+    "days_per_week": 7,
+    "sandbox_weather_thresholds": {
+      "normal_max": 0.34,
+      "rain_max": 0.67
+    },
+    "story_day5_tax_shifts": {
+      "kopi": 0.35,
+      "susu": 0.35
+    },
+    "weekly_cycle_shift_amplitudes": {
+      "kopi": 0.28,
+      "susu": 0.25,
+      "telur": 0.3
+    },
+    "vol_scale": {
+      "story": 1,
+      "sandbox": 1.45
+    },
+    "endless_inflation_per_week": 0.05,
+    "endless_inflation_cap": 0.28,
+    "mean_pull_factor": 0.28,
+    "week_wave_freq": 0.9,
+    "week_wave_amp": 0.08,
+    "story_tax_random_factor": 0.35,
+    "price_round_step": 50,
+    "history_max_days": 14
+  },
+  "role_specializations": {
+    "barista": {
+      "id": "barista",
+      "icon": "☕",
+      "label": "Barista",
+      "summary": "Seduh minuman +8%",
+      "drink_speed_bonus": 0.08
+    },
+    "kasir": {
+      "id": "kasir",
+      "icon": "🧾",
+      "label": "Kasir & Frontdesk",
+      "summary": "Sabar antre +10% • Speed tim +5%",
+      "patience_bonus_pct": 10,
+      "team_speed_mult_add": 0.05
+    },
+    "roaster": {
+      "id": "roaster",
+      "icon": "🔥",
+      "label": "Roaster & Dapur",
+      "summary": "Kualitas +8 • Tips +6% • Seduh +6%",
+      "quality_bonus": 8,
+      "tip_bonus_rate": 0.06,
+      "drink_speed_bonus": 0.06
+    },
+    "pelayan": {
+      "id": "pelayan",
+      "icon": "🛵",
+      "label": "Pelayan & Take-out",
+      "summary": "Take-out +16% • Turnover meja +10%",
+      "take_out_speed_bonus": 0.16,
+      "table_turnover_bonus": 0.1
+    },
+    "logistik": {
+      "id": "logistik",
+      "icon": "📦",
+      "label": "Logistik & Gudang",
+      "summary": "Waste bahan -15% • Prep dapur +5%",
+      "waste_reduction": 0.15,
+      "food_speed_bonus": 0.05
+    },
+    "manajer": {
+      "id": "manajer",
+      "icon": "👑",
+      "label": "Manajer Operasional",
+      "summary": "Speed tim +10% • Hemat stamina -25% & moral -35%",
+      "team_speed_mult_add": 0.1,
+      "stamina_drain_reduction": 0.25,
+      "morale_decay_reduction": 0.35
+    }
+  },
+  "team_stats_balance": {
+    "solo_fallback": {
+      "speed_mult": 0.72,
+      "quality_bonus": 0,
+      "service_bonus": 0,
+      "waste_reduction": 0,
+      "avg_speed": 58,
+      "avg_quality": 70,
+      "avg_service": 68,
+      "avg_stamina": 100,
+      "avg_morale": 85,
+      "avg_condition_pct": 100,
+      "resting_count": 0,
+      "drink_speed_bonus": 0,
+      "food_speed_bonus": 0,
+      "take_out_speed_bonus": 0,
+      "patience_bonus_pct": 0,
+      "tip_bonus_rate": 0,
+      "table_turnover_bonus": 0,
+      "stamina_drain_reduction": 0,
+      "morale_decay_reduction": 0,
+      "active_roles": []
+    },
+    "headcount_bonus_per_staff": 0.24,
+    "headcount_bonus_max": 0.9,
+    "base_speed_mult": 0.78,
+    "speed_baseline": 60,
+    "speed_divisor": 100,
+    "speed_scale": 0.35,
+    "min_speed_mult": 0.5,
+    "max_speed_mult": 2.3,
+    "quality_baseline": 70,
+    "quality_scale": 0.35,
+    "service_baseline": 68,
+    "service_scale": 0.35,
+    "default_current_stamina": 100,
+    "default_morale": 85,
+    "stamina_penalty_below": 60,
+    "stamina_floor_mult": 0.58,
+    "morale_penalty_below": 60,
+    "morale_floor_mult": 0.72,
+    "morale_bonus_above": 80,
+    "morale_bonus_max": 0.08,
+    "daily_stamina_base_drain": 18,
+    "daily_stamina_per_served": 0.14,
+    "daily_stamina_endurance_ref": 80,
+    "daily_stamina_endurance_slope": 0.015,
+    "daily_stamina_min_drain": 8,
+    "daily_stamina_max_drain": 34,
+    "rest_stamina_recover": 45,
+    "rest_morale_recover": 15,
+    "overwork_stamina_threshold": 35,
+    "overwork_morale_loss": 10,
+    "low_sat_threshold": 60,
+    "low_sat_morale_loss": 6,
+    "high_sat_threshold": 82,
+    "high_sat_morale_gain": 3,
+    "role_caps": {
+      "drink_speed_bonus": 0.35,
+      "food_speed_bonus": 0.25,
+      "take_out_speed_bonus": 0.35,
+      "patience_bonus_pct": 25,
+      "tip_bonus_rate": 0.2,
+      "table_turnover_bonus": 0.25,
+      "waste_reduction": 0.4,
+      "team_speed_mult_add": 0.3,
+      "stamina_drain_reduction": 0.5,
+      "morale_decay_reduction": 0.6
+    }
+  },
+  "branch_balance": {
+    "autopilot_mult": 0.65,
+    "manager_base_mult": 0.84,
+    "manager_stats_divisor": 300,
+    "manager_stats_scale": 0.48,
+    "branch_supply_overhead_mult": 1.15,
+    "min_cogs_ratio": 0.14,
+    "max_cogs_ratio": 0.72,
+    "price_rise_elasticity_scale": 1.15,
+    "price_discount_elasticity_scale": 0.85,
+    "min_demand_mult": 0.35,
+    "max_demand_mult": 1.35,
+    "role_fit_mults": {
+      "preferred": 1.14,
+      "secondary": 1.06,
+      "mismatch": 0.94
+    },
+    "campaign_bonuses": {
+      "kampus_brosur": 0.12,
+      "kampus_promo_es": 0.1,
+      "cloud_ojol_endorse": 0.14
+    },
+    "weather_mults_by_branch": {
+      "cabang_kampus": {
+        "normal": 1,
+        "rain": 0.84,
+        "hot": 1.16
+      },
+      "cabang_cbd": {
+        "normal": 1.03,
+        "rain": 0.92,
+        "hot": 1.05
+      },
+      "cabang_cloud": {
+        "normal": 1,
+        "rain": 1.2,
+        "hot": 1.08
+      }
+    },
+    "round_step": 1000
+  },
+  "stock_forecast_balance": {
+    "half_day_close_hour": 12,
+    "base_customers": {
+      "half_day": 34,
+      "full_day": 58
+    },
+    "multipliers": {
+      "brosur_kampus": 1.2,
+      "endorse_ojol": 1.25,
+      "ojol_booth": 1.15
+    },
+    "warm_bias": {
+      "rain": 1.25,
+      "hot": 0.75,
+      "normal": 1
+    },
+    "cold_bias": {
+      "hot": 1.45,
+      "rain": 0.55,
+      "normal": 1
+    },
+    "endorse_ojol_take_out_add": 0.16,
+    "max_take_out_ratio": 0.88,
+    "ingredient_ratios": {
+      "kopi": 0.58,
+      "susu": 0.54,
+      "roti": 0.28,
+      "telur": 0.16,
+      "esgula_cold_coeff": 0.65,
+      "esgula_base_coeff": 0.35
+    }
+  },
+  "satisfaction_balance": {
+    "bases": {
+      "taste": 84,
+      "speed": 82,
+      "comfort": 78
+    },
+    "modifiers": {
+      "cheap_ingredients_taste_penalty": 22,
+      "contaminated_taste_penalty": 30,
+      "team_speed_scale": 18,
+      "furniture_speed_scale": 14,
+      "fail_rate_speed_penalty": 45,
+      "jukir_comfort_penalty": 20,
+      "ormas_banner_comfort_penalty": 22,
+      "half_tables_comfort_penalty": 18,
+      "ac_hot_comfort_bonus": 10
+    },
+    "clamp": {
+      "min": 20,
+      "max": 100
+    },
+    "weights": {
+      "taste": 0.4,
+      "speed": 0.3,
+      "comfort": 0.3
+    }
+  },
+  "closing_balance": {
+    "default_bank_interest_rate": 0.025,
+    "rent_cycle_days": 7,
+    "jukir_revenue_cut_rate": 0.05,
+    "pruned_menu_waste_mult": 0.72,
+    "fifo_audit_waste_mult": 0.72,
+    "perishable_min_stock_to_spoil": 5,
+    "perishable_safe_buffer": 4,
+    "trust_feedback": {
+      "gain_min_satisfaction": 88,
+      "gain_min_served": 18,
+      "gain_delta": 1,
+      "loss_below_satisfaction": 55,
+      "loss_delta": -1
+    }
+  },
+  "analytics_balance": {
+    "default_avg_hpp_ratio": 30,
+    "default_avg_gross_margin": 70
+  },
+  "competitor_balance": {
+    "bryan": {
+      "sin_freq": 1.3,
+      "sin_amp": 0.06,
+      "premium_mult": 1.22,
+      "day1_banner_discount_mult": 0.75,
+      "round_step": 1000
+    }
+  },
+  "ending_balance": {
+    "bank_kas_min": 5000000,
+    "ending1": {
+      "percaya_min": 6,
+      "data_min": 4
+    },
+    "ending2": {
+      "data_min": 7,
+      "percaya_min": -2,
+      "percaya_max": 6
+    },
+    "ending3": {
+      "kas_min": 5000000,
+      "kas_max": 5500000,
+      "percaya_min": 9
+    },
+    "ending4": {
+      "kas_min": 8000000,
+      "percaya_max": -3,
+      "exploitative_flags_percaya_max": -1
+    },
+    "ending5": {
+      "percaya_max": 2
+    },
+    "ending6": {
+      "kas_min": 6000000,
+      "data_min": 7
+    },
+    "group_a_fallback": {
+      "good_percaya_min": 6,
+      "upeti_percaya_max": 2
+    },
+    "ending7": {
+      "percaya_min": 7,
+      "data_min": 5
+    },
+    "ending8": {
+      "kas_min": 3000000,
+      "data_min": 5,
+      "percaya_min": 5
+    }
+  },
+  "prep_balance": {
+    "ba_tasks": {
+      "day1": {
+        "prune_menu_data_delta": 1,
+        "keep_heritage_percaya_delta": 1
+      },
+      "day2": {
+        "bundle_data_delta": 1,
+        "bundle_percaya_delta": 1,
+        "raise_price_mult": 1.2,
+        "raise_price_round_step": 1000,
+        "raise_price_percaya_delta": -1
+      },
+      "day3": {
+        "reject_darto_percaya_delta": 2,
+        "reject_darto_data_delta": 1,
+        "accept_darto_cash_gain": 450000,
+        "accept_darto_percaya_delta": -2,
+        "cheap_kopi_price_mult": 0.5
+      },
+      "day4": {
+        "pay_siti_cost": 800000,
+        "pay_siti_percaya_delta": 3,
+        "pay_siti_morale": 100,
+        "let_siti_go_percaya_delta": -2
+      },
+      "day5": {
+        "reject_bryan_percaya_delta": 2,
+        "reject_bryan_data_delta": 1,
+        "keep_bryan_cash_gain": 350000,
+        "keep_bryan_percaya_delta": -2
+      },
+      "day6": {
+        "promo_es_cost": 400000,
+        "promo_es_data_delta": 1,
+        "hold_cash_data_delta": 1,
+        "franchise_loan_cash_gain": 1500000,
+        "franchise_loan_data_delta": 1
+      }
+    },
+    "hr_training": {
+      "cost": 50000,
+      "morale_gain": 15,
+      "stamina_recover": 25,
+      "max_morale": 100,
+      "speed_gain": 3,
+      "service_gain": 3,
+      "max_stat": 99,
+      "percaya_gain": 1,
+      "max_sessions_per_day": 1
+    },
+    "interior": {
+      "sell_refund_rate": 0.7
+    },
+    "pricing": {
+      "price_step": 1000,
+      "margin_good_min": 55,
+      "margin_mid_min": 35,
+      "mood_expensive_mult": 1.2,
+      "mood_cheap_mult": 0.9
+    }
+  },
+  "minigame_consequences": {
+    "day1_banner": {
+      "win": {
+        "data": 1
+      },
+      "lose": {}
+    },
+    "day2_jukir": {
+      "win": {},
+      "lose": {
+        "ormas_failed_delta": 1
+      }
+    },
+    "day3_ormas": {
+      "win": {
+        "data": 2,
+        "percaya": 1
+      },
+      "lose_ormas_failed_delta": 1,
+      "lose_pay": {
+        "cash": -600000,
+        "percaya": -1,
+        "illegal_surcharge": 600000
+      },
+      "lose_refuse": {}
+    },
+    "day4_traffic": {
+      "win": {},
+      "lose": {
+        "stock_keep_ratio": 0.6
+      }
+    },
+    "day5_rats": {
+      "win": {},
+      "lose_serve": {
+        "percaya": -4
+      },
+      "lose_discard": {
+        "stock_keep_ratio": 0.5,
+        "data": 1
+      }
+    },
+    "day6_audit": {
+      "win": {
+        "data": 2,
+        "percaya": 2
+      },
+      "lose": {
+        "cash": -1000000,
+        "illegal_surcharge": 1000000
+      }
+    },
+    "endless_espresso_rush": {
+      "win": {
+        "data": 1
+      },
+      "lose": {
+        "cash": -450000,
+        "illegal_surcharge": 450000
+      }
+    },
+    "endless_bpom_inspect": {
+      "win": {
+        "percaya": 2
+      },
+      "lose": {
+        "cash": -650000,
+        "percaya": -2,
+        "illegal_surcharge": 650000
+      }
+    },
+    "endless_fake_qris": {
+      "win": {
+        "data": 2
+      },
+      "lose": {
+        "cash": -550000,
+        "illegal_surcharge": 550000
+      }
+    },
+    "endless_blackout": {
+      "win": {
+        "data": 1
+      },
+      "lose": {
+        "cash": -400000,
+        "stock_keep_ratio": 0.5,
+        "illegal_surcharge": 400000
+      }
+    },
+    "endless_flash_viral": {
+      "win": {
+        "cash": 200000,
+        "percaya": 1
+      },
+      "lose": {
+        "percaya": -2
+      }
+    }
+  },
+  "minigame_balance": {
+    "endlessTrigger": {
+      "min_day": 2,
+      "daily_chance": 0.3
+    },
+    "day1_banner": {
+      "duration_sec": 30,
+      "urgent_sec": 6,
+      "knot_count": 4
+    },
+    "day2_jukir": {
+      "duration_sec": 35,
+      "target_hits": 8,
+      "citizen_score_penalty": 1,
+      "spawn_interval_sec": 0.52,
+      "jukir_chance": 0.86,
+      "jukir_stay_sec": 2.1,
+      "citizen_stay_sec": 1.15,
+      "urgent_sec": 6
+    },
+    "day3_ormas": {
+      "duration_sec": 48,
+      "claim_count": 4,
+      "wrong_match_time_penalty_sec": 1,
+      "min_time_after_penalty_sec": 1,
+      "urgent_sec": 8
+    },
+    "day4_traffic": {
+      "duration_sec": 60,
+      "urgent_sec": 8
+    },
+    "day5_rats": {
+      "duration_sec": 20,
+      "initial_hp": 100,
+      "rat_damage": 12,
+      "spawn_interval_sec": 0.92,
+      "rat_speed_min": 52,
+      "rat_speed_range": 34,
+      "urgent_sec": 6
+    },
+    "day6_audit": {
+      "duration_sec": 65,
+      "target_spots": 5,
+      "urgent_sec": 8
+    },
+    "day7_duel": {
+      "duration_per_question_sec": 60,
+      "read_pause_sec": 15,
+      "hint_free_first_open": true,
+      "feedback_read_ms": 2800,
+      "total_questions": 3,
+      "min_correct_to_win": 2,
+      "urgent_sec": 8
+    },
+    "endless_espresso_rush": {
+      "base_target_hits": 5,
+      "max_target_hits": 8,
+      "week_per_extra_hit": 2,
+      "base_duration_sec": 23,
+      "min_duration_sec": 16,
+      "base_needle_speed": 1.35,
+      "week_needle_speed_add": 0.16,
+      "hit_needle_speed_add": 0.18,
+      "base_zone_width": 0.24,
+      "week_zone_shrink": 0.015,
+      "min_initial_zone_width": 0.13,
+      "hit_zone_shrink_mult": 0.92,
+      "min_hit_zone_width": 0.11,
+      "miss_time_penalty_sec": 2,
+      "min_time_after_penalty_sec": 1,
+      "max_misses": 4,
+      "urgent_sec": 6
+    },
+    "endless_bpom_inspect": {
+      "base_duration_sec": 20,
+      "min_duration_sec": 14,
+      "week_per_sec_reduction": 2,
+      "target_bad_items": 7,
+      "wrong_click_time_penalty_sec": 3,
+      "min_time_after_penalty_sec": 1,
+      "urgent_sec": 6
+    },
+    "endless_fake_qris": {
+      "duration_sec": 24,
+      "total_cases": 5,
+      "min_correct_to_win": 4,
+      "urgent_sec": 6
+    },
+    "endless_blackout": {
+      "duration_sec": 20,
+      "initial_power": 20,
+      "target_power": 100,
+      "crank_gain": 7,
+      "trip_interval_ms": 2800,
+      "trip_power_loss": 4,
+      "min_power_after_trip": 5,
+      "urgent_sec": 6
+    },
+    "endless_flash_viral": {
+      "duration_sec": 23,
+      "target_orders": 5,
+      "wrong_step_time_penalty_sec": 2,
+      "min_time_after_penalty_sec": 1,
+      "urgent_sec": 6
+    }
+  },
+  "whatif_balance": {
+    "price_rise_elasticity_scale": 1.15,
+    "price_discount_elasticity_scale": 0.85,
+    "min_volume_mult": 0.25,
+    "max_volume_mult": 1.45,
+    "staff_speed_to_volume_scale": 0.45,
+    "persona_base_weights": {
+      "mahasiswa": 25,
+      "pekerja": 31.5,
+      "ojol": 24,
+      "engkong": 18
+    },
+    "persona_modifiers": {
+      "brosur_kampus_mahasiswa_add": 18,
+      "traffic_bonus_mahasiswa_add": 10,
+      "ojol_promo_ojol_add": 22,
+      "ojol_promo_pekerja_add": 10,
+      "jukir_ojol_mult": 0.5,
+      "jukir_mahasiswa_mult": 0.65
+    },
+    "story_horizon_target_day": 8,
+    "endless_horizon_days": 7
+  },
+  "bank_loan_balance": {
+    "story_max_debt": 4500000,
+    "endless_base_max_debt": 6500000,
+    "endless_per_branch_bonus": 2500000,
+    "endless_max_debt_cap": 14000000,
+    "partial_repay_step": 500000
+  },
+  "ops_boost_balance": {
+    "active_duration_sec": 4.5,
+    "cooldown_sec": 12,
+    "prep_speed_multiplier": 1.85,
+    "target_instant_trim_ratio": 0.25,
+    "min_prep_left_after_trim_sec": 0.25,
+    "target_patience_gain_ratio": 0.12
+  },
+  "bond_perks_balance": {
+    "pakhok": {
+      "threshold": 4,
+      "ingredient_cost_discount": 0.06,
+      "title": "Jaringan Pemasok Lama 1998",
+      "bonus_dialog": "Ayah sudah hubungi pemasok lama di pasar induk — harga beli bahan baku kita dapat diskon sahabat!"
+    },
+    "kaksiti": {
+      "threshold": 4,
+      "morale_decay_reduction": 0.3,
+      "team_speed_bonus": 0.05,
+      "title": "Semangat Dapur Keluarga",
+      "bonus_dialog": "Selama saya di dapur bareng Mas Awen, moral tim makin tahan banting dan ritme seduh makin sigap!"
+    },
+    "engkong": {
+      "threshold": 4,
+      "crisis_penalty_reduction": 0.25,
+      "engkong_tip_bonus": 0.1,
+      "general_tip_bonus": 0.03,
+      "title": "Solidaritas Warga Pecinan",
+      "bonus_dialog": "Warga Pecinan ikut pasang badan! Denda krisis lapangan kepangkas dan pelanggan lama makin royal kasih tips!"
+    },
+    "ratna": {
+      "threshold": 3,
+      "loan_interest_discount": 0.2,
+      "loan_credit_limit_bonus": 1000000,
+      "title": "Kredibilitas Kreditur Bank",
+      "bonus_dialog": "Pembukuan Anda sangat rapi, Saudara Awen. Bank menyetujui ekstra plafon & diskon bunga untuk pinjaman baru."
+    },
+    "bryan": {
+      "threshold": 2,
+      "rival_cross_traffic_bonus": 0.08,
+      "unlocks_market_intel": true,
+      "title": "Respek & Intelijen Rival",
+      "bonus_dialog": "Jujur, analisismu tajam Wen. Pelanggan kafeku ikut penasaran nyebrang, plus ini intel peluang harga bahan!"
+    }
+  }
+}

@@ -1,0 +1,439 @@
+{
+  "source": "kohpitiam/js/data/tutorialScripts.js",
+  "source_line_count": 395,
+  "prep_tab_to_tour": {
+    "batask": "prep_task",
+    "supply": "prep_market",
+    "pricing": "prep_pricing",
+    "strategy": "prep_strategy",
+    "interior": "prep_interior",
+    "hr": "prep_hr",
+    "empire": "prep_empire"
+  },
+  "tour_keys": [
+    "prep_task",
+    "prep_market",
+    "prep_pricing",
+    "prep_strategy",
+    "prep_interior",
+    "prep_hr",
+    "prep_empire",
+    "ops_phase",
+    "dashboard"
+  ],
+  "total_steps": 31,
+  "tours": {
+    "prep_task": {
+      "key": "prep_task",
+      "label": "Tugas Analisis Bisnis",
+      "steps": [
+        {
+          "selector": "prep-tabs",
+          "raw_selector": "[data-tour=\"prep-tabs\"]",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Tab Pagi: Prioritas vs Ekspansi",
+          "subtitle": "Urutan cek persiapan tiap pagi",
+          "body_html": "Fokus cek 3 tab <strong>Prioritas Hari Ini</strong> dulu tiap pagi. Tab <strong>Ekspansi Lanjutan</strong> boleh dibuka nanti kalau kas sudah longgar.",
+          "body_bbcode": "Fokus cek 3 tab [b]Prioritas Hari Ini[/b] dulu tiap pagi. Tab [b]Ekspansi Lanjutan[/b] boleh dibuka nanti kalau kas sudah longgar."
+        },
+        {
+          "selector": "prep-task-card",
+          "raw_selector": "[data-tour=\"prep-task-card\"]",
+          "shape": "rounded",
+          "preferred_side": "right",
+          "title": "Keputusan Wajib Pagi Ini",
+          "subtitle": "Pilih 1 kartu sebelum buka kedai",
+          "body_html": "Pilih 1 kartu keputusan buat menentukan arah kedai hari ini. Klik <strong>Lihat Detail &amp; Pertimbangan Bisnis</strong> di bawahnya kalau mau baca alasannya.",
+          "body_bbcode": "Pilih 1 kartu keputusan buat menentukan arah kedai hari ini. Klik [b]Lihat Detail & Pertimbangan Bisnis[/b] di bawahnya kalau mau baca alasannya."
+        },
+        {
+          "selector": "prep-sidebar",
+          "raw_selector": "[data-tour=\"prep-sidebar\"]",
+          "shape": "rounded",
+          "preferred_side": "left",
+          "title": "Info Harian & Target BEP",
+          "subtitle": "Koran, cuaca, dan minimal laku",
+          "body_html": "Pantau berita, perkiraan <strong>~{expected_customers} tamu</strong>, dan target impas <strong>{bep_units} porsi</strong> hari ini di sisi kanan.",
+          "body_bbcode": "Pantau berita, perkiraan [b]~{expected_customers} tamu[/b], dan target impas [b]{bep_units} porsi[/b] hari ini di sisi kanan."
+        },
+        {
+          "selector": "prep-open-btn",
+          "raw_selector": "[data-tour=\"prep-open-btn\"]",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Tombol Buka Kedai",
+          "subtitle": "Terbuka otomatis setelah memilih",
+          "body_html": "Selama belum memilih keputusan, tombol ini masih terkunci. Begitu kamu pilih 1 kartu, tombol langsung berubah jadi <strong>Buka Kedai</strong>.",
+          "body_bbcode": "Selama belum memilih keputusan, tombol ini masih terkunci. Begitu kamu pilih 1 kartu, tombol langsung berubah jadi [b]Buka Kedai[/b]."
+        }
+      ]
+    },
+    "prep_market": {
+      "key": "prep_market",
+      "label": "Pasar Bahan Mentah",
+      "steps": [
+        {
+          "selector": "market-news",
+          "raw_selector": "[data-tour=\"market-news\"]",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Berita Pasar Harian",
+          "subtitle": "Sinyal bahan diskon atau naik harga",
+          "body_html": "Baca kabar pasar pagi ini dulu biar tahu bahan mana yang lagi murah buat diborong atau lagi mahal.",
+          "body_bbcode": "Baca kabar pasar pagi ini dulu biar tahu bahan mana yang lagi murah buat diborong atau lagi mahal."
+        },
+        {
+          "selector": "",
+          "raw_selector": "",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Cek Stok & Grafik Tren",
+          "subtitle": "Angka stok, status Kurang/Cukup, dan TREN",
+          "body_html": "Angka bulat di kiri itu stok sekarang, label <strong>Kurang/Cukup</strong> nunjukin kebutuhan ~{expected_customers} tamu, dan grafik <strong>TREN</strong> lihat arah harganya.",
+          "body_bbcode": "Angka bulat di kiri itu stok sekarang, label [b]Kurang/Cukup[/b] nunjukin kebutuhan ~{expected_customers} tamu, dan grafik [b]TREN[/b] lihat arah harganya.",
+          "selectors": [
+            "market-stock-badge",
+            "market-stock-status",
+            "market-trend"
+          ],
+          "raw_selectors": [
+            "[data-tour=\"market-stock-badge\"]",
+            "[data-tour=\"market-stock-status\"]",
+            "[data-tour=\"market-trend\"]"
+          ]
+        },
+        {
+          "selector": "market-buy-controls",
+          "raw_selector": "[data-tour=\"market-buy-controls\"]",
+          "shape": "rounded",
+          "preferred_side": "left",
+          "title": "Atur Jumlah & Beli",
+          "subtitle": "Tambah jumlah cepat lalu bayar",
+          "body_html": "Pakai tombol <strong>-5, +5, +20</strong> buat atur jumlah belanja, lalu klik tombol <strong>Beli</strong> di bawahnya.",
+          "body_bbcode": "Pakai tombol [b]-5, +5, +20[/b] buat atur jumlah belanja, lalu klik tombol [b]Beli[/b] di bawahnya."
+        },
+        {
+          "selector": "market-auto-gap",
+          "raw_selector": "[data-tour=\"market-auto-gap\"]",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Isi Cepat Sesuai Perkiraan",
+          "subtitle": "Tombol pintas lengkapi stok",
+          "body_html": "Malas hitung satu per satu? Klik tombol ini buat langsung melengkapi bahan yang masih kurang hari ini.",
+          "body_bbcode": "Malas hitung satu per satu? Klik tombol ini buat langsung melengkapi bahan yang masih kurang hari ini.",
+          "allow_target_click": true
+        }
+      ]
+    },
+    "prep_pricing": {
+      "key": "prep_pricing",
+      "label": "Harga Jual, HPP & BEP",
+      "steps": [
+        {
+          "selector": "pricing-kpi-tiles",
+          "raw_selector": "[data-tour=\"pricing-kpi-tiles\"]",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "4 Angka Inti Harga & BEP",
+          "subtitle": "Biaya tetap, untung per porsi, dan impas",
+          "body_html": "Biaya tetap hari ini <strong>{fixed_daily_cost}</strong> dan untung <strong>{avg_contribution_margin}/porsi</strong>, jadi minimal laku <strong>{bep_units} porsi</strong> (<strong>{bep_revenue}</strong>).",
+          "body_bbcode": "Biaya tetap hari ini [b]{fixed_daily_cost}[/b] dan untung [b]{avg_contribution_margin}/porsi[/b], jadi minimal laku [b]{bep_units} porsi[/b] ([b]{bep_revenue}[/b])."
+        },
+        {
+          "selector": "",
+          "raw_selector": "",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Modal Bahan vs Laba Kotor",
+          "subtitle": "Perbandingan biaya bahan dan untung",
+          "body_html": "Bagian oranye itu modal bahan (<strong>{avg_hpp_pct}%</strong>) dan bagian hijau itu laba kotor per porsi (<strong>{avg_profit_pct}%</strong>).",
+          "body_bbcode": "Bagian oranye itu modal bahan ([b]{avg_hpp_pct}%[/b]) dan bagian hijau itu laba kotor per porsi ([b]{avg_profit_pct}%[/b]).",
+          "selectors": [
+            "pricing-ratio-legend",
+            "pricing-ratio-track"
+          ],
+          "raw_selectors": [
+            "[data-tour=\"pricing-ratio-legend\"]",
+            "[data-tour=\"pricing-ratio-track\"]"
+          ]
+        },
+        {
+          "selector": "pricing-first-menu",
+          "raw_selector": "[data-tour=\"pricing-first-menu\"]",
+          "shape": "rounded",
+          "preferred_side": "top",
+          "title": "Atur Harga Tiap Menu",
+          "subtitle": "Cek modal, label harga, dan tombol - / +",
+          "body_html": "Lihat modal bahan vs bungkus dan status harga (<strong>Pas</strong>, <strong>Laris</strong>, atau <strong>Mahal</strong>), lalu pakai <strong>- / +</strong> buat geser harga jual.",
+          "body_bbcode": "Lihat modal bahan vs bungkus dan status harga ([b]Pas[/b], [b]Laris[/b], atau [b]Mahal[/b]), lalu pakai [b]- / +[/b] buat geser harga jual."
+        }
+      ]
+    },
+    "prep_strategy": {
+      "key": "prep_strategy",
+      "label": "Lab Strategi & Kebijakan",
+      "steps": [
+        {
+          "selector": "strategy-diag-bars",
+          "raw_selector": "[data-tour=\"strategy-diag-bars\"]",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Indikator Kesehatan Kedai",
+          "subtitle": "Margin Kotor & Solvabilitas Kas",
+          "body_html": "Cek dua bar ini dulu buat lihat kesehatan untung dan kas kedai hari ini sebelum pilih strategi.",
+          "body_bbcode": "Cek dua bar ini dulu buat lihat kesehatan untung dan kas kedai hari ini sebelum pilih strategi."
+        },
+        {
+          "selector": "",
+          "raw_selector": "",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Strategi Harian (Opsional)",
+          "subtitle": "Bonus Data +1 kalau dipilih",
+          "body_html": "Bagian ini opsional tapi kasih bonus <strong>Data +1</strong>. Klik <strong>Lihat Detail Dampak</strong> di bawahnya kalau mau baca plus minusnya.",
+          "body_bbcode": "Bagian ini opsional tapi kasih bonus [b]Data +1[/b]. Klik [b]Lihat Detail Dampak[/b] di bawahnya kalau mau baca plus minusnya.",
+          "selectors": [
+            "strategy-decision-banner",
+            "strategy-options",
+            "strategy-detail"
+          ],
+          "raw_selectors": [
+            "[data-tour=\"strategy-decision-banner\"]",
+            "[data-tour=\"strategy-options\"]",
+            "[data-tour=\"strategy-detail\"]"
+          ]
+        },
+        {
+          "selector": "strategy-policies",
+          "raw_selector": "[data-tour=\"strategy-policies\"]",
+          "shape": "rounded",
+          "preferred_side": "top",
+          "title": "3 Tuas Kebijakan Harian",
+          "subtitle": "Takaran, Kanal Jual, Happy Hour",
+          "body_html": "Atur takaran resep, fokus kanal jualan, dan diskon sore di sini. Setelannya bisa kamu ubah kapan saja.",
+          "body_bbcode": "Atur takaran resep, fokus kanal jualan, dan diskon sore di sini. Setelannya bisa kamu ubah kapan saja."
+        }
+      ]
+    },
+    "prep_interior": {
+      "key": "prep_interior",
+      "label": "Interior & Alat Dapur",
+      "steps": [
+        {
+          "selector": "",
+          "raw_selector": "",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Lantai Duduk & Alat Otomatis",
+          "subtitle": "Pasang meja atau sofa 1 per 1",
+          "body_html": "Klik petak kosong buat pasang meja atau sofa di lantai. Alat dapur dan AC langsung terpasang otomatis tanpa makan kursi.",
+          "body_bbcode": "Klik petak kosong buat pasang meja atau sofa di lantai. Alat dapur dan AC langsung terpasang otomatis tanpa makan kursi.",
+          "selectors": [
+            "interior-floorplan",
+            "interior-auto-note"
+          ],
+          "raw_selectors": [
+            "[data-tour=\"interior-floorplan\"]",
+            "[data-tour=\"interior-auto-note\"]"
+          ]
+        },
+        {
+          "selector": "interior-toolbar",
+          "raw_selector": "[data-tour=\"interior-toolbar\"]",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Rapikan atau Jual Furnitur",
+          "subtitle": "Mode Angkat & Jual Terpilih (70%)",
+          "body_html": "Pakai <strong>Mode Angkat / Pindah</strong> buat mengangkat meja dari lantai. Kalau mau dijual, pilih barangnya lalu klik <strong>Jual Terpilih (70%)</strong>.",
+          "body_bbcode": "Pakai [b]Mode Angkat / Pindah[/b] buat mengangkat meja dari lantai. Kalau mau dijual, pilih barangnya lalu klik [b]Jual Terpilih (70%)[/b]."
+        },
+        {
+          "selector": "interior-floor-catalog",
+          "raw_selector": "[data-tour=\"interior-floor-catalog\"]",
+          "shape": "rounded",
+          "preferred_side": "top",
+          "title": "Katalog Furnitur Ruang Duduk",
+          "subtitle": "Tambah kursi biar antrean lancar",
+          "body_html": "Klik <strong>+ Beli 1</strong> buat beli meja, sofa, atau dekorasi ke tas, lalu pasang langsung di lantai atas.",
+          "body_bbcode": "Klik [b]+ Beli 1[/b] buat beli meja, sofa, atau dekorasi ke tas, lalu pasang langsung di lantai atas."
+        }
+      ]
+    },
+    "prep_hr": {
+      "key": "prep_hr",
+      "label": "Karyawan & Rekrutmen",
+      "steps": [
+        {
+          "selector": "hr-shift-bar",
+          "raw_selector": "[data-tour=\"hr-shift-bar\"]",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Kondisi Shift Kedai Utama",
+          "subtitle": "Output, Energi, Moral & Bonus Peran",
+          "body_html": "Bar ini nunjukin tenaga, moral, kecepatan tim, dan bonus peran aktif yang langsung ngaruh ke ramai kedai.",
+          "body_bbcode": "Bar ini nunjukin tenaga, moral, kecepatan tim, dan bonus peran aktif yang langsung ngaruh ke ramai kedai."
+        },
+        {
+          "selector": "hr-active-card",
+          "raw_selector": "[data-tour=\"hr-active-card\"]",
+          "shape": "rounded",
+          "preferred_side": "right",
+          "title": "Rawat Staf Aktif",
+          "subtitle": "Energi, Moral, 4 Stat & Tombol Aksi",
+          "body_html": "Pantau <strong>Energi Shift</strong>, <strong>Moral Kerja</strong>, dan 4 stat tiap staf. Pakai <strong>Latih &amp; Bonus</strong>, <strong>Istirahat</strong>, atau <strong>Pecat</strong> sesuai kebutuhan.",
+          "body_bbcode": "Pantau [b]Energi Shift[/b], [b]Moral Kerja[/b], dan 4 stat tiap staf. Pakai [b]Latih & Bonus[/b], [b]Istirahat[/b], atau [b]Pecat[/b] sesuai kebutuhan.",
+          "fallback_selector": "hr-active-body",
+          "raw_fallback_selector": "[data-tour=\"hr-active-body\"]"
+        },
+        {
+          "selector": "hr-candidates",
+          "raw_selector": "[data-tour=\"hr-candidates\"]",
+          "shape": "rounded",
+          "preferred_side": "top",
+          "title": "Bursa Pencari Kerja",
+          "subtitle": "Cek spesialisasi peran sebelum rekrut",
+          "body_html": "Tiap pelamar punya peran unik seperti kasir, roaster, atau logistik. Cek efek peran dan gajinya dulu sebelum klik <strong>+ Rekrut</strong>.",
+          "body_bbcode": "Tiap pelamar punya peran unik seperti kasir, roaster, atau logistik. Cek efek peran dan gajinya dulu sebelum klik [b]+ Rekrut[/b]."
+        }
+      ]
+    },
+    "prep_empire": {
+      "key": "prep_empire",
+      "label": "Peta Cabang, Bank & Riset",
+      "steps": [
+        {
+          "selector": "empire-map-panel",
+          "raw_selector": "[data-tour=\"empire-map-panel\"]",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Peta Kota & Ekspansi Cabang",
+          "subtitle": "Cek lokasi, sewa, laba & ROI",
+          "body_html": "Klik lokasi di peta buat cek keramaian, sewa mingguan, perkiraan laba autopilot, dan hitungan balik modal (ROI) di kanan.",
+          "body_bbcode": "Klik lokasi di peta buat cek keramaian, sewa mingguan, perkiraan laba autopilot, dan hitungan balik modal (ROI) di kanan."
+        },
+        {
+          "selector": "empire-bank-section",
+          "raw_selector": "[data-tour=\"empire-bank-section\"]",
+          "shape": "rounded",
+          "preferred_side": "top",
+          "title": "Bank & Pinjaman Modal Usaha",
+          "subtitle": "Plafon, bunga kontrak & Hari 7",
+          "body_html": "Pinjaman ikut plafon kredit dengan bunga terkunci per kontrak. Ingat, sisa utang ikut memotong penilaian kas bersih Hari 7.",
+          "body_bbcode": "Pinjaman ikut plafon kredit dengan bunga terkunci per kontrak. Ingat, sisa utang ikut memotong penilaian kas bersih Hari 7."
+        },
+        {
+          "selector": "empire-rd-supplier",
+          "raw_selector": "[data-tour=\"empire-rd-supplier\"]",
+          "shape": "rounded",
+          "preferred_side": "top",
+          "title": "R&D Menu & Kualitas Supplier",
+          "subtitle": "Grosir Ekonomis, Standar, Artisan",
+          "body_html": "Pilih tier supplier sesuai target rasa dan modal bahan, lalu riset resep spesial buat nambah menu untung besar.",
+          "body_bbcode": "Pilih tier supplier sesuai target rasa dan modal bahan, lalu riset resep spesial buat nambah menu untung besar."
+        }
+      ]
+    },
+    "ops_phase": {
+      "key": "ops_phase",
+      "label": "Operasional Kedai",
+      "steps": [
+        {
+          "selector": "ops-clock",
+          "raw_selector": "[data-tour=\"ops-clock\"]",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Jam Shift & Status Toko",
+          "subtitle": "Pantau waktu, kas, stok & kepuasan",
+          "body_html": "Pantau jam buka sampai tutup shift di sini. Cek juga <strong>Kas Riil</strong> di bar atas dan <strong>Ringkasan Live</strong> di kanan buat lihat omzet, stok, dan kepuasan tamu.",
+          "body_bbcode": "Pantau jam buka sampai tutup shift di sini. Cek juga [b]Kas Riil[/b] di bar atas dan [b]Ringkasan Live[/b] di kanan buat lihat omzet, stok, dan kepuasan tamu."
+        },
+        {
+          "selector": "ops-speed-controls",
+          "raw_selector": "[data-tour=\"ops-speed-controls\"]",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Kecepatan, Jeda & Tutup Cepat",
+          "subtitle": "Atur tempo shift sesuai selera",
+          "body_html": "Pakai <strong>1x, 2x, 3x</strong> buat atur kecepatan, tombol jeda buat berhenti sebentar, atau <strong>Tutup</strong> buat langsung mempercepat sampai akhir shift.",
+          "body_bbcode": "Pakai [b]1x, 2x, 3x[/b] buat atur kecepatan, tombol jeda buat berhenti sebentar, atau [b]Tutup[/b] buat langsung mempercepat sampai akhir shift."
+        },
+        {
+          "selector": "ops-boost-btn",
+          "raw_selector": "[data-tour=\"ops-boost-btn\"]",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Fokus Seduh (Barista Boost)",
+          "subtitle": "Percepat layanan saat ramai",
+          "body_html": "Saat antrean mulai padat, tekan <strong>SPASI</strong> atau klik tombol ini buat mengaktifkan <strong>Fokus Seduh</strong> biar pesanan cepat beres.",
+          "body_bbcode": "Saat antrean mulai padat, tekan [b]SPASI[/b] atau klik tombol ini buat mengaktifkan [b]Fokus Seduh[/b] biar pesanan cepat beres."
+        },
+        {
+          "selector": "kopitiam-canvas",
+          "raw_selector": "#kopitiam-canvas",
+          "shape": "rounded",
+          "preferred_side": "right",
+          "title": "Interaksi Langsung di Kedai",
+          "subtitle": "Antrean, koin tip, Mochi & VIP",
+          "body_html": "Klik pelanggan antre buat seduh cepat, klik koin di meja buat ambil tip, elus kucing <strong>Mochi</strong>, dan sambut <strong>VIP YouTuber Live</strong> saat datang.",
+          "body_bbcode": "Klik pelanggan antre buat seduh cepat, klik koin di meja buat ambil tip, elus kucing [b]Mochi[/b], dan sambut [b]VIP YouTuber Live[/b] saat datang.",
+          "canvas_rect": {
+            "x": 108,
+            "y": 210,
+            "w": 324,
+            "h": 216,
+            "logical_w": 960,
+            "logical_h": 580
+          }
+        }
+      ]
+    },
+    "dashboard": {
+      "key": "dashboard",
+      "label": "Dashboard Analitik",
+      "steps": [
+        {
+          "selector": "{prefix}-laba",
+          "raw_selector": "[data-tour=\"{prefix}-laba\"]",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Laba / Rugi",
+          "subtitle": "Uang masuk dikurangi semua biaya",
+          "body_html": "Hari ini hasil bersih kedai <strong>{net_str}</strong>. Jaga angka ini tetap hijau biar usaha makin kuat.",
+          "body_bbcode": "Hari ini hasil bersih kedai [b]{net_str}[/b]. Jaga angka ini tetap hijau biar usaha makin kuat."
+        },
+        {
+          "selector": "{prefix}-bep",
+          "raw_selector": "[data-tour=\"{prefix}-bep\"]",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Titik Impas (BEP)",
+          "subtitle": "Minimal porsi laku biar modal balik",
+          "body_html": "Minimal laku <strong>{bep_units} porsi</strong> hari ini (baru terjual <strong>{served_count}</strong>). Lewat angka ini kedai mulai untung.",
+          "body_bbcode": "Minimal laku [b]{bep_units} porsi[/b] hari ini (baru terjual [b]{served_count}[/b]). Lewat angka ini kedai mulai untung."
+        },
+        {
+          "selector": "{prefix}-kas",
+          "raw_selector": "[data-tour=\"{prefix}-kas\"]",
+          "shape": "rounded",
+          "preferred_side": "bottom",
+          "title": "Saldo Kas",
+          "subtitle": "Uang tunai siap dipakai besok",
+          "body_html": "Kas sekarang <strong>{kas_str}</strong> dari target <strong>{cash_target_label}</strong>. Uang ini dipakai belanja bahan dan bayar bank.",
+          "body_bbcode": "Kas sekarang [b]{kas_str}[/b] dari target [b]{cash_target_label}[/b]. Uang ini dipakai belanja bahan dan bayar bank."
+        },
+        {
+          "selector": "{prefix}-advanced",
+          "raw_selector": "[data-tour=\"{prefix}-advanced\"]",
+          "shape": "rounded",
+          "preferred_side": "top",
+          "title": "Analisis Lengkap",
+          "subtitle": "Detail tambahan (opsional)",
+          "body_html": "Mau ngintip grafik arus kas, menu terlaris, dan stok gudang? Klik baris ini kapan saja kalau butuh detail.",
+          "body_bbcode": "Mau ngintip grafik arus kas, menu terlaris, dan stok gudang? Klik baris ini kapan saja kalau butuh detail.",
+          "allow_target_click": true
+        }
+      ]
+    }
+  }
+}

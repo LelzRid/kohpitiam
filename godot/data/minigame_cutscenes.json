@@ -1,0 +1,2814 @@
+{
+  "minigame_ids": [
+    "day1_banner",
+    "day2_jukir",
+    "day4_traffic",
+    "day3_ormas",
+    "day5_rats",
+    "day6_audit",
+    "day7_duel",
+    "endless_espresso_rush",
+    "endless_bpom_inspect",
+    "endless_fake_qris",
+    "endless_blackout",
+    "endless_flash_viral"
+  ],
+  "total_storyboards": 24,
+  "bg_map": {
+    "bg_street": "res://assets/art/bg_cutscene_street.webp",
+    "bg_dawn": "res://assets/art/bg_cutscene_dawn.webp",
+    "bg_bank": "res://assets/art/bg_cutscene_bank.webp",
+    "bg_interior": "res://assets/art/bg_kopitiam_interior.webp"
+  },
+  "storyboards": {
+    "day1_banner": {
+      "win": {
+        "id": "day1_banner",
+        "won": true,
+        "pattern": "victory_hype",
+        "key_cg_id": "minigame_day1_banner_win",
+        "theme_particles": "coffee_gold",
+        "opening_impact": {
+          "duration_ms": 145,
+          "word": "SLASH!!",
+          "accent": "#FAD4A6",
+          "sfx": "victory_fanfare"
+        },
+        "cut_in": {
+          "duration_sec": 0.78,
+          "actor": "awen",
+          "label": "POTONG SABOTASE!",
+          "accent": "#52B788",
+          "rim_color": "#FFD88A"
+        },
+        "beats": [
+          {
+            "scene_id": "street_front",
+            "bg": "bg_street",
+            "mood": "sunset",
+            "letterbox_px": 22,
+            "speed_lines": "rgba(255, 216, 138, 0.34)",
+            "transition": "slash_wipe",
+            "callout": {
+              "text": "PLAK!!",
+              "color": "#FFD166",
+              "x": 0.28,
+              "y": 0.32,
+              "rot": -0.14
+            },
+            "camera": {
+              "zoom_start": 1.2,
+              "zoom_end": 1.32,
+              "pan_x_start": -36,
+              "pan_x_end": 38,
+              "dutch_angle": -0.02
+            },
+            "actors": [
+              {
+                "id": "awen",
+                "x": 0.28,
+                "facing": 1,
+                "emotion": "proud",
+                "act_type": "lunge",
+                "manpu": "exclaim",
+                "active": false,
+                "rim_color": "#FFD88A"
+              },
+              {
+                "id": "bryan",
+                "x": 0.68,
+                "facing": -1,
+                "emotion": "shock",
+                "act_type": "recoil",
+                "manpu": "shock_bolts",
+                "active": true,
+                "rim_color": "#FF85B3"
+              }
+            ],
+            "speaker": "Bryan (Rival)",
+            "speaker_id": "bryan",
+            "speaker_emotion": "shock",
+            "accent": "#FF85B3",
+            "beat_pause_ms": 360,
+            "sfx": "animeShock",
+            "text": "T-TIDAK MUNGKIN!! Spanduk promo mahal milikku malah terbang membungkus mukaku sendiri?!"
+          },
+          {
+            "scene_id": "street_front",
+            "bg": "bg_street",
+            "mood": "sunset",
+            "letterbox_px": 20,
+            "use_key_cg": true,
+            "celebration": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.04,
+              "zoom_end": 1.13,
+              "pan_x_start": 16,
+              "pan_x_end": -20,
+              "dutch_angle": 0
+            },
+            "actors": [
+              {
+                "id": "awen",
+                "x": 0.5,
+                "facing": 1,
+                "emotion": "proud",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": true,
+                "rim_color": "#FFD88A"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "proud",
+            "accent": "#52B788",
+            "beat_pause_ms": 440,
+            "sfx": "animeTwinkle",
+            "text": "Papan menu Kedai Hok Seng kembali bersih. Sekarang kita menangkan persaingan pagi ini lewat aroma kopi dan data!"
+          }
+        ]
+      },
+      "lose": {
+        "id": "day1_banner",
+        "won": false,
+        "pattern": "defeat_despair",
+        "key_cg_id": "minigame_day1_banner_lose",
+        "theme_particles": "rain_gloom",
+        "opening_impact": {
+          "duration_ms": 135,
+          "word": "GAWAT!!",
+          "accent": "#E85D5D",
+          "sfx": "defeat_scratch",
+          "slow_mo_sec": 0.58
+        },
+        "beats": [
+          {
+            "scene_id": "street_front",
+            "bg": "bg_street",
+            "mood": "rain",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.82,
+            "callout": {
+              "text": "HEH...!!",
+              "color": "#FF85B3",
+              "x": 0.26,
+              "y": 0.34,
+              "rot": -0.12
+            },
+            "camera": {
+              "zoom_start": 1.26,
+              "zoom_end": 1.08,
+              "pan_x_start": 28,
+              "pan_x_end": -10,
+              "dutch_angle": 0.055
+            },
+            "actors": [
+              {
+                "id": "awen",
+                "x": 0.3,
+                "facing": 1,
+                "emotion": "sweat",
+                "act_type": "despair_shiver",
+                "manpu": "cloud_gloom",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "bryan",
+                "x": 0.66,
+                "facing": -1,
+                "emotion": "smug",
+                "act_type": "smug_lean",
+                "manpu": "menacing",
+                "active": true,
+                "rim_color": "#D94E8A"
+              }
+            ],
+            "speaker": "Bryan (Rival)",
+            "speaker_id": "bryan",
+            "speaker_emotion": "smug",
+            "accent": "#FF85B3",
+            "beat_pause_ms": 420,
+            "sfx": "dramatic",
+            "text": "Heh, terlambat! Spanduk diskon 50% tetap berdiri megah — semua pelanggan pagi pasti belok ke kafeku!"
+          },
+          {
+            "scene_id": "kopitiam_rain",
+            "bg": "bg_street",
+            "mood": "rain",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.9,
+            "use_key_cg": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.18,
+              "zoom_end": 1.04,
+              "pan_x_start": -8,
+              "pan_x_end": -28,
+              "dutch_angle": -0.025
+            },
+            "actors": [
+              {
+                "id": "awen",
+                "x": 0.5,
+                "facing": 1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "head_steam",
+                "active": true,
+                "rim_color": "#8CB8DE"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "despair",
+            "accent": "#93C5FD",
+            "beat_pause_ms": 560,
+            "sfx": "beatPauseSting",
+            "text": "Ukh... kepala rasanya mau berasap. Pelanggan pagi turun, tapi belum selesai — kita balas lewat kualitas layanan di dalam kedai!"
+          }
+        ]
+      }
+    },
+    "day2_jukir": {
+      "win": {
+        "id": "day2_jukir",
+        "won": true,
+        "pattern": "victory_hype",
+        "key_cg_id": "minigame_day2_jukir_win",
+        "theme_particles": "comedy_petals",
+        "opening_impact": {
+          "duration_ms": 140,
+          "word": "KAPOK!!",
+          "accent": "#FFD166",
+          "sfx": "victory_fanfare"
+        },
+        "cut_in": {
+          "duration_sec": 0.78,
+          "actor": "kaksiti",
+          "label": "WARGA BERSATU!!",
+          "accent": "#FFD166",
+          "rim_color": "#FFD88A"
+        },
+        "beats": [
+          {
+            "scene_id": "street_front",
+            "bg": "bg_street",
+            "mood": "sunset",
+            "letterbox_px": 22,
+            "speed_lines": "rgba(255, 209, 102, 0.36)",
+            "transition": "slash_wipe",
+            "callout": {
+              "text": "PLAK!!",
+              "color": "#FFD166",
+              "x": 0.3,
+              "y": 0.3,
+              "rot": -0.14
+            },
+            "camera": {
+              "zoom_start": 1.2,
+              "zoom_end": 1.33,
+              "pan_x_start": -40,
+              "pan_x_end": 36,
+              "dutch_angle": -0.02
+            },
+            "actors": [
+              {
+                "id": "kaksiti",
+                "x": 0.24,
+                "facing": 1,
+                "emotion": "angry",
+                "act_type": "lunge",
+                "manpu": "anger_vein",
+                "active": false,
+                "rim_color": "#FFD166"
+              },
+              {
+                "id": "ojol",
+                "x": 0.42,
+                "facing": 1,
+                "emotion": "proud",
+                "act_type": "lunge",
+                "manpu": "exclaim",
+                "active": false,
+                "rim_color": "#52B788"
+              },
+              {
+                "id": "jukir",
+                "x": 0.72,
+                "facing": -1,
+                "emotion": "shock",
+                "act_type": "recoil",
+                "manpu": "shock_bolts",
+                "active": true,
+                "rim_color": "#FF8585"
+              }
+            ],
+            "speaker": "Oknum Jukir",
+            "speaker_id": "jukir",
+            "speaker_emotion": "shock",
+            "accent": "#FF8585",
+            "beat_pause_ms": 360,
+            "sfx": "animeShock",
+            "text": "ADUH AMPUN BU SITI!! AMPUN BANG OJOL!! Saya kapok tidak berani tarik parkir liar di depan Hok Seng lagi!!"
+          },
+          {
+            "scene_id": "street_front",
+            "bg": "bg_street",
+            "mood": "sunset",
+            "letterbox_px": 20,
+            "use_key_cg": true,
+            "celebration": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.04,
+              "zoom_end": 1.13,
+              "pan_x_start": 18,
+              "pan_x_end": -18,
+              "dutch_angle": 0
+            },
+            "actors": [
+              {
+                "id": "engkong",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "happy",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": false,
+                "rim_color": "#FFD88A"
+              },
+              {
+                "id": "awen",
+                "x": 0.62,
+                "facing": -1,
+                "emotion": "proud",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": true,
+                "rim_color": "#FFD88A"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "proud",
+            "accent": "#52B788",
+            "beat_pause_ms": 440,
+            "sfx": "animeTwinkle",
+            "text": "Parkir depan Kedai Hok Seng 100% gratis dan aman! Tanpa Biaya Siluman pungli, kenyamanan pelanggan pagi langsung melejit!"
+          }
+        ]
+      },
+      "lose": {
+        "id": "day2_jukir",
+        "won": false,
+        "pattern": "defeat_despair",
+        "key_cg_id": "minigame_day2_jukir_lose",
+        "theme_particles": "rain_gloom",
+        "opening_impact": {
+          "duration_ms": 135,
+          "word": "PRIIIT!!",
+          "accent": "#F97316",
+          "sfx": "defeat_scratch",
+          "slow_mo_sec": 0.56
+        },
+        "beats": [
+          {
+            "scene_id": "street_front",
+            "bg": "bg_street",
+            "mood": "rain",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.84,
+            "callout": {
+              "text": "PRIIIT!!",
+              "color": "#F97316",
+              "x": 0.26,
+              "y": 0.32,
+              "rot": -0.12
+            },
+            "camera": {
+              "zoom_start": 1.25,
+              "zoom_end": 1.07,
+              "pan_x_start": 26,
+              "pan_x_end": -12,
+              "dutch_angle": 0.055
+            },
+            "actors": [
+              {
+                "id": "kaksiti",
+                "x": 0.3,
+                "facing": 1,
+                "emotion": "sweat",
+                "act_type": "despair_shiver",
+                "manpu": "sweatdrop",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "jukir",
+                "x": 0.66,
+                "facing": -1,
+                "emotion": "smug",
+                "act_type": "smug_lean",
+                "manpu": "menacing",
+                "active": true,
+                "rim_color": "#F97316"
+              }
+            ],
+            "speaker": "Oknum Jukir",
+            "speaker_id": "jukir",
+            "speaker_emotion": "smug",
+            "accent": "#F97316",
+            "beat_pause_ms": 420,
+            "sfx": "dramatic",
+            "text": "Heh, parkir depan sini tetap wajib setor! Jangan harap pelangganmu bisa berhenti tenang tanpa peluitku!"
+          },
+          {
+            "scene_id": "kopitiam_rain",
+            "bg": "bg_street",
+            "mood": "rain",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.9,
+            "use_key_cg": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.18,
+              "zoom_end": 1.04,
+              "pan_x_start": -10,
+              "pan_x_end": -26,
+              "dutch_angle": -0.025
+            },
+            "actors": [
+              {
+                "id": "kaksiti",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "cloud_gloom",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "awen",
+                "x": 0.62,
+                "facing": -1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "head_steam",
+                "active": true,
+                "rim_color": "#8CB8DE"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "despair",
+            "accent": "#93C5FD",
+            "beat_pause_ms": 520,
+            "sfx": "beatPauseSting",
+            "text": "Aduh... sebagian omzet hari ini tergerus setoran liar dan pelanggan agak kesal. Kita harus kejar lewat kecepatan seduh di dalam!"
+          }
+        ]
+      }
+    },
+    "day4_traffic": {
+      "win": {
+        "id": "day4_traffic",
+        "won": true,
+        "pattern": "victory_hype",
+        "key_cg_id": "minigame_day4_traffic_win",
+        "theme_particles": "coffee_gold",
+        "opening_impact": {
+          "duration_ms": 145,
+          "word": "SKRRRT!!",
+          "accent": "#52B788",
+          "sfx": "victory_fanfare"
+        },
+        "cut_in": {
+          "duration_sec": 0.78,
+          "actor": "ojol",
+          "label": "ON-TIME 100%!",
+          "accent": "#52B788",
+          "rim_color": "#FAD4A6"
+        },
+        "beats": [
+          {
+            "scene_id": "street_front",
+            "bg": "bg_street",
+            "mood": "dawn",
+            "letterbox_px": 22,
+            "speed_lines": "rgba(82, 183, 136, 0.34)",
+            "transition": "slash_wipe",
+            "callout": {
+              "text": "WUUUSH!!",
+              "color": "#8BF5CB",
+              "x": 0.28,
+              "y": 0.3,
+              "rot": -0.1
+            },
+            "camera": {
+              "zoom_start": 1.18,
+              "zoom_end": 1.3,
+              "pan_x_start": -44,
+              "pan_x_end": 34,
+              "dutch_angle": -0.02
+            },
+            "actors": [
+              {
+                "id": "ojol",
+                "x": 0.34,
+                "facing": 1,
+                "emotion": "proud",
+                "act_type": "lunge",
+                "manpu": "exclaim",
+                "active": true,
+                "rim_color": "#8BF5CB"
+              },
+              {
+                "id": "awen",
+                "x": 0.66,
+                "facing": -1,
+                "emotion": "happy",
+                "act_type": "hop",
+                "manpu": "sparkle",
+                "active": false,
+                "rim_color": "#FAD4A6"
+              }
+            ],
+            "speaker": "Sopir Logistik",
+            "speaker_id": "ojol",
+            "speaker_emotion": "proud",
+            "accent": "#52B788",
+            "beat_pause_ms": 360,
+            "sfx": "mgWhoosh",
+            "text": "Gila akuratnya rute gang tikus dari Mas Awen! Pikap nge-drift mulus lewatin barikade macet sampai ayam tetangga ikut loncat!"
+          },
+          {
+            "scene_id": "street_front",
+            "bg": "bg_street",
+            "mood": "sunset",
+            "letterbox_px": 20,
+            "use_key_cg": true,
+            "celebration": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.04,
+              "zoom_end": 1.13,
+              "pan_x_start": 16,
+              "pan_x_end": -20,
+              "dutch_angle": 0
+            },
+            "actors": [
+              {
+                "id": "ojol",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "happy",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": false,
+                "rim_color": "#FFD88A"
+              },
+              {
+                "id": "awen",
+                "x": 0.62,
+                "facing": -1,
+                "emotion": "proud",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": true,
+                "rim_color": "#FFD88A"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "proud",
+            "accent": "#52B788",
+            "beat_pause_ms": 440,
+            "sfx": "animeTwinkle",
+            "text": "Semua peti susu, es kristal, roti, dan telur tiba 100% segar tepat sebelum buka. Rantai pasok aman — kedai siap tempur penuh!"
+          }
+        ]
+      },
+      "lose": {
+        "id": "day4_traffic",
+        "won": false,
+        "pattern": "defeat_despair",
+        "key_cg_id": "minigame_day4_traffic_lose",
+        "theme_particles": "rain_gloom",
+        "opening_impact": {
+          "duration_ms": 140,
+          "word": "MACET!!",
+          "accent": "#F59E0B",
+          "sfx": "defeat_scratch",
+          "slow_mo_sec": 0.58
+        },
+        "beats": [
+          {
+            "scene_id": "kopitiam_rain",
+            "bg": "bg_street",
+            "mood": "night",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.85,
+            "callout": {
+              "text": "TIIT!!",
+              "color": "#F59E0B",
+              "x": 0.28,
+              "y": 0.34,
+              "rot": 0.1
+            },
+            "camera": {
+              "zoom_start": 1.25,
+              "zoom_end": 1.06,
+              "pan_x_start": 28,
+              "pan_x_end": -12,
+              "dutch_angle": -0.052
+            },
+            "actors": [
+              {
+                "id": "ojol",
+                "x": 0.34,
+                "facing": 1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "sweatdrop",
+                "active": true,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "bryan",
+                "x": 0.68,
+                "facing": -1,
+                "emotion": "smug",
+                "act_type": "smug_lean",
+                "manpu": "menacing",
+                "active": false,
+                "rim_color": "#D94E8A"
+              }
+            ],
+            "speaker": "Sopir Logistik",
+            "speaker_id": "ojol",
+            "speaker_emotion": "despair",
+            "accent": "#F59E0B",
+            "beat_pause_ms": 440,
+            "sfx": "dramatic",
+            "text": "Maaf banget Mas Awen, jalur protokol macet total... sebagian es batu keburu mencair dan stok susu rusak di dalam peti!"
+          },
+          {
+            "scene_id": "kopitiam_rain",
+            "bg": "bg_street",
+            "mood": "rain",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.92,
+            "use_key_cg": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.18,
+              "zoom_end": 1.03,
+              "pan_x_start": -12,
+              "pan_x_end": -28,
+              "dutch_angle": 0.024
+            },
+            "actors": [
+              {
+                "id": "ojol",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "sweat",
+                "act_type": "despair_shiver",
+                "manpu": "cloud_gloom",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "awen",
+                "x": 0.62,
+                "facing": -1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "head_steam",
+                "active": true,
+                "rim_color": "#8CB8DE"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "despair",
+            "accent": "#93C5FD",
+            "beat_pause_ms": 540,
+            "sfx": "beatPauseSting",
+            "text": "Es Kopi dan Telur terpaksa terkunci di sesi pagi... tapi jangan panik! Kita optimalkan menu hangat dan atur ulang stok di Fase Prep!"
+          }
+        ]
+      }
+    },
+    "day3_ormas": {
+      "win": {
+        "id": "day3_ormas",
+        "won": true,
+        "pattern": "victory_hype",
+        "key_cg_id": "minigame_day3_ormas_win",
+        "theme_particles": "receipt_notes",
+        "opening_impact": {
+          "duration_ms": 155,
+          "word": "AMBRUK!!",
+          "accent": "#FFD166",
+          "sfx": "victory_fanfare"
+        },
+        "cut_in": {
+          "duration_sec": 0.82,
+          "actor": "awen",
+          "label": "PASAL SKAKMAT!!",
+          "accent": "#FFD166",
+          "rim_color": "#FFD88A"
+        },
+        "beats": [
+          {
+            "scene_id": "street_front",
+            "bg": "bg_street",
+            "mood": "sunset",
+            "letterbox_px": 22,
+            "speed_lines": "rgba(255, 166, 77, 0.36)",
+            "transition": "slash_wipe",
+            "callout": {
+              "text": "KRAAAK!!",
+              "color": "#FB923C",
+              "x": 0.26,
+              "y": 0.3,
+              "rot": -0.14
+            },
+            "camera": {
+              "zoom_start": 1.22,
+              "zoom_end": 1.35,
+              "pan_x_start": -30,
+              "pan_x_end": 42,
+              "dutch_angle": -0.025
+            },
+            "actors": [
+              {
+                "id": "kaksiti",
+                "x": 0.25,
+                "facing": 1,
+                "emotion": "angry",
+                "act_type": "lunge",
+                "manpu": "anger_vein",
+                "active": false,
+                "rim_color": "#FFD166"
+              },
+              {
+                "id": "ormas",
+                "x": 0.67,
+                "facing": -1,
+                "emotion": "shock",
+                "act_type": "recoil",
+                "manpu": "shock_bolts",
+                "active": true,
+                "rim_color": "#FB923C"
+              }
+            ],
+            "speaker": "Oknum Ormas",
+            "speaker_id": "ormas",
+            "speaker_emotion": "shock",
+            "accent": "#FB923C",
+            "beat_pause_ms": 380,
+            "sfx": "animeShock",
+            "text": "AMPUN WARGA!! Semua kwitansi TPS, NIB, sampai Perda lengkap banget?! Kami kibarin bendera putih dan bubar sekarang juga!!"
+          },
+          {
+            "scene_id": "street_front",
+            "bg": "bg_street",
+            "mood": "sunset",
+            "letterbox_px": 20,
+            "use_key_cg": true,
+            "celebration": true,
+            "override_particles": "comedy_petals",
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.05,
+              "zoom_end": 1.14,
+              "pan_x_start": 22,
+              "pan_x_end": -16,
+              "dutch_angle": 0
+            },
+            "actors": [
+              {
+                "id": "pakhok",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "happy",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": true,
+                "rim_color": "#FFD88A"
+              },
+              {
+                "id": "awen",
+                "x": 0.64,
+                "facing": -1,
+                "emotion": "proud",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": true,
+                "rim_color": "#FFD88A"
+              }
+            ],
+            "speaker": "Pak Hok",
+            "speaker_id": "pakhok",
+            "speaker_emotion": "happy",
+            "accent": "#FFD166",
+            "beat_pause_ms": 480,
+            "sfx": "animeTwinkle",
+            "text": "Luar biasa, Wen! Pembukuan yang rapi dan kepercayaan warga Pecinan membuat premanisme tak lagi berkutik di depan kedai kita!"
+          }
+        ]
+      },
+      "lose": {
+        "id": "day3_ormas",
+        "won": false,
+        "pattern": "defeat_despair",
+        "key_cg_id": "minigame_day3_ormas_lose",
+        "theme_particles": "rain_gloom",
+        "opening_impact": {
+          "duration_ms": 140,
+          "word": "PALAK!!",
+          "accent": "#F97316",
+          "sfx": "defeat_scratch",
+          "slow_mo_sec": 0.6
+        },
+        "beats": [
+          {
+            "scene_id": "kopitiam_rain",
+            "bg": "bg_street",
+            "mood": "rain",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.85,
+            "callout": {
+              "text": "BAYAR!!",
+              "color": "#F97316",
+              "x": 0.28,
+              "y": 0.34,
+              "rot": 0.1
+            },
+            "camera": {
+              "zoom_start": 1.25,
+              "zoom_end": 1.07,
+              "pan_x_start": 30,
+              "pan_x_end": -12,
+              "dutch_angle": -0.055
+            },
+            "actors": [
+              {
+                "id": "awen",
+                "x": 0.3,
+                "facing": 1,
+                "emotion": "sweat",
+                "act_type": "despair_shiver",
+                "manpu": "sweatdrop",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "ormas",
+                "x": 0.66,
+                "facing": -1,
+                "emotion": "smug",
+                "act_type": "smug_lean",
+                "manpu": "menacing",
+                "active": true,
+                "rim_color": "#F97316"
+              }
+            ],
+            "speaker": "Oknum Ormas",
+            "speaker_id": "ormas",
+            "speaker_emotion": "smug",
+            "accent": "#F97316",
+            "beat_pause_ms": 440,
+            "sfx": "dramatic",
+            "text": "Waktu debat habis, bos muda. Hujan badai begini, pilih tanda tangan kwitansi damai atau kami bikin gaduh di depan ruko!"
+          },
+          {
+            "scene_id": "kopitiam_rain",
+            "bg": "bg_street",
+            "mood": "rain",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.92,
+            "use_key_cg": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.18,
+              "zoom_end": 1.03,
+              "pan_x_start": -12,
+              "pan_x_end": -28,
+              "dutch_angle": 0.025
+            },
+            "actors": [
+              {
+                "id": "awen",
+                "x": 0.5,
+                "facing": 1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "cloud_gloom",
+                "active": true,
+                "rim_color": "#8CB8DE"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "despair",
+            "accent": "#93C5FD",
+            "beat_pause_ms": 580,
+            "sfx": "beatPauseSting",
+            "text": "Aduh... kas kedai terpaksa terpotong uang pungli. Aku harus segera menutup kebocoran ini lewat strategi margin yang lebih ketat!"
+          }
+        ]
+      }
+    },
+    "day5_rats": {
+      "win": {
+        "id": "day5_rats",
+        "won": true,
+        "pattern": "victory_hype",
+        "key_cg_id": "minigame_day5_rats_win",
+        "theme_particles": "coffee_gold",
+        "opening_impact": {
+          "duration_ms": 140,
+          "word": "PLAK!!",
+          "accent": "#FAD4A6",
+          "sfx": "victory_fanfare"
+        },
+        "cut_in": {
+          "duration_sec": 0.78,
+          "actor": "awen",
+          "label": "SAPU BERSIH!!",
+          "accent": "#FAD4A6",
+          "rim_color": "#FFD88A"
+        },
+        "beats": [
+          {
+            "scene_id": "pantry_night",
+            "bg": "bg_dawn",
+            "mood": "dawn",
+            "letterbox_px": 22,
+            "speed_lines": "rgba(250, 212, 166, 0.34)",
+            "transition": "slash_wipe",
+            "callout": {
+              "text": "WUUUSH!!",
+              "color": "#FAD4A6",
+              "x": 0.28,
+              "y": 0.3,
+              "rot": -0.12
+            },
+            "camera": {
+              "zoom_start": 1.18,
+              "zoom_end": 1.3,
+              "pan_x_start": -36,
+              "pan_x_end": 34,
+              "dutch_angle": -0.02
+            },
+            "actors": [
+              {
+                "id": "awen",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "proud",
+                "act_type": "lunge",
+                "manpu": "exclaim",
+                "active": true,
+                "rim_color": "#FAD4A6"
+              },
+              {
+                "id": "kaksiti",
+                "x": 0.66,
+                "facing": -1,
+                "emotion": "happy",
+                "act_type": "hop",
+                "manpu": "sparkle",
+                "active": false,
+                "rim_color": "#FFD88A"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "proud",
+            "accent": "#FAD4A6",
+            "beat_pause_ms": 360,
+            "sfx": "purr",
+            "text": "Sapu lidi dan Mochi bekerja sama sempurna! Seluruh kawanan tikus gudang lari terbirit-birit sebelum menyentuh karung kopi!"
+          },
+          {
+            "scene_id": "kopitiam_dawn",
+            "bg": "bg_dawn",
+            "mood": "morning",
+            "letterbox_px": 20,
+            "use_key_cg": true,
+            "celebration": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.04,
+              "zoom_end": 1.13,
+              "pan_x_start": 16,
+              "pan_x_end": -18,
+              "dutch_angle": 0
+            },
+            "actors": [
+              {
+                "id": "pakhok",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "happy",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": true,
+                "rim_color": "#FFD88A"
+              },
+              {
+                "id": "awen",
+                "x": 0.64,
+                "facing": -1,
+                "emotion": "proud",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": false,
+                "rim_color": "#FFD88A"
+              }
+            ],
+            "speaker": "Pak Hok",
+            "speaker_id": "pakhok",
+            "speaker_emotion": "happy",
+            "accent": "#FFD166",
+            "beat_pause_ms": 440,
+            "sfx": "animeTwinkle",
+            "text": "Syukurlah, Wen! 100% stok kopi sangrai dan roti tawar kemarin selamat utuh tanpa kerugian sedikit pun!"
+          }
+        ]
+      },
+      "lose": {
+        "id": "day5_rats",
+        "won": false,
+        "pattern": "defeat_despair",
+        "key_cg_id": "minigame_day5_rats_lose",
+        "theme_particles": "rain_gloom",
+        "opening_impact": {
+          "duration_ms": 140,
+          "word": "KRAAAK!!",
+          "accent": "#E85D5D",
+          "sfx": "defeat_scratch",
+          "slow_mo_sec": 0.58
+        },
+        "beats": [
+          {
+            "scene_id": "pantry_night",
+            "bg": "bg_dawn",
+            "mood": "night",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.86,
+            "callout": {
+              "text": "CIIT!!",
+              "color": "#E85D5D",
+              "x": 0.28,
+              "y": 0.34,
+              "rot": -0.14
+            },
+            "camera": {
+              "zoom_start": 1.24,
+              "zoom_end": 1.07,
+              "pan_x_start": 24,
+              "pan_x_end": -14,
+              "dutch_angle": 0.055
+            },
+            "actors": [
+              {
+                "id": "pakhok",
+                "x": 0.34,
+                "facing": 1,
+                "emotion": "shock",
+                "act_type": "despair_shiver",
+                "manpu": "sweatdrop",
+                "active": true,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "awen",
+                "x": 0.66,
+                "facing": -1,
+                "emotion": "sweat",
+                "act_type": "despair_shiver",
+                "manpu": "cloud_gloom",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              }
+            ],
+            "speaker": "Pak Hok",
+            "speaker_id": "pakhok",
+            "speaker_emotion": "shock",
+            "accent": "#FCA5A5",
+            "beat_pause_ms": 440,
+            "sfx": "dramatic",
+            "text": "Aduh Wen... tikus-tikus itu keburu menggigiti sebagian karung biji kopi dan peti roti tawar kita di sudut gudang!"
+          },
+          {
+            "scene_id": "pantry_night",
+            "bg": "bg_dawn",
+            "mood": "night",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.92,
+            "use_key_cg": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.18,
+              "zoom_end": 1.04,
+              "pan_x_start": -10,
+              "pan_x_end": -26,
+              "dutch_angle": -0.025
+            },
+            "actors": [
+              {
+                "id": "pakhok",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "sad",
+                "act_type": "slump",
+                "manpu": "gloom_lines",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "awen",
+                "x": 0.62,
+                "facing": -1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "head_steam",
+                "active": true,
+                "rim_color": "#8CB8DE"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "despair",
+            "accent": "#93C5FD",
+            "beat_pause_ms": 540,
+            "sfx": "beatPauseSting",
+            "text": "Gawat... sekarang kita dihadapkan pada dilema berat: buang bahan yang terkontaminasi demi reputasi higienis, atau nekat menyajikannya?"
+          }
+        ]
+      }
+    },
+    "day6_audit": {
+      "win": {
+        "id": "day6_audit",
+        "won": true,
+        "pattern": "victory_hype",
+        "key_cg_id": "minigame_day6_audit_win",
+        "theme_particles": "receipt_notes",
+        "opening_impact": {
+          "duration_ms": 150,
+          "word": "PALSU!!",
+          "accent": "#FFD166",
+          "sfx": "victory_fanfare"
+        },
+        "cut_in": {
+          "duration_sec": 0.8,
+          "actor": "awen",
+          "label": "AUDIT SKAKMAT!!",
+          "accent": "#52B788",
+          "rim_color": "#FFD88A"
+        },
+        "beats": [
+          {
+            "scene_id": "kopitiam_dawn",
+            "bg": "bg_dawn",
+            "mood": "morning",
+            "letterbox_px": 22,
+            "speed_lines": "rgba(255, 209, 102, 0.36)",
+            "transition": "slash_wipe",
+            "callout": {
+              "text": "TERBONGKAR!!",
+              "color": "#FFD166",
+              "x": 0.3,
+              "y": 0.3,
+              "rot": -0.12
+            },
+            "camera": {
+              "zoom_start": 1.2,
+              "zoom_end": 1.33,
+              "pan_x_start": -34,
+              "pan_x_end": 38,
+              "dutch_angle": -0.024
+            },
+            "actors": [
+              {
+                "id": "awen",
+                "x": 0.28,
+                "facing": 1,
+                "emotion": "proud",
+                "act_type": "lunge",
+                "manpu": "exclaim",
+                "active": false,
+                "rim_color": "#FFD88A"
+              },
+              {
+                "id": "mafia",
+                "x": 0.68,
+                "facing": -1,
+                "emotion": "shock",
+                "act_type": "recoil",
+                "manpu": "shock_bolts",
+                "active": true,
+                "rim_color": "#E85D5D"
+              }
+            ],
+            "speaker": "Mafia Tanah",
+            "speaker_id": "mafia",
+            "speaker_emotion": "shock",
+            "accent": "#FF8585",
+            "beat_pause_ms": 360,
+            "sfx": "animeShock",
+            "text": "T-TUNGGU DULU!! Bagaimana kau bisa membongkar stempel, tanggal 31 Februari, sampai meterai palsu kami secepat itu?! ADUH KEPLESET EMBER PEL!!"
+          },
+          {
+            "scene_id": "kopitiam_dawn",
+            "bg": "bg_dawn",
+            "mood": "sunset",
+            "letterbox_px": 20,
+            "use_key_cg": true,
+            "celebration": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.05,
+              "zoom_end": 1.14,
+              "pan_x_start": 18,
+              "pan_x_end": -18,
+              "dutch_angle": 0
+            },
+            "actors": [
+              {
+                "id": "pakhok",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "happy",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": false,
+                "rim_color": "#FFD88A"
+              },
+              {
+                "id": "awen",
+                "x": 0.64,
+                "facing": -1,
+                "emotion": "proud",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": true,
+                "rim_color": "#FFD88A"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "proud",
+            "accent": "#52B788",
+            "beat_pause_ms": 460,
+            "sfx": "animeTwinkle",
+            "text": "Seluruh 5 bukti pemalsuan sudah dicap sah dan diserahkan ke polisi! Kedai Hok Seng aman — sekarang tinggal satu langkah menuju Sidang Bank Hari 7!"
+          }
+        ]
+      },
+      "lose": {
+        "id": "day6_audit",
+        "won": false,
+        "pattern": "defeat_despair",
+        "key_cg_id": "minigame_day6_audit_lose",
+        "theme_particles": "rain_gloom",
+        "opening_impact": {
+          "duration_ms": 140,
+          "word": "BLOKADE!!",
+          "accent": "#C93B3B",
+          "sfx": "defeat_scratch",
+          "slow_mo_sec": 0.58
+        },
+        "beats": [
+          {
+            "scene_id": "kopitiam_rain",
+            "bg": "bg_street",
+            "mood": "rain",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.86,
+            "callout": {
+              "text": "SEGEL!!",
+              "color": "#E85D5D",
+              "x": 0.28,
+              "y": 0.34,
+              "rot": 0.1
+            },
+            "camera": {
+              "zoom_start": 1.25,
+              "zoom_end": 1.06,
+              "pan_x_start": 28,
+              "pan_x_end": -12,
+              "dutch_angle": -0.056
+            },
+            "actors": [
+              {
+                "id": "pakhok",
+                "x": 0.3,
+                "facing": 1,
+                "emotion": "sweat",
+                "act_type": "despair_shiver",
+                "manpu": "sweatdrop",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "mafia",
+                "x": 0.66,
+                "facing": -1,
+                "emotion": "smug",
+                "act_type": "smug_lean",
+                "manpu": "menacing",
+                "active": true,
+                "rim_color": "#C93B3B"
+              }
+            ],
+            "speaker": "Mafia Tanah",
+            "speaker_id": "mafia",
+            "speaker_emotion": "smug",
+            "accent": "#FF8585",
+            "beat_pause_ms": 440,
+            "sfx": "dramatic",
+            "text": "Waktu auditmu habis, anak muda! Bayar uang damai dan terima blokade separuh meja ruko kalian hari ini!"
+          },
+          {
+            "scene_id": "kopitiam_rain",
+            "bg": "bg_street",
+            "mood": "rain",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.92,
+            "use_key_cg": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.18,
+              "zoom_end": 1.03,
+              "pan_x_start": -12,
+              "pan_x_end": -28,
+              "dutch_angle": 0.025
+            },
+            "actors": [
+              {
+                "id": "pakhok",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "head_steam",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "awen",
+                "x": 0.62,
+                "facing": -1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "cloud_gloom",
+                "active": true,
+                "rim_color": "#8CB8DE"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "despair",
+            "accent": "#93C5FD",
+            "beat_pause_ms": 560,
+            "sfx": "beatPauseSting",
+            "text": "Separuh meja diblokir dan kas terpotong uang damai... tapi kita tidak boleh tumbang di sini — kita harus kejar target kas demi Sidang Bank besok!"
+          }
+        ]
+      }
+    },
+    "day7_duel": {
+      "win": {
+        "id": "day7_duel",
+        "won": true,
+        "pattern": "victory_hype",
+        "key_cg_id": "minigame_day7_duel_win",
+        "theme_particles": "receipt_notes",
+        "opening_impact": {
+          "duration_ms": 160,
+          "word": "SKAKMAT!!",
+          "accent": "#FFD166",
+          "sfx": "victory_fanfare"
+        },
+        "cut_in": {
+          "duration_sec": 0.84,
+          "actor": "ratna",
+          "label": "PALU DIKETOK SAH!",
+          "accent": "#F4DC9A",
+          "rim_color": "#FFD88A"
+        },
+        "beats": [
+          {
+            "scene_id": "bank_office",
+            "bg": "bg_bank",
+            "mood": "court",
+            "letterbox_px": 24,
+            "speed_lines": "rgba(244, 220, 154, 0.36)",
+            "transition": "slash_wipe",
+            "callout": {
+              "text": "MUSTAHIL!!",
+              "color": "#FF85B3",
+              "x": 0.28,
+              "y": 0.3,
+              "rot": -0.14
+            },
+            "camera": {
+              "zoom_start": 1.2,
+              "zoom_end": 1.34,
+              "pan_x_start": -36,
+              "pan_x_end": 38,
+              "dutch_angle": -0.024
+            },
+            "actors": [
+              {
+                "id": "ratna",
+                "x": 0.24,
+                "facing": 1,
+                "emotion": "proud",
+                "act_type": "lunge",
+                "manpu": "exclaim",
+                "active": false,
+                "rim_color": "#F4DC9A"
+              },
+              {
+                "id": "awen",
+                "x": 0.44,
+                "facing": 1,
+                "emotion": "proud",
+                "act_type": "lunge",
+                "manpu": "sparkle",
+                "active": false,
+                "rim_color": "#52B788"
+              },
+              {
+                "id": "bryan",
+                "x": 0.74,
+                "facing": -1,
+                "emotion": "shock",
+                "act_type": "recoil",
+                "manpu": "shock_bolts",
+                "active": true,
+                "rim_color": "#FF85B3"
+              }
+            ],
+            "speaker": "Bryan (Rival)",
+            "speaker_id": "bryan",
+            "speaker_emotion": "shock",
+            "accent": "#FF85B3",
+            "beat_pause_ms": 420,
+            "sfx": "gavelSlam",
+            "text": "T-TIDAK MUNGKIN!! Rasio HPP, Margin Kotor, sampai Solvabilitas Kas kalian benar semua?! Cek lelangku... SOBEK DI DEPAN KOMITE BANK?!"
+          },
+          {
+            "scene_id": "bank_office",
+            "bg": "bg_bank",
+            "mood": "sunset",
+            "letterbox_px": 20,
+            "use_key_cg": true,
+            "celebration": true,
+            "override_particles": "comedy_petals",
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.04,
+              "zoom_end": 1.14,
+              "pan_x_start": 16,
+              "pan_x_end": -16,
+              "dutch_angle": 0
+            },
+            "actors": [
+              {
+                "id": "pakhok",
+                "x": 0.34,
+                "facing": 1,
+                "emotion": "happy",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": false,
+                "rim_color": "#FFD88A"
+              },
+              {
+                "id": "awen",
+                "x": 0.64,
+                "facing": -1,
+                "emotion": "proud",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": true,
+                "rim_color": "#FFD88A"
+              }
+            ],
+            "speaker": "Bu Ratna (Bank)",
+            "speaker_id": "ratna",
+            "speaker_emotion": "happy",
+            "accent": "#F4DC9A",
+            "beat_pause_ms": 500,
+            "sfx": "animeTwinkle",
+            "text": "Palu diketok sah! Integritas pembukuan Kedai Kopi Hok Seng terbukti tak terbantahkan — mari kita masuk ke Evaluasi Akhir Bank Nusantara!"
+          }
+        ]
+      },
+      "lose": {
+        "id": "day7_duel",
+        "won": false,
+        "pattern": "defeat_despair",
+        "key_cg_id": "minigame_day7_duel_lose",
+        "theme_particles": "rain_gloom",
+        "opening_impact": {
+          "duration_ms": 150,
+          "word": "DITOLAK!!",
+          "accent": "#C93B3B",
+          "sfx": "defeat_scratch",
+          "slow_mo_sec": 0.62
+        },
+        "beats": [
+          {
+            "scene_id": "bank_office",
+            "bg": "bg_bank",
+            "mood": "court",
+            "letterbox_px": 36,
+            "cracks": true,
+            "desaturate": 0.88,
+            "callout": {
+              "text": "LELANG!!",
+              "color": "#FF85B3",
+              "x": 0.28,
+              "y": 0.32,
+              "rot": 0.1
+            },
+            "camera": {
+              "zoom_start": 1.26,
+              "zoom_end": 1.06,
+              "pan_x_start": 30,
+              "pan_x_end": -14,
+              "dutch_angle": 0.058
+            },
+            "actors": [
+              {
+                "id": "ratna",
+                "x": 0.32,
+                "facing": 1,
+                "emotion": "sad",
+                "act_type": "slump",
+                "manpu": "ellipsis",
+                "active": false,
+                "rim_color": "#90B4D8"
+              },
+              {
+                "id": "bryan",
+                "x": 0.68,
+                "facing": -1,
+                "emotion": "smug",
+                "act_type": "smug_lean",
+                "manpu": "menacing",
+                "active": true,
+                "rim_color": "#D94E8A"
+              }
+            ],
+            "speaker": "Bryan (Rival)",
+            "speaker_id": "bryan",
+            "speaker_emotion": "smug",
+            "accent": "#FF85B3",
+            "beat_pause_ms": 460,
+            "sfx": "dramatic",
+            "text": "Lihat sendiri, Bu Ratna! Mereka bahkan tidak bisa memverifikasi laporan keuangannya sendiri. Silakan sahkan proposal lelangku!"
+          },
+          {
+            "scene_id": "bank_office",
+            "bg": "bg_bank",
+            "mood": "rain",
+            "letterbox_px": 36,
+            "cracks": true,
+            "desaturate": 0.94,
+            "use_key_cg": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.18,
+              "zoom_end": 1.03,
+              "pan_x_start": -10,
+              "pan_x_end": -28,
+              "dutch_angle": -0.026
+            },
+            "actors": [
+              {
+                "id": "pakhok",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "despair",
+                "act_type": "slump",
+                "manpu": "gloom_lines",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "awen",
+                "x": 0.62,
+                "facing": -1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "cloud_gloom",
+                "active": true,
+                "rim_color": "#8CB8DE"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "despair",
+            "accent": "#93C5FD",
+            "beat_pause_ms": 600,
+            "sfx": "beatPauseSting",
+            "text": "Maafkan aku, Yah... aku gelagapan membaca data di momen paling menentukan di hadapan Komite Kredit Bank."
+          }
+        ]
+      }
+    },
+    "endless_espresso_rush": {
+      "win": {
+        "id": "endless_espresso_rush",
+        "won": true,
+        "pattern": "victory_hype",
+        "key_cg_id": "minigame_endless_espresso_rush_win",
+        "theme_particles": "coffee_gold",
+        "opening_impact": {
+          "duration_ms": 140,
+          "word": "STABIL!!",
+          "accent": "#FAD4A6",
+          "sfx": "victory_fanfare"
+        },
+        "cut_in": {
+          "duration_sec": 0.76,
+          "actor": "awen",
+          "label": "KENDALI UAP 100%!",
+          "accent": "#52B788",
+          "rim_color": "#FFD88A"
+        },
+        "beats": [
+          {
+            "scene_id": "kopitiam_dawn",
+            "bg": "bg_dawn",
+            "mood": "morning",
+            "letterbox_px": 22,
+            "speed_lines": "rgba(255, 224, 130, 0.34)",
+            "transition": "slash_wipe",
+            "callout": {
+              "text": "PSSSST!!",
+              "color": "#FAD4A6",
+              "x": 0.3,
+              "y": 0.3,
+              "rot": -0.1
+            },
+            "camera": {
+              "zoom_start": 1.18,
+              "zoom_end": 1.28,
+              "pan_x_start": -30,
+              "pan_x_end": 28,
+              "dutch_angle": -0.018
+            },
+            "actors": [
+              {
+                "id": "awen",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "proud",
+                "act_type": "lunge",
+                "manpu": "exclaim",
+                "active": true,
+                "rim_color": "#FFD88A"
+              },
+              {
+                "id": "kaksiti",
+                "x": 0.66,
+                "facing": -1,
+                "emotion": "happy",
+                "act_type": "hop",
+                "manpu": "sparkle",
+                "active": false,
+                "rim_color": "#FAD4A6"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "proud",
+            "accent": "#52B788",
+            "beat_pause_ms": 350,
+            "sfx": "mgWhoosh",
+            "text": "Katup tekanan pas di 9 bar sempurna! Crema kopi saring keluar keemasan tanpa setetes pun terbuang!"
+          },
+          {
+            "scene_id": "kopitiam_dawn",
+            "bg": "bg_dawn",
+            "mood": "sunset",
+            "letterbox_px": 20,
+            "use_key_cg": true,
+            "celebration": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.04,
+              "zoom_end": 1.12,
+              "pan_x_start": 14,
+              "pan_x_end": -16,
+              "dutch_angle": 0
+            },
+            "actors": [
+              {
+                "id": "kaksiti",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "happy",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": true,
+                "rim_color": "#FFD88A"
+              },
+              {
+                "id": "awen",
+                "x": 0.64,
+                "facing": -1,
+                "emotion": "proud",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": false,
+                "rim_color": "#FFD88A"
+              }
+            ],
+            "speaker": "Kak Siti",
+            "speaker_id": "kaksiti",
+            "speaker_emotion": "happy",
+            "accent": "#FFD166",
+            "beat_pause_ms": 420,
+            "sfx": "animeTwinkle",
+            "text": "Hebat Mas Awen! Mesin jadi super responsif — kecepatan seduh minuman naik drastis sepanjang hari ini!"
+          }
+        ]
+      },
+      "lose": {
+        "id": "endless_espresso_rush",
+        "won": false,
+        "pattern": "defeat_despair",
+        "key_cg_id": "minigame_endless_espresso_rush_lose",
+        "theme_particles": "rain_gloom",
+        "opening_impact": {
+          "duration_ms": 135,
+          "word": "MELEDAK!!",
+          "accent": "#E85D5D",
+          "sfx": "defeat_scratch",
+          "slow_mo_sec": 0.56
+        },
+        "beats": [
+          {
+            "scene_id": "kopitiam_dawn",
+            "bg": "bg_dawn",
+            "mood": "rain",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.84,
+            "callout": {
+              "text": "DUAAR!!",
+              "color": "#E85D5D",
+              "x": 0.28,
+              "y": 0.32,
+              "rot": -0.14
+            },
+            "camera": {
+              "zoom_start": 1.24,
+              "zoom_end": 1.06,
+              "pan_x_start": 24,
+              "pan_x_end": -12,
+              "dutch_angle": 0.052
+            },
+            "actors": [
+              {
+                "id": "awen",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "shock",
+                "act_type": "recoil",
+                "manpu": "head_steam",
+                "active": true,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "kaksiti",
+                "x": 0.66,
+                "facing": -1,
+                "emotion": "sweat",
+                "act_type": "despair_shiver",
+                "manpu": "sweatdrop",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "shock",
+            "accent": "#FCA5A5",
+            "beat_pause_ms": 420,
+            "sfx": "dramatic",
+            "text": "UHUK! Katup ketel kelewat batas — busa espresso muncrat sampai ke papan menu!"
+          },
+          {
+            "scene_id": "kopitiam_rain",
+            "bg": "bg_dawn",
+            "mood": "rain",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.9,
+            "use_key_cg": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.16,
+              "zoom_end": 1.03,
+              "pan_x_start": -10,
+              "pan_x_end": -24,
+              "dutch_angle": -0.022
+            },
+            "actors": [
+              {
+                "id": "kaksiti",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "cloud_gloom",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "awen",
+                "x": 0.62,
+                "facing": -1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "head_steam",
+                "active": true,
+                "rim_color": "#8CB8DE"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "despair",
+            "accent": "#93C5FD",
+            "beat_pause_ms": 520,
+            "sfx": "beatPauseSting",
+            "text": "Terpaksa keluar biaya servis darurat dan seduhan minuman agak melambat hari ini. Lain kali kita jaga jarum tetap di zona hijau!"
+          }
+        ]
+      }
+    },
+    "endless_bpom_inspect": {
+      "win": {
+        "id": "endless_bpom_inspect",
+        "won": true,
+        "pattern": "victory_hype",
+        "key_cg_id": "minigame_endless_bpom_inspect_win",
+        "theme_particles": "comedy_petals",
+        "opening_impact": {
+          "duration_ms": 145,
+          "word": "GRADE A+!!",
+          "accent": "#52B788",
+          "sfx": "victory_fanfare"
+        },
+        "cut_in": {
+          "duration_sec": 0.78,
+          "actor": "kaksiti",
+          "label": "HIGIENIS 100%!",
+          "accent": "#52B788",
+          "rim_color": "#FFD88A"
+        },
+        "beats": [
+          {
+            "scene_id": "kopitiam_dawn",
+            "bg": "bg_dawn",
+            "mood": "morning",
+            "letterbox_px": 22,
+            "speed_lines": "rgba(82, 183, 136, 0.34)",
+            "transition": "slash_wipe",
+            "callout": {
+              "text": "KINCONG!!",
+              "color": "#8BF5CB",
+              "x": 0.3,
+              "y": 0.3,
+              "rot": -0.1
+            },
+            "camera": {
+              "zoom_start": 1.18,
+              "zoom_end": 1.3,
+              "pan_x_start": -32,
+              "pan_x_end": 32,
+              "dutch_angle": -0.02
+            },
+            "actors": [
+              {
+                "id": "kaksiti",
+                "x": 0.34,
+                "facing": 1,
+                "emotion": "proud",
+                "act_type": "lunge",
+                "manpu": "sparkle",
+                "active": false,
+                "rim_color": "#8BF5CB"
+              },
+              {
+                "id": "ratna",
+                "x": 0.66,
+                "facing": -1,
+                "emotion": "happy",
+                "act_type": "hop",
+                "manpu": "exclaim",
+                "active": true,
+                "rim_color": "#FFD88A"
+              }
+            ],
+            "speaker": "Inspektur Dinas",
+            "speaker_id": "ratna",
+            "speaker_emotion": "happy",
+            "accent": "#52B788",
+            "beat_pause_ms": 360,
+            "sfx": "stamp",
+            "text": "Luar biasa bersih! Semua toples berlabel rapi, zero bahan kedaluwarsa — Kedai Hok Seng resmi mendapat Sertifikat Higienis A+!"
+          },
+          {
+            "scene_id": "kopitiam_dawn",
+            "bg": "bg_dawn",
+            "mood": "sunset",
+            "letterbox_px": 20,
+            "use_key_cg": true,
+            "celebration": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.04,
+              "zoom_end": 1.12,
+              "pan_x_start": 14,
+              "pan_x_end": -16,
+              "dutch_angle": 0
+            },
+            "actors": [
+              {
+                "id": "kaksiti",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "happy",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": false,
+                "rim_color": "#FFD88A"
+              },
+              {
+                "id": "awen",
+                "x": 0.64,
+                "facing": -1,
+                "emotion": "proud",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": true,
+                "rim_color": "#FFD88A"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "proud",
+            "accent": "#52B788",
+            "beat_pause_ms": 440,
+            "sfx": "animeTwinkle",
+            "text": "Pajang stiker A+ di kaca depan! Pelanggan makin percaya dan bonus tips hari ini bakal mengalir deras!"
+          }
+        ]
+      },
+      "lose": {
+        "id": "endless_bpom_inspect",
+        "won": false,
+        "pattern": "defeat_despair",
+        "key_cg_id": "minigame_endless_bpom_inspect_lose",
+        "theme_particles": "rain_gloom",
+        "opening_impact": {
+          "duration_ms": 140,
+          "word": "SANKSI!!",
+          "accent": "#E85D5D",
+          "sfx": "defeat_scratch",
+          "slow_mo_sec": 0.56
+        },
+        "beats": [
+          {
+            "scene_id": "kopitiam_dawn",
+            "bg": "bg_dawn",
+            "mood": "rain",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.85,
+            "callout": {
+              "text": "TEGURAN!!",
+              "color": "#E85D5D",
+              "x": 0.28,
+              "y": 0.32,
+              "rot": 0.1
+            },
+            "camera": {
+              "zoom_start": 1.24,
+              "zoom_end": 1.06,
+              "pan_x_start": 24,
+              "pan_x_end": -12,
+              "dutch_angle": 0.052
+            },
+            "actors": [
+              {
+                "id": "kaksiti",
+                "x": 0.32,
+                "facing": 1,
+                "emotion": "sweat",
+                "act_type": "despair_shiver",
+                "manpu": "sweatdrop",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "ratna",
+                "x": 0.66,
+                "facing": -1,
+                "emotion": "angry",
+                "act_type": "lunge",
+                "manpu": "anger_vein",
+                "active": true,
+                "rim_color": "#E85D5D"
+              }
+            ],
+            "speaker": "Inspektur Dinas",
+            "speaker_id": "ratna",
+            "speaker_emotion": "angry",
+            "accent": "#FCA5A5",
+            "beat_pause_ms": 420,
+            "sfx": "dramatic",
+            "text": "Masih ditemukan barang cacat di rak dapur! Kami wajib menerbitkan surat teguran dan denda kebersihan hari ini."
+          },
+          {
+            "scene_id": "kopitiam_rain",
+            "bg": "bg_dawn",
+            "mood": "rain",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.9,
+            "use_key_cg": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.16,
+              "zoom_end": 1.03,
+              "pan_x_start": -10,
+              "pan_x_end": -26,
+              "dutch_angle": -0.024
+            },
+            "actors": [
+              {
+                "id": "kaksiti",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "cloud_gloom",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "awen",
+                "x": 0.62,
+                "facing": -1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "head_steam",
+                "active": true,
+                "rim_color": "#8CB8DE"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "despair",
+            "accent": "#93C5FD",
+            "beat_pause_ms": 520,
+            "sfx": "beatPauseSting",
+            "text": "Aduh, reputasi dan kas terpotong denda sidak... segera bersihkan seluruh rak sebelum pelanggan siang datang!"
+          }
+        ]
+      }
+    },
+    "endless_fake_qris": {
+      "win": {
+        "id": "endless_fake_qris",
+        "won": true,
+        "pattern": "victory_hype",
+        "key_cg_id": "minigame_endless_fake_qris_win",
+        "theme_particles": "receipt_notes",
+        "opening_impact": {
+          "duration_ms": 145,
+          "word": "TERDETEKSI!!",
+          "accent": "#FFD166",
+          "sfx": "victory_fanfare"
+        },
+        "cut_in": {
+          "duration_sec": 0.78,
+          "actor": "awen",
+          "label": "SCAN FORENSIK!",
+          "accent": "#52B788",
+          "rim_color": "#FFD88A"
+        },
+        "beats": [
+          {
+            "scene_id": "kopitiam_dawn",
+            "bg": "bg_dawn",
+            "mood": "morning",
+            "letterbox_px": 22,
+            "speed_lines": "rgba(255, 209, 102, 0.35)",
+            "transition": "slash_wipe",
+            "callout": {
+              "text": "EDITAN!!",
+              "color": "#FFD166",
+              "x": 0.3,
+              "y": 0.3,
+              "rot": -0.14
+            },
+            "camera": {
+              "zoom_start": 1.2,
+              "zoom_end": 1.32,
+              "pan_x_start": -34,
+              "pan_x_end": 34,
+              "dutch_angle": -0.022
+            },
+            "actors": [
+              {
+                "id": "awen",
+                "x": 0.3,
+                "facing": 1,
+                "emotion": "proud",
+                "act_type": "lunge",
+                "manpu": "exclaim",
+                "active": false,
+                "rim_color": "#FFD88A"
+              },
+              {
+                "id": "mafia",
+                "x": 0.68,
+                "facing": -1,
+                "emotion": "shock",
+                "act_type": "recoil",
+                "manpu": "shock_bolts",
+                "active": true,
+                "rim_color": "#E85D5D"
+              }
+            ],
+            "speaker": "Penipu Struk",
+            "speaker_id": "mafia",
+            "speaker_emotion": "shock",
+            "accent": "#FF8585",
+            "beat_pause_ms": 360,
+            "sfx": "animeShock",
+            "text": "WADUH!! Font nominal dan jam transfer editanku langsung ketahuan scanner UV?! Ampun Mas, saya bayar tunai sekarang juga!!"
+          },
+          {
+            "scene_id": "kopitiam_dawn",
+            "bg": "bg_dawn",
+            "mood": "sunset",
+            "letterbox_px": 20,
+            "use_key_cg": true,
+            "celebration": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.04,
+              "zoom_end": 1.13,
+              "pan_x_start": 16,
+              "pan_x_end": -16,
+              "dutch_angle": 0
+            },
+            "actors": [
+              {
+                "id": "kaksiti",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "happy",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": false,
+                "rim_color": "#FFD88A"
+              },
+              {
+                "id": "awen",
+                "x": 0.64,
+                "facing": -1,
+                "emotion": "proud",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": true,
+                "rim_color": "#FFD88A"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "proud",
+            "accent": "#52B788",
+            "beat_pause_ms": 440,
+            "sfx": "animeTwinkle",
+            "text": "Laci kas aman 100%! Tidak ada satu rupiah pun bocor dari bukti transfer QRIS palsu!"
+          }
+        ]
+      },
+      "lose": {
+        "id": "endless_fake_qris",
+        "won": false,
+        "pattern": "defeat_despair",
+        "key_cg_id": "minigame_endless_fake_qris_lose",
+        "theme_particles": "rain_gloom",
+        "opening_impact": {
+          "duration_ms": 140,
+          "word": "BOCOR!!",
+          "accent": "#E85D5D",
+          "sfx": "defeat_scratch",
+          "slow_mo_sec": 0.56
+        },
+        "beats": [
+          {
+            "scene_id": "kopitiam_rain",
+            "bg": "bg_street",
+            "mood": "rain",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.85,
+            "callout": {
+              "text": "KABUR!!",
+              "color": "#E85D5D",
+              "x": 0.28,
+              "y": 0.34,
+              "rot": 0.1
+            },
+            "camera": {
+              "zoom_start": 1.24,
+              "zoom_end": 1.06,
+              "pan_x_start": 26,
+              "pan_x_end": -12,
+              "dutch_angle": -0.052
+            },
+            "actors": [
+              {
+                "id": "awen",
+                "x": 0.32,
+                "facing": 1,
+                "emotion": "sweat",
+                "act_type": "despair_shiver",
+                "manpu": "sweatdrop",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "mafia",
+                "x": 0.66,
+                "facing": -1,
+                "emotion": "smug",
+                "act_type": "smug_lean",
+                "manpu": "menacing",
+                "active": true,
+                "rim_color": "#E85D5D"
+              }
+            ],
+            "speaker": "Penipu Struk",
+            "speaker_id": "mafia",
+            "speaker_emotion": "smug",
+            "accent": "#FF8585",
+            "beat_pause_ms": 420,
+            "sfx": "dramatic",
+            "text": "Haha, kopi gratis lagi! Kasirnya lengah tidak cek mutasi masuk di mesin!"
+          },
+          {
+            "scene_id": "kopitiam_rain",
+            "bg": "bg_dawn",
+            "mood": "rain",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.9,
+            "use_key_cg": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.16,
+              "zoom_end": 1.03,
+              "pan_x_start": -10,
+              "pan_x_end": -26,
+              "dutch_angle": 0.022
+            },
+            "actors": [
+              {
+                "id": "kaksiti",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "cloud_gloom",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "awen",
+                "x": 0.62,
+                "facing": -1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "head_steam",
+                "active": true,
+                "rim_color": "#8CB8DE"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "despair",
+            "accent": "#93C5FD",
+            "beat_pause_ms": 520,
+            "sfx": "beatPauseSting",
+            "text": "Sial... kecolongan struk QRIS editan dan tercatat di Biaya Siluman. Mulai sekarang tiap transaksi wajib cek mutasi riil!"
+          }
+        ]
+      }
+    },
+    "endless_blackout": {
+      "win": {
+        "id": "endless_blackout",
+        "won": true,
+        "pattern": "victory_hype",
+        "key_cg_id": "minigame_endless_blackout_win",
+        "theme_particles": "coffee_gold",
+        "opening_impact": {
+          "duration_ms": 150,
+          "word": "MENYALA!!",
+          "accent": "#FFD166",
+          "sfx": "victory_fanfare"
+        },
+        "cut_in": {
+          "duration_sec": 0.78,
+          "actor": "darto",
+          "label": "GENSET 100% POWER!",
+          "accent": "#FFD166",
+          "rim_color": "#FFD88A"
+        },
+        "beats": [
+          {
+            "scene_id": "pantry_night",
+            "bg": "bg_dawn",
+            "mood": "morning",
+            "letterbox_px": 22,
+            "speed_lines": "rgba(255, 224, 120, 0.38)",
+            "transition": "slash_wipe",
+            "callout": {
+              "text": "BZZZZT!!",
+              "color": "#FFD166",
+              "x": 0.3,
+              "y": 0.3,
+              "rot": -0.12
+            },
+            "camera": {
+              "zoom_start": 1.18,
+              "zoom_end": 1.3,
+              "pan_x_start": -30,
+              "pan_x_end": 30,
+              "dutch_angle": -0.02
+            },
+            "actors": [
+              {
+                "id": "darto",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "proud",
+                "act_type": "lunge",
+                "manpu": "exclaim",
+                "active": true,
+                "rim_color": "#FFD166"
+              },
+              {
+                "id": "awen",
+                "x": 0.66,
+                "facing": -1,
+                "emotion": "happy",
+                "act_type": "hop",
+                "manpu": "sparkle",
+                "active": false,
+                "rim_color": "#FFD88A"
+              }
+            ],
+            "speaker": "Bang Darto",
+            "speaker_id": "darto",
+            "speaker_emotion": "proud",
+            "accent": "#FFD166",
+            "beat_pause_ms": 360,
+            "sfx": "mgSuccess",
+            "text": "KLIK! Semua MCB kembali naik dan genset meraung stabil 100%! Lampu gantung ruko dan kulkas es langsung menyala terang lagi!"
+          },
+          {
+            "scene_id": "kopitiam_dawn",
+            "bg": "bg_dawn",
+            "mood": "sunset",
+            "letterbox_px": 20,
+            "use_key_cg": true,
+            "celebration": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.04,
+              "zoom_end": 1.12,
+              "pan_x_start": 14,
+              "pan_x_end": -16,
+              "dutch_angle": 0
+            },
+            "actors": [
+              {
+                "id": "pakhok",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "happy",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": false,
+                "rim_color": "#FFD88A"
+              },
+              {
+                "id": "awen",
+                "x": 0.64,
+                "facing": -1,
+                "emotion": "proud",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": true,
+                "rim_color": "#FFD88A"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "proud",
+            "accent": "#52B788",
+            "beat_pause_ms": 440,
+            "sfx": "animeTwinkle",
+            "text": "Gerak cepat! Seluruh stok es batu dan susu segar terselamatkan sebelum sempat mencair!"
+          }
+        ]
+      },
+      "lose": {
+        "id": "endless_blackout",
+        "won": false,
+        "pattern": "defeat_despair",
+        "key_cg_id": "minigame_endless_blackout_lose",
+        "theme_particles": "rain_gloom",
+        "opening_impact": {
+          "duration_ms": 140,
+          "word": "PADAM!!",
+          "accent": "#90B4D8",
+          "sfx": "defeat_scratch",
+          "slow_mo_sec": 0.58
+        },
+        "beats": [
+          {
+            "scene_id": "pantry_night",
+            "bg": "bg_dawn",
+            "mood": "night",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.88,
+            "callout": {
+              "text": "JEGLEK!!",
+              "color": "#90B4D8",
+              "x": 0.28,
+              "y": 0.34,
+              "rot": -0.1
+            },
+            "camera": {
+              "zoom_start": 1.24,
+              "zoom_end": 1.06,
+              "pan_x_start": 24,
+              "pan_x_end": -12,
+              "dutch_angle": 0.054
+            },
+            "actors": [
+              {
+                "id": "darto",
+                "x": 0.34,
+                "facing": 1,
+                "emotion": "sweat",
+                "act_type": "despair_shiver",
+                "manpu": "sweatdrop",
+                "active": true,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "awen",
+                "x": 0.66,
+                "facing": -1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "cloud_gloom",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              }
+            ],
+            "speaker": "Bang Darto",
+            "speaker_id": "darto",
+            "speaker_emotion": "sweat",
+            "accent": "#93C5FD",
+            "beat_pause_ms": 440,
+            "sfx": "dramatic",
+            "text": "Waduh, gensetnya telat naik... kulkas padam kelamaan sampai sebagian es kristal dan susu keburu rusak!"
+          },
+          {
+            "scene_id": "pantry_night",
+            "bg": "bg_dawn",
+            "mood": "night",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.92,
+            "use_key_cg": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.16,
+              "zoom_end": 1.03,
+              "pan_x_start": -10,
+              "pan_x_end": -26,
+              "dutch_angle": -0.024
+            },
+            "actors": [
+              {
+                "id": "darto",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "sad",
+                "act_type": "slump",
+                "manpu": "gloom_lines",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "awen",
+                "x": 0.62,
+                "facing": -1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "head_steam",
+                "active": true,
+                "rim_color": "#8CB8DE"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "despair",
+            "accent": "#93C5FD",
+            "beat_pause_ms": 520,
+            "sfx": "beatPauseSting",
+            "text": "Biaya solar darurat keluar dan stok dingin menyusut... kita harus hemat bahan di sesi operasional hari ini!"
+          }
+        ]
+      }
+    },
+    "endless_flash_viral": {
+      "win": {
+        "id": "endless_flash_viral",
+        "won": true,
+        "pattern": "victory_hype",
+        "key_cg_id": "minigame_endless_flash_viral_win",
+        "theme_particles": "comedy_petals",
+        "opening_impact": {
+          "duration_ms": 145,
+          "word": "TRENDING!!",
+          "accent": "#FFD166",
+          "sfx": "victory_fanfare"
+        },
+        "cut_in": {
+          "duration_sec": 0.78,
+          "actor": "kaksiti",
+          "label": "SERVIS KILAT!!",
+          "accent": "#FFD166",
+          "rim_color": "#FFD88A"
+        },
+        "beats": [
+          {
+            "scene_id": "kopitiam_dawn",
+            "bg": "bg_dawn",
+            "mood": "sunset",
+            "letterbox_px": 22,
+            "speed_lines": "rgba(255, 209, 102, 0.38)",
+            "transition": "slash_wipe",
+            "callout": {
+              "text": "FLASH!!",
+              "color": "#FFF5DC",
+              "x": 0.3,
+              "y": 0.3,
+              "rot": -0.12
+            },
+            "camera": {
+              "zoom_start": 1.18,
+              "zoom_end": 1.32,
+              "pan_x_start": -34,
+              "pan_x_end": 34,
+              "dutch_angle": -0.02
+            },
+            "actors": [
+              {
+                "id": "kaksiti",
+                "x": 0.34,
+                "facing": 1,
+                "emotion": "proud",
+                "act_type": "lunge",
+                "manpu": "sparkle",
+                "active": true,
+                "rim_color": "#FFD88A"
+              },
+              {
+                "id": "awen",
+                "x": 0.66,
+                "facing": -1,
+                "emotion": "happy",
+                "act_type": "hop",
+                "manpu": "exclaim",
+                "active": false,
+                "rim_color": "#FAD4A6"
+              }
+            ],
+            "speaker": "Kak Siti",
+            "speaker_id": "kaksiti",
+            "speaker_emotion": "proud",
+            "accent": "#FFD166",
+            "beat_pause_ms": 360,
+            "sfx": "vip",
+            "text": "Semua 5 pesanan viral tersaji tanpa satu pun salah racik! Kamera konten kreator sampai melongo lihat kecepatan dapur kita!"
+          },
+          {
+            "scene_id": "street_front",
+            "bg": "bg_street",
+            "mood": "sunset",
+            "letterbox_px": 20,
+            "use_key_cg": true,
+            "celebration": true,
+            "override_particles": "coffee_gold",
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.04,
+              "zoom_end": 1.13,
+              "pan_x_start": 16,
+              "pan_x_end": -16,
+              "dutch_angle": 0
+            },
+            "actors": [
+              {
+                "id": "pakhok",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "happy",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": false,
+                "rim_color": "#FFD88A"
+              },
+              {
+                "id": "awen",
+                "x": 0.64,
+                "facing": -1,
+                "emotion": "proud",
+                "act_type": "celebrate_hop",
+                "manpu": "sparkle",
+                "active": true,
+                "rim_color": "#FFD88A"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "proud",
+            "accent": "#52B788",
+            "beat_pause_ms": 440,
+            "sfx": "animeTwinkle",
+            "text": "Bintang lima penuh di kolom komentar! Traffic pelanggan melonjak +35% dan bonus tips langsung masuk laci kas!"
+          }
+        ]
+      },
+      "lose": {
+        "id": "endless_flash_viral",
+        "won": false,
+        "pattern": "defeat_despair",
+        "key_cg_id": "minigame_endless_flash_viral_lose",
+        "theme_particles": "rain_gloom",
+        "opening_impact": {
+          "duration_ms": 140,
+          "word": "CHAOS!!",
+          "accent": "#D94E8A",
+          "sfx": "defeat_scratch",
+          "slow_mo_sec": 0.56
+        },
+        "beats": [
+          {
+            "scene_id": "kopitiam_rain",
+            "bg": "bg_dawn",
+            "mood": "rain",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.85,
+            "callout": {
+              "text": "1 STAR!!",
+              "color": "#E85D5D",
+              "x": 0.28,
+              "y": 0.34,
+              "rot": 0.1
+            },
+            "camera": {
+              "zoom_start": 1.24,
+              "zoom_end": 1.06,
+              "pan_x_start": 24,
+              "pan_x_end": -12,
+              "dutch_angle": -0.052
+            },
+            "actors": [
+              {
+                "id": "kaksiti",
+                "x": 0.34,
+                "facing": 1,
+                "emotion": "sweat",
+                "act_type": "despair_shiver",
+                "manpu": "sweatdrop",
+                "active": true,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "awen",
+                "x": 0.66,
+                "facing": -1,
+                "emotion": "shock",
+                "act_type": "despair_shiver",
+                "manpu": "head_steam",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              }
+            ],
+            "speaker": "Kak Siti",
+            "speaker_id": "kaksiti",
+            "speaker_emotion": "sweat",
+            "accent": "#FCA5A5",
+            "beat_pause_ms": 420,
+            "sfx": "dramatic",
+            "text": "Aduh Mas Awen, pesanan viral keteteran sampai ada yang ke-upload review bintang satu di FYP!"
+          },
+          {
+            "scene_id": "kopitiam_rain",
+            "bg": "bg_street",
+            "mood": "rain",
+            "letterbox_px": 34,
+            "cracks": true,
+            "desaturate": 0.9,
+            "use_key_cg": true,
+            "transition": "cross_dissolve",
+            "camera": {
+              "zoom_start": 1.16,
+              "zoom_end": 1.03,
+              "pan_x_start": -10,
+              "pan_x_end": -26,
+              "dutch_angle": 0.022
+            },
+            "actors": [
+              {
+                "id": "kaksiti",
+                "x": 0.36,
+                "facing": 1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "cloud_gloom",
+                "active": false,
+                "rim_color": "#8CB8DE"
+              },
+              {
+                "id": "awen",
+                "x": 0.62,
+                "facing": -1,
+                "emotion": "despair",
+                "act_type": "despair_shiver",
+                "manpu": "head_steam",
+                "active": true,
+                "rim_color": "#8CB8DE"
+              }
+            ],
+            "speaker": "Awen",
+            "speaker_id": "awen",
+            "speaker_emotion": "despair",
+            "accent": "#93C5FD",
+            "beat_pause_ms": 520,
+            "sfx": "beatPauseSting",
+            "text": "Reputasi turun dan pelanggan agak sepi hari ini... tapi tenang, kita buktikan konsistensi rasa untuk memulihkan nama baik Hok Seng!"
+          }
+        ]
+      }
+    }
+  }
+}

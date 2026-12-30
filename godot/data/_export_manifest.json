@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "source_root": "../kohpitiam",
+  "counts": {
+    "balance_sections": 20,
+    "nav_cols": 33,
+    "nav_rows": 11,
+    "weather_types": 3,
+    "ingredients": 6,
+    "market_news": 8,
+    "furniture": 18,
+    "employees": 7,
+    "marketing_campaigns": 2,
+    "menus": 16,
+    "policies": 3,
+    "branches": 3,
+    "loans": 2,
+    "supplier_tiers": 3,
+    "personas": 4,
+    "vip_streamers": 6,
+    "bond_profiles": 5,
+    "days": 7,
+    "endless_minigames": 11,
+    "endings": 11,
+    "achievements": 12,
+    "ba_glossary_terms": 8,
+    "tutorial_tours": 9,
+    "tutorial_steps": 31,
+    "minigame_cutscene_storyboards": 24,
+    "story_cutscene_scripts": 9,
+    "web_assets": 32,
+    "bundled_fonts": 3
+  },
+  "files": {
+    "balance_config.json": {
+      "bytes": 17993,
+      "sha256": "d76873261df9281466a5a5d4f9ae263eef570f18d23bef77da296dc58f293630"
+    },
+    "layout_config.json": {
+      "bytes": 1582,
+      "sha256": "1ad0315fc70187d7c3fc84e67fdc47f80a08c6af2e220f3e5e75a3c092e41ac7"
+    },
+    "catalogs.json": {
+      "bytes": 45249,
+      "sha256": "45278858551f8ccc0a7700b3503a7ef206eb5730b95a5d7d371df4d98111f964"
+    },
+    "days_config.json": {
+      "bytes": 21849,
+      "sha256": "0f172922d0d3ca9c5b21d08e063aebe3b91618927f56297af6e327cb84ab01b9"
+    },
+    "endings.json": {
+      "bytes": 10436,
+      "sha256": "757502e580227834fa17d478ec67d938a1118c58e3344245c3ca4054eedddd2f"
+    },
+    "achievements.json": {
+      "bytes": 2121,
+      "sha256": "f5a509d6f226607ca2b2f30edb32bfa6721c25602c58bbc1e09886b3c5e92201"
+    },
+    "ba_glossary.json": {
+      "bytes": 2132,
+      "sha256": "5b7866a3ab11f00cf67051ed1ed1b9f27e5a6d0bf83b9221f4a462a988bbc073"
+    },
+    "tutorials.json": {
+      "bytes": 21901,
+      "sha256": "0127d9c5d59837b95e7e90e701f3c90bd3bea7236bad7fc7636fb6be05201451"
+    },
+    "minigame_cutscenes.json": {
+      "bytes": 87736,
+      "sha256": "47180248239834e4e72afad1f382b26f2f2b9d225009c45f8c5f9a62d16485e0"
+    },
+    "story_cutscenes.json": {
+      "bytes": 48622,
+      "sha256": "138d205aed594195bf5bca279105e132792b2c0278e3fda34f15f849c275a881"
+    },
+    "ui_texts.json": {
+      "bytes": 2682,
+      "sha256": "e567343363ea5de58a62547ed40f5d40dad144cfc348616afcb415ce88f8144e"
+    }
+  },
+  "assets_sha256": {
+    "art/bg_cutscene_bank.webp": "23130f81ffe675e14498a8466240c237bc4f4b78108aa651a8cc048d41685fbd",
+    "art/bg_cutscene_dawn.webp": "5b141809898a506a95270acee65cbf8030c741ceeb83d9e4bf136e18fac5d542",
+    "art/bg_cutscene_street.webp": "af9db0439cbfeff1d5c572899064b95f647bc2349591b83bfc2a2ab500f53750",
+    "art/bg_kopitiam_interior.webp": "c5d9f7fd28cafbd0bfbe6d6265bc843c0f107aa792c1d70ee1fb277a90caa89f",
+    "art/cutout_awen.png": "65feab0cf789a30f750d226f989a1b89e2900b45ab6f688d340a904f42aa3719",
+    "art/cutout_bryan.png": "27179d6795e5269abbb56cc8e743a425f382f39eee89040c9fd3f451c2cc4e7b",
+    "art/cutout_darto.png": "050f7fa3f5f14fe957b194f3ed5920d7ef49a38fabf98c4a9c71278bee49347b",
+    "art/cutout_engkong.png": "4f4c56bcb5397327ec3e965e0e4dd7ef385334bb0616a7a4a584c2c4d0c8a438",
+    "art/cutout_jukir.png": "f821ba1cdd52e8dd01dff91be32dee501c8c763a83854e307240a1397b7a9f6f",
+    "art/cutout_kaksiti.png": "8ec8eea2e562936d2797203f985ebe89e79807f4b34c2f08d778d89103f7a15e",
+    "art/cutout_mafia.png": "2e9350ec8ac09386c317de80609d22a8e17304859a16c344bbc40e9175b0323e",
+    "art/cutout_ojol.png": "999cd076965953b78028a8a2181f2851e32429f4698d4e03f7f547a92f52e34f",
+    "art/cutout_ormas.png": "df9b35e559bd77a2a3adc54e960e083175291da7622653238892e3c1b8f31dc8",
+    "art/cutout_pakhok.png": "fa47a32edba3abb5ae38292f765cff7a07bf889b093ee0d4d6a0983e3f839f2c",
+    "art/cutout_ratna.png": "e06dca6ded6e26bf8f6b0304ec593a75462ab02ab65fd4c235b96c93c9b69cb3",
+    "art/portrait_awen.webp": "5bf29e54d9f57e896b1647c0ec5a0463f10e782949af17129aa1c89c51bee98f",
+    "art/portrait_bryan.webp": "0149a18c29eab0a7efab03ec7bf4f8f8b02363be0803f7c17a129d52a794cc06",
+    "art/portrait_darto.webp": "841ef7175cd9136ba67a76da5c1fac38447bbf4e07b5219c2d7b218b8c63cd77",
+    "art/portrait_engkong.webp": "f9ee3571a3569bd715ac55e2b94611dd416c1bcd1b309bb40627d674ed704251",
+    "art/portrait_jukir.webp": "21462912f98c0ae965f4f143bd1a74ba951febe49b998ddbfef61ea81d98e295",
+    "art/portrait_kaksiti.webp": "08783993de9df5315908b2ee40e3f565d5af527a41e01218a0668dcb9f82bda3",
+    "art/portrait_mafia.webp": "dc0ed6d0bea0c94e82c7926800b939f837a41da4de2c14246b1741d6c256f799",
+    "art/portrait_ojol.webp": "67bee3a027c767f34ab0356b656055737da108ddb6cb50e851199cf3670dbe8e",
+    "art/portrait_ormas.webp": "caaef61d6d31ea6395d2ece1b177bec477bc719275c820750f85fd88b03c908b",
+    "art/portrait_pakhok.webp": "0431cc0180b2fc22e214ffc4b6d2ecd157fc7c1b0d7cb00d4edffd79221657ce",
+    "art/portrait_ratna.webp": "7f59773217de77559b134dc46caf14837eb6b5c609f1eb2f4dd91d66540340c4",
+    "audio/Luthfi Halimawan.mp3": "bd9143b77bb2a24ef437054e990ea94bc51114bfe7b172bc3e3bbc1a2a8a95a5",
+    "audio/Miawaug.mp3": "22f24d11b54c91e714f4306b69edbecf288b613213913037875dce9d7866c0f7",
+    "audio/Reza Arap.mp3": "9b57c2f4a2201f6daace0908c54a0a006c45fff8684565aec5aeed531b8e2d20",
+    "audio/Tara Arts.mp3": "52685ea5538a54a308f5f37871c66848ac6bb74adc1278071bb2071abcdf97d5",
+    "audio/Windah Basudara.mp3": "413eba9f77650746da97601861699c1e0b8ca81f68eeffa100beebe4c34632e2",
+    "sprites/manifest.json": "026f73975119e6f8099175360aa00e719dd50ff896879e63bad00ffa2036387f"
+  },
+  "fonts": {
+    "fonts/PressStart2P-Regular.ttf": {
+      "exists": true,
+      "bytes": 118204,
+      "sha256": "034c77f1f05ec89421e4a63f0e3a4ca1ecf852cc6d2bf611f126f275728e017d"
+    },
+    "fonts/SpaceGrotesk.ttf": {
+      "exists": true,
+      "bytes": 136676,
+      "sha256": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72"
+    },
+    "fonts/JetBrainsMono.ttf": {
+      "exists": true,
+      "bytes": 187208,
+      "sha256": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+    }
+  }
+}

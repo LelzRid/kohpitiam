@@ -1,0 +1,112 @@
+{
+  "canvas_size": {
+    "width": 960,
+    "height": 580
+  },
+  "floor_grid": {
+    "cols": 7,
+    "rows": 3,
+    "origin_x": 114,
+    "origin_y": 278,
+    "cell_w": 104,
+    "cell_h": 42
+  },
+  "unified_counter_pos": {
+    "x": 148,
+    "y": 268
+  },
+  "door_pos": {
+    "x": 480,
+    "y": 526
+  },
+  "cat_pos": {
+    "x": 356,
+    "y": 402
+  },
+  "foyer_y": 406,
+  "corridor_y": 268,
+  "left_aisle_x": 76,
+  "right_aisle_x": 884,
+  "awen_pos": {
+    "x": 156,
+    "y": 210,
+    "tag_y": 136
+  },
+  "pakhok_pos": {
+    "x": 860,
+    "y": 204,
+    "tag_y": 130
+  },
+  "nav_grid": {
+    "origin_x": 62,
+    "origin_y": 268,
+    "step_x": 26,
+    "step_y": 14,
+    "cols": 33,
+    "rows": 11
+  },
+  "queue_slot_count": 10,
+  "queue_slot_spacing": 54,
+  "queue_slots_x": [
+    148,
+    202,
+    256,
+    310,
+    364,
+    418,
+    472,
+    526,
+    580,
+    634
+  ],
+  "staff_spots": [
+    {
+      "zone": "left",
+      "x": 96,
+      "y": 210,
+      "tag_y": 120
+    },
+    {
+      "zone": "right",
+      "x": 804,
+      "y": 204,
+      "tag_y": 118
+    },
+    {
+      "zone": "floor",
+      "x": 468,
+      "y": 252,
+      "tag_y": 180
+    },
+    {
+      "zone": "floor",
+      "x": 392,
+      "y": 252,
+      "tag_y": 180
+    },
+    {
+      "zone": "floor",
+      "x": 544,
+      "y": 252,
+      "tag_y": 180
+    },
+    {
+      "zone": "floor",
+      "x": 330,
+      "y": 252,
+      "tag_y": 180
+    },
+    {
+      "zone": "floor",
+      "x": 616,
+      "y": 252,
+      "tag_y": 180
+    },
+    {
+      "zone": "floor",
+      "x": 688,
+      "y": 252,
+      "tag_y": 180
+    }
+  ]
+}
