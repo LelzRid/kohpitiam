@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bsro8gfsr4q10"
+path="res://.godot/imported/Tara Arts.mp3-14b0bf7ee2bdc9c655b762603e829e09.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/Tara Arts.mp3"
+dest_files=["res://.godot/imported/Tara Arts.mp3-14b0bf7ee2bdc9c655b762603e829e09.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

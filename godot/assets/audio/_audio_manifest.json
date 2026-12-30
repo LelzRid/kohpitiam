@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "source": "kohpitiam/js/engine/audio.js",
+  "sample_rate": 22050,
+  "total_bgm_tracks": 17,
+  "offline_wav_bgm_count": 12,
+  "mp3_bgm_count": 5,
+  "sfx_wav_count": 29,
+  "total_bgm_wav_bytes": 3374708,
+  "total_sfx_wav_bytes": 429726,
+  "bgm": {
+    "title": {
+      "name": "Fajar di Pecinan",
+      "kind": "wav",
+      "path": "res://assets/audio/bgm/bgm_title.wav",
+      "sample_rate": 22050,
+      "duration_sec": 8.32,
+      "samples": 183456,
+      "bytes": 366956,
+      "sha256": "5acdd09ed96f73eb4217034f2d9bdef1e19eea0d2124cdc8a0ea8c82d1104f6a"
+    },
+    "prep": {
+      "name": "Buku Kas & Kopi Pagi",
+      "kind": "wav",
+      "path": "res://assets/audio/bgm/bgm_prep.wav",
+      "sample_rate": 22050,
+      "duration_sec": 7.2,
+      "samples": 158760,
+      "bytes": 317564,
+      "sha256": "91ea1bf7c33a597b2cf77f84e89d48515cd9b77bbf9a9026d6e172eeb13f5201"
+    },
+    "ops": {
+      "name": "Kopitiam Berdenyut",
+      "kind": "wav",
+      "path": "res://assets/audio/bgm/bgm_ops.wav",
+      "sample_rate": 22050,
+      "duration_sec": 5.92,
+      "samples": 130536,
+      "bytes": 261116,
+      "sha256": "034ccb005b408d781463ccd6c9a45e243ac284c16e45f2f436b1d41c07ce7179"
+    },
+    "ops_rush": {
+      "name": "Jam Sibuk Fever!",
+      "kind": "wav",
+      "path": "res://assets/audio/bgm/bgm_ops_rush.wav",
+      "sample_rate": 22050,
+      "duration_sec": 4.64,
+      "samples": 102312,
+      "bytes": 204668,
+      "sha256": "27a1777508c1a2cb0e875a728f465a0a35a6c3e4c7fbdb73fbad76495d9a78af"
+    },
+    "cutscene_warm": {
+      "name": "Kenangan 1998",
+      "kind": "wav",
+      "path": "res://assets/audio/bgm/bgm_cutscene_warm.wav",
+      "sample_rate": 22050,
+      "duration_sec": 9.92,
+      "samples": 218736,
+      "bytes": 437516,
+      "sha256": "2eb5c446e5763119b4775ec40ffcf264736b80a33991cde2acc3e2d7d3c65f55"
+    },
+    "cutscene_tension": {
+      "name": "Bayangan Neon & Krisis",
+      "kind": "wav",
+      "path": "res://assets/audio/bgm/bgm_cutscene_tension.wav",
+      "sample_rate": 22050,
+      "duration_sec": 6.24,
+      "samples": 137592,
+      "bytes": 275228,
+      "sha256": "c66502e8ad56aab9a947bfaddb2f529adf3956d6f72e0bdb0577dbae6bf3c21c"
+    },
+    "cutscene_court": {
+      "name": "Sidang Meja Bank",
+      "kind": "wav",
+      "path": "res://assets/audio/bgm/bgm_cutscene_court.wav",
+      "sample_rate": 22050,
+      "duration_sec": 5.28,
+      "samples": 116424,
+      "bytes": 232892,
+      "sha256": "6586e62861e35844a1ebc79708ab899f29452532354535e48d25a82b27083ced"
+    },
+    "mg_action": {
+      "name": "Aksi Lapangan!",
+      "kind": "wav",
+      "path": "res://assets/audio/bgm/bgm_mg_action.wav",
+      "sample_rate": 22050,
+      "duration_sec": 4.416,
+      "samples": 97373,
+      "bytes": 194790,
+      "sha256": "87f1b4cf38e7231e6be41dc01cd43d0f71a15a867d2b5e08fde45a418fe93eb3"
+    },
+    "mg_debate": {
+      "name": "Objection! Audit Data!",
+      "kind": "wav",
+      "path": "res://assets/audio/bgm/bgm_mg_debate.wav",
+      "sample_rate": 22050,
+      "duration_sec": 4.736,
+      "samples": 104429,
+      "bytes": 208902,
+      "sha256": "d7fcebb16e79326a3680efac1f1e6af38e56f5931f635913d2b51d9d850d2d77"
+    },
+    "mg_crisis": {
+      "name": "Krisis Endless Darurat!",
+      "kind": "wav",
+      "path": "res://assets/audio/bgm/bgm_mg_crisis.wav",
+      "sample_rate": 22050,
+      "duration_sec": 4.16,
+      "samples": 91728,
+      "bytes": 183500,
+      "sha256": "159988c73c5e6fd6c1020c15e65fdcf6722bd220e75def742af13e6db41fb690"
+    },
+    "report": {
+      "name": "Tutup Buku Malam",
+      "kind": "wav",
+      "path": "res://assets/audio/bgm/bgm_report.wav",
+      "sample_rate": 22050,
+      "duration_sec": 8.96,
+      "samples": 197568,
+      "bytes": 395180,
+      "sha256": "56de1d35c5f7f9e7521dc13da6b1e7f03f4baad795906b465b2058ca325ed1fd"
+    },
+    "vip_windah": {
+      "name": "Windah — Retro PS1 Adventure",
+      "kind": "mp3",
+      "path": "res://assets/audio/Windah Basudara.mp3",
+      "exists": true,
+      "bytes": 4610644
+    },
+    "vip_miawaug": {
+      "name": "MiawAug — Cozy Indie Pop",
+      "kind": "mp3",
+      "path": "res://assets/audio/Miawaug.mp3",
+      "exists": true,
+      "bytes": 4088404
+    },
+    "vip_deankt": {
+      "name": "DeanKT — Lo-Fi Podcast Groove",
+      "kind": "wav",
+      "path": "res://assets/audio/bgm/bgm_vip_deankt.wav",
+      "sample_rate": 22050,
+      "duration_sec": 6.72,
+      "samples": 148176,
+      "bytes": 296396,
+      "sha256": "3fff398b78dc701da4e8d0189e3247b56b43e935868d98f9944f2ee99c62b394"
+    },
+    "vip_luthfi": {
+      "name": "Luthfi — Shibuya-Kei Vlog Funk",
+      "kind": "mp3",
+      "path": "res://assets/audio/Luthfi Halimawan.mp3",
+      "exists": true,
+      "bytes": 9159085
+    },
+    "vip_tara": {
+      "name": "Tara Arts — Retro Arcade Rock",
+      "kind": "mp3",
+      "path": "res://assets/audio/Tara Arts.mp3",
+      "exists": true,
+      "bytes": 4343777
+    },
+    "vip_arap": {
+      "name": "Reza Arap — Marapthon EDM Trap",
+      "kind": "mp3",
+      "path": "res://assets/audio/Reza Arap.mp3",
+      "exists": true,
+      "bytes": 7058213
+    }
+  },
+  "sfx": {
+    "voice_blip": {
+      "path": "res://assets/audio/sfx/sfx_voice_blip.wav",
+      "bytes": 2690,
+      "sha256": "d2b3984dc83d871cdae35b42a51bda859f04dec26f210cdd98487a5e4ff7cf15"
+    },
+    "click": {
+      "path": "res://assets/audio/sfx/sfx_click.wav",
+      "bytes": 2912,
+      "sha256": "4ea817e9a62410b1a44f8493c19fa0f3f166e39e2e0f72fae79c27ec843f404f"
+    },
+    "coin": {
+      "path": "res://assets/audio/sfx/sfx_coin.wav",
+      "bytes": 11510,
+      "sha256": "450de7db11da899e1dcaf6d5f69c07a432dac3789e3361936b760f00c8664ef1"
+    },
+    "coin_sparkle": {
+      "path": "res://assets/audio/sfx/sfx_coin_sparkle.wav",
+      "bytes": 12394,
+      "sha256": "d4ba2c0e0ef541f687f67de7e1c7a765ce35c8a2265eda711174d60449e791a0"
+    },
+    "serve": {
+      "path": "res://assets/audio/sfx/sfx_serve.wav",
+      "bytes": 11952,
+      "sha256": "3e3f1a3bf7a6e0a23afc5ebacce7c6ed8f403e404caff4e42c9a35c14bfa04ba"
+    },
+    "hit": {
+      "path": "res://assets/audio/sfx/sfx_hit.wav",
+      "bytes": 6220,
+      "sha256": "04b7070682f74af600be174b391749f7ec27357144508aeb10ce98ba392b3662"
+    },
+    "error": {
+      "path": "res://assets/audio/sfx/sfx_error.wav",
+      "bytes": 12394,
+      "sha256": "994d4271f3271f08ea9a70b40357a1c12e727f33dda155d07a337d48809f5039"
+    },
+    "stamp": {
+      "path": "res://assets/audio/sfx/sfx_stamp.wav",
+      "bytes": 8864,
+      "sha256": "027195b52d6f118ae2b506c9e3b9f33c620382cf9684fc9346fe156755db4d2c"
+    },
+    "dramatic": {
+      "path": "res://assets/audio/sfx/sfx_dramatic.wav",
+      "bytes": 24300,
+      "sha256": "9ce025448e7731fd310478e3e9b6fe7ad78eba515c1976b6b0d5dac459db350d"
+    },
+    "win": {
+      "path": "res://assets/audio/sfx/sfx_win.wav",
+      "bytes": 22976,
+      "sha256": "fcebe5237338ca299a722de6e7dacaf62b619f3b88c53ba5afc9bf6592806016"
+    },
+    "lose": {
+      "path": "res://assets/audio/sfx/sfx_lose.wav",
+      "bytes": 28710,
+      "sha256": "d1087d5a3a22c8a61416d62d2f75dc39b2d13e651c1c140163887a8f2f3f6658"
+    },
+    "combo": {
+      "path": "res://assets/audio/sfx/sfx_combo.wav",
+      "bytes": 11952,
+      "sha256": "c1ab88e42f16a81a95c98e7314a34f03a3dd4d2c8dd1b0e6e7970e9486e8cd81"
+    },
+    "vip": {
+      "path": "res://assets/audio/sfx/sfx_vip.wav",
+      "bytes": 18566,
+      "sha256": "3d6b33d5afb41286b074863420b491d4c86815de775d517f8b47fefc1311a862"
+    },
+    "purr": {
+      "path": "res://assets/audio/sfx/sfx_purr.wav",
+      "bytes": 12394,
+      "sha256": "745fd0fdafb72f48f84ea535339730a3f4a6f67f8071073e277d1159544c5e64"
+    },
+    "achievement": {
+      "path": "res://assets/audio/sfx/sfx_achievement.wav",
+      "bytes": 24300,
+      "sha256": "12f7da0390528f3fc31209863a516bf098e4df8d1d9538c72334ecead59c763b"
+    },
+    "anime_cut_in": {
+      "path": "res://assets/audio/sfx/sfx_anime_cut_in.wav",
+      "bytes": 14156,
+      "sha256": "d666427bf6141eb97b30ead1c86eed980b65af13c1b78eb4aa90fc49d27c5cba"
+    },
+    "anime_twinkle": {
+      "path": "res://assets/audio/sfx/sfx_anime_twinkle.wav",
+      "bytes": 16802,
+      "sha256": "13142425a0dc9a159c49417cd07deec0a2ff5084854b078420027bb37913992b"
+    },
+    "anime_shock": {
+      "path": "res://assets/audio/sfx/sfx_anime_shock.wav",
+      "bytes": 15920,
+      "sha256": "126013e642abc7f60affd13ee177867ab6193e922806b4cfe2402886f3fbd490"
+    },
+    "gavel_slam": {
+      "path": "res://assets/audio/sfx/sfx_gavel_slam.wav",
+      "bytes": 15040,
+      "sha256": "309b872a32e6e38404cdeec47fd6458f87029daaf1ccdbb80d66694dd5251922"
+    },
+    "impact_hit": {
+      "path": "res://assets/audio/sfx/sfx_impact_hit.wav",
+      "bytes": 10628,
+      "sha256": "7f4acce0e5833235d4630bc375a8ad8ff0c18b281938e0cc0cd3ddc991faee60"
+    },
+    "cg_reveal": {
+      "path": "res://assets/audio/sfx/sfx_cg_reveal.wav",
+      "bytes": 26504,
+      "sha256": "dae6bbe385e55420aec6cec72ce19f1ca9fcd0ec81be8fb3035d85e69fab000b"
+    },
+    "anime_victory_fanfare": {
+      "path": "res://assets/audio/sfx/sfx_anime_victory_fanfare.wav",
+      "bytes": 33560,
+      "sha256": "ab1d1b9bc21de7548a3e80fe992323d2cf51f0ebff92eff4313fb783c5220d05"
+    },
+    "anime_record_scratch": {
+      "path": "res://assets/audio/sfx/sfx_anime_record_scratch.wav",
+      "bytes": 14156,
+      "sha256": "08d7e0e06742370c60b06e4cf8aba13d00dd08a61667eb49da5b03aa30b6f98b"
+    },
+    "anime_bass_drop": {
+      "path": "res://assets/audio/sfx/sfx_anime_bass_drop.wav",
+      "bytes": 20330,
+      "sha256": "68213fa78611859615e1e79b4815fa548d63be48b2a4a5bd926f9d86e849427c"
+    },
+    "mg_success": {
+      "path": "res://assets/audio/sfx/sfx_mg_success.wav",
+      "bytes": 12394,
+      "sha256": "f58d3d12d4ffeb89d0f60ed2264ac44914c21795ad16ef7a8a58ce1858fafc05"
+    },
+    "mg_buzz": {
+      "path": "res://assets/audio/sfx/sfx_mg_buzz.wav",
+      "bytes": 9746,
+      "sha256": "cdc1ef7e031a01399b523ebe6184d14c1542c04d5f398bfeec378c52400b6c1d"
+    },
+    "mg_whoosh_in": {
+      "path": "res://assets/audio/sfx/sfx_mg_whoosh_in.wav",
+      "bytes": 8864,
+      "sha256": "e8df05e416b3e9b3f46d588f563587669f049afcc9c319a6d8a25b346b5dc011"
+    },
+    "mg_whoosh_out": {
+      "path": "res://assets/audio/sfx/sfx_mg_whoosh_out.wav",
+      "bytes": 8864,
+      "sha256": "5656e3ba36e197404768ccea61ade60a7d0f3a1e090ab60343834f649a17d573"
+    },
+    "mg_heartbeat": {
+      "path": "res://assets/audio/sfx/sfx_mg_heartbeat.wav",
+      "bytes": 10628,
+      "sha256": "b0c8f9a4fff6c72bf91a0847cfcba97e3aaf58bd44c7333303c33092e4982b4a"
+    }
+  }
+}

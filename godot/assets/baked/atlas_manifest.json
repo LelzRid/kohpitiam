@@ -1,0 +1,663 @@
+{
+  "generator": "tools/bake_pixel_atlas.mjs",
+  "source": "../kohpitiam/js/render/pixelArtAtlas.js",
+  "source_sha256": "91d06c63fe27b1c64f89a1efc8418d4534bd875fc66e89dd1a97a88f6597c6ff",
+  "filter": "nearest",
+  "counts": {
+    "ui": 45,
+    "ingredients": 6,
+    "menus": 16,
+    "furniture": 18,
+    "vip": 6
+  },
+  "total_assets": 91,
+  "assets": {
+    "ui": {
+      "anger": {
+        "path": "res://assets/baked/ui/anger.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 254,
+        "sha256": "ea5151b1e3157451c18d5492d6b1a5690b98d2e881437c992dc298d9938ada96"
+      },
+      "bolt": {
+        "path": "res://assets/baked/ui/bolt.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 219,
+        "sha256": "56f2dd1f81f7fd9ef6972241d117f1c6fa1e02939e8f9f9803392aaaa3622702"
+      },
+      "box": {
+        "path": "res://assets/baked/ui/box.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 217,
+        "sha256": "bf43b4563c38f47954a3f54ea544139ba99b894e761ae638c4adb04062d8f0d2"
+      },
+      "building": {
+        "path": "res://assets/baked/ui/building.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 241,
+        "sha256": "5d375c603df901a065283946d0b8fcd91c0a015c9ab097907edfbcfd27522d86"
+      },
+      "bulb": {
+        "path": "res://assets/baked/ui/bulb.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 235,
+        "sha256": "35c33801c2b0ae03cb197cc3c1feff5e9dc9a2c1ed9fe8d1a875b306b2172034"
+      },
+      "camera": {
+        "path": "res://assets/baked/ui/camera.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 234,
+        "sha256": "7bbb8a4e73224b25bca2571b64c1f90ab267b01638e7803bcc1c9ab8d1e04938"
+      },
+      "campus": {
+        "path": "res://assets/baked/ui/campus.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 223,
+        "sha256": "daa34a4a4daf3cca6279995aa450fec133a6549280d8884603a257eb61fde249"
+      },
+      "chair": {
+        "path": "res://assets/baked/ui/chair.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 213,
+        "sha256": "d48e71137d7c3fa6ca384f6689a4663936b82e3a8dd8a30f3e7c964dfe121e5d"
+      },
+      "chart": {
+        "path": "res://assets/baked/ui/chart.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 230,
+        "sha256": "33660e38512d19f5b23a2ec9779e859633b7e6d1201c02580156e2deb901f757"
+      },
+      "clipboard": {
+        "path": "res://assets/baked/ui/clipboard.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 246,
+        "sha256": "e5518cbc78b625ba024af63540e601d84b7587c2962206eab07d8cd1c7255dcb"
+      },
+      "cloud": {
+        "path": "res://assets/baked/ui/cloud.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 203,
+        "sha256": "944f2b5a7e379048d52b4d7ebf897b610276945a50541fedd81818c2751f2652"
+      },
+      "coffee": {
+        "path": "res://assets/baked/ui/coffee.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 249,
+        "sha256": "b512f070cac10956f3b46f9c31cdd8dd47a489719bba981c862213fcfd871df4"
+      },
+      "coin": {
+        "path": "res://assets/baked/ui/coin.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 239,
+        "sha256": "2dcf80601fc372c3551f7683ef9f6f12de8cf0a76a72e9f467f0260488259543"
+      },
+      "compass": {
+        "path": "res://assets/baked/ui/compass.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 250,
+        "sha256": "262512d694727fd229aab5b64b33d57a23b5c239921578ad77ecd4a857196ae1"
+      },
+      "egg": {
+        "path": "res://assets/baked/ui/egg.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 223,
+        "sha256": "8ab3d74333b524c79b23a97062db83ff7cc2c0bd0bec6eb702cf42296719fdb4"
+      },
+      "fast_forward": {
+        "path": "res://assets/baked/ui/fast_forward.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 211,
+        "sha256": "ab90ae88e9c10322e05f885323626388303da5065cc9d4df67e70880d5685cba"
+      },
+      "fire": {
+        "path": "res://assets/baked/ui/fire.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 234,
+        "sha256": "1c2336f7187e869b6db36d391b21443a08f7b85f0604a17fabc03aa329be1a63"
+      },
+      "heart": {
+        "path": "res://assets/baked/ui/heart.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 248,
+        "sha256": "dbd7dec972b7aebf5b2a34ad25a2b9d2b92779ffb841846c2a97f39ce74d3e6e"
+      },
+      "home": {
+        "path": "res://assets/baked/ui/home.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 243,
+        "sha256": "76349677a45873a274bb42dda0e3fa4015bee7b37a477cad9d2c01b25272d2e8"
+      },
+      "hot": {
+        "path": "res://assets/baked/ui/hot.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 291,
+        "sha256": "713e6c7459d4bfe1e76483627975bf51ccdfe594c292f53e14f0590b95be570b"
+      },
+      "hourglass": {
+        "path": "res://assets/baked/ui/hourglass.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 218,
+        "sha256": "f1b037e87890c70567bb4d4a52d8f1bc0215e844339c2b16f3a111712a2f338a"
+      },
+      "iced_drink": {
+        "path": "res://assets/baked/ui/iced_drink.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 226,
+        "sha256": "85e068851ec4e30a6b9364595c8bf922fd4c904f97f1783d6ee96365a9e003bd"
+      },
+      "journal": {
+        "path": "res://assets/baked/ui/journal.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 257,
+        "sha256": "131f6b435829aee4d369edcf907b78500de9c488621bb474ce2a1560fbcd6329"
+      },
+      "lantern": {
+        "path": "res://assets/baked/ui/lantern.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 250,
+        "sha256": "5da6cc79b5d9c650d5128dbdb17b4f197c34a7193dc2883f8afd15c52690382c"
+      },
+      "ledger": {
+        "path": "res://assets/baked/ui/ledger.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 271,
+        "sha256": "17a6c77f4125d6634c2098f1a523aadf928dcc71cb4ca5c8bdc5f148fe654e93"
+      },
+      "map": {
+        "path": "res://assets/baked/ui/map.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 250,
+        "sha256": "262512d694727fd229aab5b64b33d57a23b5c239921578ad77ecd4a857196ae1"
+      },
+      "megaphone": {
+        "path": "res://assets/baked/ui/megaphone.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 221,
+        "sha256": "f31012a1ed0c477d745f927eaa62576fa01a562dc002ccf87953e1a95f02820e"
+      },
+      "noodle": {
+        "path": "res://assets/baked/ui/noodle.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 242,
+        "sha256": "3ffb62793ef99cb4350bf5a2503924a93e8503c0cc78763b920c8842ae48c340"
+      },
+      "pause": {
+        "path": "res://assets/baked/ui/pause.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 184,
+        "sha256": "0906bfb00d0d2889a91707cc16660203a13708b416cc0c29e514828604a73ba1"
+      },
+      "play": {
+        "path": "res://assets/baked/ui/play.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 226,
+        "sha256": "4dcda1ad91c39b44e9d2108e4556a53d7ceb17e6d732d952102e62ff68308269"
+      },
+      "rain": {
+        "path": "res://assets/baked/ui/rain.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 242,
+        "sha256": "ce299f69e0709556718c4242590d8263d1c16e28a5d914fc6d4d95ad3815bc33"
+      },
+      "scooter": {
+        "path": "res://assets/baked/ui/scooter.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 208,
+        "sha256": "250b0d5596e2c73ba4aaa9958934b988b7aa29e03308b1bb381484f085321cf3"
+      },
+      "scroll": {
+        "path": "res://assets/baked/ui/scroll.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 271,
+        "sha256": "17a6c77f4125d6634c2098f1a523aadf928dcc71cb4ca5c8bdc5f148fe654e93"
+      },
+      "snowflake": {
+        "path": "res://assets/baked/ui/snowflake.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 214,
+        "sha256": "f0a425d5dc0d9c80fe0ec4fbe957706ab45b0451bc6f352d1e7f0e3fa71f06fc"
+      },
+      "sound_off": {
+        "path": "res://assets/baked/ui/sound_off.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 233,
+        "sha256": "f6115fbcfa953f41ea576fb9ee7bbe08cebbce457b922d70c2da67da8e111ce2"
+      },
+      "sound_on": {
+        "path": "res://assets/baked/ui/sound_on.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 231,
+        "sha256": "5ef4fe0014472cbbe5a858973f6d1741a82c3cf7e5f83ec96465ad20411e51d9"
+      },
+      "star": {
+        "path": "res://assets/baked/ui/star.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 262,
+        "sha256": "c3619943baf3dde028006ea00cd29b5ee59294ce267538c62ce132233e1aa897"
+      },
+      "strategy": {
+        "path": "res://assets/baked/ui/strategy.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 223,
+        "sha256": "4039ede00a5985636c2c36e930d3d6d0d7e4a5496c3be537b7a4ee0adae79c19"
+      },
+      "sun": {
+        "path": "res://assets/baked/ui/sun.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 282,
+        "sha256": "a8f3d99c54ff212c5675ea412fa459a8677531458d5162beefad7f6bf5920605"
+      },
+      "supply": {
+        "path": "res://assets/baked/ui/supply.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 225,
+        "sha256": "8219e839a63ff691c06c52a1018c11edc1d58f6d09d6fddd6d438acd52227a88"
+      },
+      "tag": {
+        "path": "res://assets/baked/ui/tag.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 217,
+        "sha256": "777612fc252e61c9930c46c0209cf0753140705eb3d7d9c1707d09d1d0244a89"
+      },
+      "toast": {
+        "path": "res://assets/baked/ui/toast.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 232,
+        "sha256": "2f100653b3ba27b41b2b43eb48325ebf30707464dce4e21c230ac95d86c82257"
+      },
+      "trophy": {
+        "path": "res://assets/baked/ui/trophy.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 252,
+        "sha256": "51c5699a46e6507726cbb049008bf9e52c4640d99e7144d9e178204f684f3e24"
+      },
+      "users": {
+        "path": "res://assets/baked/ui/users.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 246,
+        "sha256": "a92052304b67055f666d843c2366c769dc0601a8746a65a62019373f83918dab"
+      },
+      "warning": {
+        "path": "res://assets/baked/ui/warning.png",
+        "width": 16,
+        "height": 16,
+        "bytes": 221,
+        "sha256": "c6277557f4f7a30afc7273f3261d3fbc18726287067862a6c4bc606680f9351d"
+      }
+    },
+    "ingredients": {
+      "cup": {
+        "path": "res://assets/baked/ingredients/cup.png",
+        "width": 76,
+        "height": 76,
+        "bytes": 9034,
+        "sha256": "152a9438cb7d912aa6bc7ea3e210d492915c391006e9ddee95388573eb63d5bf"
+      },
+      "esgula": {
+        "path": "res://assets/baked/ingredients/esgula.png",
+        "width": 76,
+        "height": 76,
+        "bytes": 9847,
+        "sha256": "4cd68260177f6a01caf88112a5a0b7fe147e8f31f3a3c333992e174e06c36a93"
+      },
+      "kopi": {
+        "path": "res://assets/baked/ingredients/kopi.png",
+        "width": 76,
+        "height": 76,
+        "bytes": 9043,
+        "sha256": "71136785f64313908ff7ac027a0e1721f1acb1e8edae5399d465d78ce4060e6f"
+      },
+      "roti": {
+        "path": "res://assets/baked/ingredients/roti.png",
+        "width": 76,
+        "height": 76,
+        "bytes": 7326,
+        "sha256": "da151d8a65742faa42c6ba92fb3fa8a8a4a0b84a374964410a62783f4b5629e2"
+      },
+      "susu": {
+        "path": "res://assets/baked/ingredients/susu.png",
+        "width": 76,
+        "height": 76,
+        "bytes": 8308,
+        "sha256": "fdce12df42b39038e37891efec2f50e22aeff4728a495c0596844a8ec8b1436e"
+      },
+      "telur": {
+        "path": "res://assets/baked/ingredients/telur.png",
+        "width": 76,
+        "height": 76,
+        "bytes": 9218,
+        "sha256": "fb22e13503044f3bacce15c0ac432b0dddb35e6b248f638cfa972dcd8dca5fc5"
+      }
+    },
+    "menus": {
+      "cold_brew_rd": {
+        "path": "res://assets/baked/menus/cold_brew_rd.png",
+        "width": 80,
+        "height": 80,
+        "bytes": 9937,
+        "sha256": "583cbd5777f2402489af45ec1073c3e64d095a3f42c4e03907d1ef7778d2b61f"
+      },
+      "es_kopi_susu": {
+        "path": "res://assets/baked/menus/es_kopi_susu.png",
+        "width": 80,
+        "height": 80,
+        "bytes": 9488,
+        "sha256": "7f60a0a9780c36dcc78749bb835a263dfa8a656472d9309ee496bf06c49eb8e3"
+      },
+      "es_teh_leci": {
+        "path": "res://assets/baked/menus/es_teh_leci.png",
+        "width": 80,
+        "height": 80,
+        "bytes": 10366,
+        "sha256": "ab827b36d8239c1d7d856591e2f2d7e046583af9382f257fc15d28dfb723f6ea"
+      },
+      "kaya_bun_warisan": {
+        "path": "res://assets/baked/menus/kaya_bun_warisan.png",
+        "width": 80,
+        "height": 80,
+        "bytes": 11090,
+        "sha256": "defbee233ba40e009ad750a6ad9b20179721df070c299322e6d9c4d927b25473"
+      },
+      "kopi_butter_rd": {
+        "path": "res://assets/baked/menus/kopi_butter_rd.png",
+        "width": 80,
+        "height": 80,
+        "bytes": 10942,
+        "sha256": "8e65c6f6c2648921155c610968a2ed903b2c803989b9cb4b674e005b99d606fa"
+      },
+      "kopi_gula_aren_botol": {
+        "path": "res://assets/baked/menus/kopi_gula_aren_botol.png",
+        "width": 80,
+        "height": 80,
+        "bytes": 9937,
+        "sha256": "583cbd5777f2402489af45ec1073c3e64d095a3f42c4e03907d1ef7778d2b61f"
+      },
+      "kopi_o": {
+        "path": "res://assets/baked/menus/kopi_o.png",
+        "width": 80,
+        "height": 80,
+        "bytes": 10634,
+        "sha256": "5929e3910f9f4d8dbff99ea3e72d8adb6e399c6cba07e8237fa5c89a4db4d09b"
+      },
+      "kopi_susu_panas": {
+        "path": "res://assets/baked/menus/kopi_susu_panas.png",
+        "width": 80,
+        "height": 80,
+        "bytes": 10946,
+        "sha256": "e5f28b1a082672ba9df0db2fa7f7e54762e18c00e01adf9208af1904079ef035"
+      },
+      "matcha_kaya_rd": {
+        "path": "res://assets/baked/menus/matcha_kaya_rd.png",
+        "width": 80,
+        "height": 80,
+        "bytes": 8966,
+        "sha256": "1e74919ec2eb16c0febbe086ecfb03168762e386da20082763d860ef24342435"
+      },
+      "mie_kari_kopitiam": {
+        "path": "res://assets/baked/menus/mie_kari_kopitiam.png",
+        "width": 80,
+        "height": 80,
+        "bytes": 10481,
+        "sha256": "aa4600769b1fe447f5d801d0384e0ad9a0b4b00eaa1cce8e20a32f4d3515d5b5"
+      },
+      "nasi_lemak_komplit": {
+        "path": "res://assets/baked/menus/nasi_lemak_komplit.png",
+        "width": 80,
+        "height": 80,
+        "bytes": 10150,
+        "sha256": "3829f88acb05c46ee2cd062713215e1b78669607ee7094813fbf81a96364940f"
+      },
+      "paket_pagi": {
+        "path": "res://assets/baked/menus/paket_pagi.png",
+        "width": 80,
+        "height": 80,
+        "bytes": 8505,
+        "sha256": "9d59400e33d3dffb9b5da9228ce4f045155caaabbb013fa8993ea3b836711052"
+      },
+      "pisang_goreng_kaya": {
+        "path": "res://assets/baked/menus/pisang_goreng_kaya.png",
+        "width": 80,
+        "height": 80,
+        "bytes": 10025,
+        "sha256": "deef7c0b1e15a178b72f85d04c44756adeeeea4153afbda083c8ebf60f4997c0"
+      },
+      "roti_srikaya": {
+        "path": "res://assets/baked/menus/roti_srikaya.png",
+        "width": 80,
+        "height": 80,
+        "bytes": 8966,
+        "sha256": "1e74919ec2eb16c0febbe086ecfb03168762e386da20082763d860ef24342435"
+      },
+      "teh_tarik": {
+        "path": "res://assets/baked/menus/teh_tarik.png",
+        "width": 80,
+        "height": 80,
+        "bytes": 10525,
+        "sha256": "352a4558012b23922b78c53623c1bd90de30f3d87a91eebba2f597740d7fd811"
+      },
+      "telur_kampung": {
+        "path": "res://assets/baked/menus/telur_kampung.png",
+        "width": 80,
+        "height": 80,
+        "bytes": 11348,
+        "sha256": "b5dc5f64ca402d8d620adf30ffe6e748e175904726b86d6cc11c714aad7040fc"
+      }
+    },
+    "furniture": {
+      "ac_split": {
+        "path": "res://assets/baked/furniture/ac_split.png",
+        "width": 80,
+        "height": 74,
+        "bytes": 5832,
+        "sha256": "c691c7cf7eb2e9b26a2d3ed18f1c6e911092a089fec676c243d868c1c47d4cbb"
+      },
+      "booth_ojol": {
+        "path": "res://assets/baked/furniture/booth_ojol.png",
+        "width": 80,
+        "height": 74,
+        "bytes": 4559,
+        "sha256": "32c3ad4537e434e9e0222aace94cf6e4044f7e58cdb1f13fd7df26a5591dfcc0"
+      },
+      "cctv_keamanan": {
+        "path": "res://assets/baked/furniture/cctv_keamanan.png",
+        "width": 80,
+        "height": 74,
+        "bytes": 5124,
+        "sha256": "98dddd12b9a9d38880d03facbac3223303d440849c2c6fb29d7351f9ec664125"
+      },
+      "jam_antik_bandul": {
+        "path": "res://assets/baked/furniture/jam_antik_bandul.png",
+        "width": 80,
+        "height": 74,
+        "bytes": 4818,
+        "sha256": "3cdfda393815081d8ce77788f00ae64f1df558cd487d4e094c93e3faa9e53f83"
+      },
+      "ketel_pro": {
+        "path": "res://assets/baked/furniture/ketel_pro.png",
+        "width": 80,
+        "height": 74,
+        "bytes": 4793,
+        "sha256": "7f60ad25921404f903b2d78f31951bcaa40061d463151f1703bf0dd901a94f1b"
+      },
+      "kulkas_freezer": {
+        "path": "res://assets/baked/furniture/kulkas_freezer.png",
+        "width": 80,
+        "height": 74,
+        "bytes": 6716,
+        "sha256": "bbefa2273142399a61e36179fe18744221941ca7270c808c22cfb27a09f77221"
+      },
+      "lampion_peranakan": {
+        "path": "res://assets/baked/furniture/lampion_peranakan.png",
+        "width": 80,
+        "height": 74,
+        "bytes": 6093,
+        "sha256": "7f1e180e2bd457ae98d11fd11a4f250edc9b8d98a1136adb7936a1a1ef1d7765"
+      },
+      "meja_bar_jendela": {
+        "path": "res://assets/baked/furniture/meja_bar_jendela.png",
+        "width": 80,
+        "height": 74,
+        "bytes": 5654,
+        "sha256": "11e16da2ddbf83525335eb2539b82648f15b1262e90d3d8361fc62d19fd44cc2"
+      },
+      "meja_komunal": {
+        "path": "res://assets/baked/furniture/meja_komunal.png",
+        "width": 112,
+        "height": 74,
+        "bytes": 8596,
+        "sha256": "ee61e16a03e418c4aeaef9a800f59538adc4688f3e325bf584f0e07dcc7c8138"
+      },
+      "meja_marmer": {
+        "path": "res://assets/baked/furniture/meja_marmer.png",
+        "width": 96,
+        "height": 72,
+        "bytes": 9620,
+        "sha256": "5fbd9a0a3f52c273dbe307f5055c64c745bfcc05ccb3e6152c352762dfb5ab52"
+      },
+      "mesin_roaster": {
+        "path": "res://assets/baked/furniture/mesin_roaster.png",
+        "width": 80,
+        "height": 74,
+        "bytes": 5098,
+        "sha256": "01d074df8761e0f281f2f081ca9a16cb9ee9516b81cb778d8118a9764aba6584"
+      },
+      "panggung_akustik": {
+        "path": "res://assets/baked/furniture/panggung_akustik.png",
+        "width": 80,
+        "height": 74,
+        "bytes": 4312,
+        "sha256": "a423f68e9030746c3e8b32ca80ef7fd00a8b7f8bcf4a114e293b88ddf1d5ee36"
+      },
+      "rak_buku_kopi": {
+        "path": "res://assets/baked/furniture/rak_buku_kopi.png",
+        "width": 80,
+        "height": 74,
+        "bytes": 4278,
+        "sha256": "72ca299ed04574825e8ff439bc51159c0312c7a6a769cdaadc2df4b5b470678c"
+      },
+      "sistem_pos_qris": {
+        "path": "res://assets/baked/furniture/sistem_pos_qris.png",
+        "width": 80,
+        "height": 74,
+        "bytes": 3249,
+        "sha256": "a34ea8402bd9ccd4ba2a7721d6d970074d1b63d833b3c551c4be82e43bf1b0bb"
+      },
+      "sofa_vintage": {
+        "path": "res://assets/baked/furniture/sofa_vintage.png",
+        "width": 96,
+        "height": 72,
+        "bytes": 6691,
+        "sha256": "808033ac5bf432710f5ebf1c28b75301688c690bf508a59245d86b1356b8c02f"
+      },
+      "tanaman_monstera": {
+        "path": "res://assets/baked/furniture/tanaman_monstera.png",
+        "width": 80,
+        "height": 74,
+        "bytes": 6577,
+        "sha256": "fd3b6fec1649034e347e0ca3706fe629f214a3513d6c2f0983957e299b2ad50c"
+      },
+      "toaster_auto": {
+        "path": "res://assets/baked/furniture/toaster_auto.png",
+        "width": 80,
+        "height": 74,
+        "bytes": 4620,
+        "sha256": "6f9e9155da423af70b46d61e22ddef32636f3821a0e4a9d075579b4fe6457aaf"
+      },
+      "wifi_colokan": {
+        "path": "res://assets/baked/furniture/wifi_colokan.png",
+        "width": 80,
+        "height": 74,
+        "bytes": 3450,
+        "sha256": "a14c80894c5c0e15cffcfb87011feb1d7339dc67c1c91ffa53c351127dd07ac5"
+      }
+    },
+    "vip": {
+      "vip_arap": {
+        "path": "res://assets/baked/vip/vip_arap.png",
+        "width": 128,
+        "height": 128,
+        "bytes": 1611,
+        "sha256": "0a4ea0e9c568ed0a4153e641260079c2b33d0bcaec851290f063324a802c7c9d"
+      },
+      "vip_deankt": {
+        "path": "res://assets/baked/vip/vip_deankt.png",
+        "width": 128,
+        "height": 128,
+        "bytes": 1534,
+        "sha256": "8c72f6254a53ddbb9189d1760a9ef223501b09be17cf8c814816f9f68447f396"
+      },
+      "vip_luthfi": {
+        "path": "res://assets/baked/vip/vip_luthfi.png",
+        "width": 128,
+        "height": 128,
+        "bytes": 1510,
+        "sha256": "ff2e2d70202a9de340dd6823b3598cd924648e0909e843c24f05c1669dbed984"
+      },
+      "vip_miawaug": {
+        "path": "res://assets/baked/vip/vip_miawaug.png",
+        "width": 128,
+        "height": 128,
+        "bytes": 1597,
+        "sha256": "98ef0d9d69e3095ff2f90ab3dfcda6e898a7e8f5a78e3e32678f4c4978867efa"
+      },
+      "vip_tara": {
+        "path": "res://assets/baked/vip/vip_tara.png",
+        "width": 128,
+        "height": 128,
+        "bytes": 1528,
+        "sha256": "b7231d26d1961d692d8b76c7523a4f884e394c01ed11ff4f5750ee7c4a2de3c9"
+      },
+      "vip_windah": {
+        "path": "res://assets/baked/vip/vip_windah.png",
+        "width": 128,
+        "height": 128,
+        "bytes": 1485,
+        "sha256": "55bfa303f042093a06a4417ac5950e1c1b2b58bdcb17118be23f76b7352ab37c"
+      }
+    }
+  }
+}

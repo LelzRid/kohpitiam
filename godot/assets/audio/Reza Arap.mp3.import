@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dh4jljxp5lb37"
+path="res://.godot/imported/Reza Arap.mp3-77d7769a4ee67dc35501083530b5073f.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/Reza Arap.mp3"
+dest_files=["res://.godot/imported/Reza Arap.mp3-77d7769a4ee67dc35501083530b5073f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://beuu0vv5fg8gy"
+path="res://.godot/imported/Windah Basudara.mp3-f5a43ba6abff1f6c89c27cc643d9a13f.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/Windah Basudara.mp3"
+dest_files=["res://.godot/imported/Windah Basudara.mp3-f5a43ba6abff1f6c89c27cc643d9a13f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
